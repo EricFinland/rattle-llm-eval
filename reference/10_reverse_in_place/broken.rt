@@ -1,0 +1,9 @@
+// Goes past the middle, which swaps everything back.
+let mut i = 0;
+while i < xs.len() {
+    let j = xs.len() - 1 - i;
+    let kept = xs[i];
+    xs[i] = xs[j];
+    xs[j] = kept;
+    i += 1;
+}

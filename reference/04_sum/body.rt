@@ -1,0 +1,5 @@
+let mut total: u64 = 0;
+for &x in xs {
+    total += x as u64;
+}
+total

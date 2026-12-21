@@ -1,0 +1,2 @@
+// Drops the carry when both are odd.
+a / 2 + b / 2

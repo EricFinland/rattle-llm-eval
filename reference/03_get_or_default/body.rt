@@ -1,0 +1,5 @@
+if i < xs.len() {
+    xs[i]
+} else {
+    fallback
+}

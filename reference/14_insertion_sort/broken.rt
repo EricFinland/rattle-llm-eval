@@ -1,0 +1,6 @@
+// Sorted, but it loses elements.
+let mut i = 1;
+while i < xs.len() {
+    xs[i] = xs[0];
+    i += 1;
+}

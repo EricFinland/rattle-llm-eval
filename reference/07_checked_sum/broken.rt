@@ -1,0 +1,6 @@
+// Wraps instead of giving `None`.
+let mut total: u32 = 0;
+for &x in xs {
+    total = total.wrapping_add(x);
+}
+Some(total)

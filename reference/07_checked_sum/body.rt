@@ -1,0 +1,8 @@
+let mut total: u32 = 0;
+for &x in xs {
+    if u32::MAX - total < x {
+        return None;
+    }
+    total += x;
+}
+Some(total)

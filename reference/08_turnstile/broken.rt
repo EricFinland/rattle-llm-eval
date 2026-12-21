@@ -1,0 +1,13 @@
+// A coin turns off the alarm.
+let mut state = s;
+for &event in events {
+    state = match event {
+        Event::Coin => State::Unlocked,
+        Event::Push => match state {
+            State::Locked => State::Alarm,
+            State::Unlocked => State::Locked,
+            State::Alarm => State::Alarm,
+        },
+    };
+}
+state

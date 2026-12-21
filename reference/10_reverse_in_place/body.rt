@@ -1,0 +1,8 @@
+let mut i = 0;
+while i < xs.len() / 2 {
+    let j = xs.len() - 1 - i;
+    let kept = xs[i];
+    xs[i] = xs[j];
+    xs[j] = kept;
+    i += 1;
+}

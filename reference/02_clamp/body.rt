@@ -1,0 +1,7 @@
+if x < lo {
+    lo
+} else if hi < x {
+    hi
+} else {
+    x
+}

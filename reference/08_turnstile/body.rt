@@ -1,0 +1,15 @@
+let mut state = s;
+for &event in events {
+    state = match state {
+        State::Locked => match event {
+            Event::Coin => State::Unlocked,
+            Event::Push => State::Alarm,
+        },
+        State::Unlocked => match event {
+            Event::Coin => State::Unlocked,
+            Event::Push => State::Locked,
+        },
+        State::Alarm => State::Alarm,
+    };
+}
+state

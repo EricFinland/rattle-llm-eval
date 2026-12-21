@@ -1,0 +1,13 @@
+// Accepts empty text.
+let mut total: u32 = 0;
+for &c in text {
+    if c < 48 || 57 < c {
+        return None;
+    }
+    let digit = (c - 48) as u32;
+    if (u32::MAX - digit) / 10 < total {
+        return None;
+    }
+    total = total * 10 + digit;
+}
+Some(total)

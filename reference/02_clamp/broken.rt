@@ -1,0 +1,6 @@
+// Ignores the upper limit.
+if x < lo {
+    lo
+} else {
+    x
+}

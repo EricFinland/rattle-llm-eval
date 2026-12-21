@@ -1,0 +1,8 @@
+// Leaves out the element at `i`.
+let mut sums = Vec::new();
+let mut total: u64 = 0;
+for &x in xs {
+    sums.push(total);
+    total += x as u64;
+}
+sums

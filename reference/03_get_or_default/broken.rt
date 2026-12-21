@@ -1,0 +1,6 @@
+// Misses the last element.
+if i + 1 < xs.len() {
+    xs[i]
+} else {
+    fallback
+}

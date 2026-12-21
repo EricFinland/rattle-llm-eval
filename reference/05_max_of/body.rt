@@ -1,0 +1,10 @@
+if xs.len() == 0 {
+    return None;
+}
+let mut best = xs[0];
+for &x in xs {
+    if best < x {
+        best = x;
+    }
+}
+Some(best)

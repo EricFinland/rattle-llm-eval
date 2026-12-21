@@ -1,0 +1,8 @@
+let mut x = a;
+let mut y = b;
+while y != 0 {
+    let r = x % y;
+    x = y;
+    y = r;
+}
+x
