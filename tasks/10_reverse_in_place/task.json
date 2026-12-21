@@ -1,0 +1,19 @@
+{
+  "id": "10_reverse_in_place",
+  "crate": "reverse_in_place",
+  "function": "reverse_in_place",
+  "difficulty": "hard",
+  "proof_skills": [
+    "mutation",
+    "index loop",
+    "loop invariant"
+  ],
+  "banned_methods": [
+    "reverse",
+    "rev"
+  ],
+  "contract_gaps": [
+    "The contract doesn't rule out copying through a `Vec`."
+  ],
+  "verified_with_rattle": false
+}

@@ -1,0 +1,14 @@
+{
+  "id": "01_midpoint",
+  "crate": "midpoint",
+  "function": "midpoint",
+  "difficulty": "easy",
+  "proof_skills": [
+    "overflow"
+  ],
+  "banned_methods": [
+    "midpoint"
+  ],
+  "contract_gaps": [],
+  "verified_with_rattle": false
+}

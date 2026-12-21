@@ -1,0 +1,7 @@
+from RattleGenerated.Prelude use List, Some, ℕ, ◌<◌, ◌≡◌, ◌≤◌
+pub from native.List use get_elem?
+
+-- Every earlier element is at most every later one.
+abbrev pub Sorted : List ℕ → Type 0
+Sorted xs =
+    (i j x y : ℕ) → i < j → get_elem? xs i ≡ Some x → get_elem? xs j ≡ Some y → x ≤ y

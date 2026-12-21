@@ -1,0 +1,11 @@
+#![targets("x86_64-linux")]
+
+// {{HELPERS}}
+
+/// Whether no element is larger than the one after it.
+#[total]
+pub fn is_sorted(xs: &[u32]) -> bool
+    ensures { (result ≡ true) ↔ specs.Sorted xs.now }
+{
+    // {{BODY}}
+}

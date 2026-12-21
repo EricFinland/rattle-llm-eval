@@ -1,0 +1,16 @@
+{
+  "id": "04_sum",
+  "crate": "sum",
+  "function": "sum",
+  "difficulty": "easy",
+  "proof_skills": [
+    "loop invariant",
+    "overflow"
+  ],
+  "banned_methods": [
+    "sum",
+    "fold"
+  ],
+  "contract_gaps": [],
+  "verified_with_rattle": false
+}

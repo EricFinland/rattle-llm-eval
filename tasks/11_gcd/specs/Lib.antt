@@ -1,0 +1,5 @@
+from Prim.Native.Nat use ℕ, ◌∣◌
+
+-- `g` divides both, and every common divisor divides `g`.
+abbrev pub IsGcd : (a b g : ℕ) → Type 0
+IsGcd a b g = (g ∣ a) × (g ∣ b) × ((c : ℕ) → c ∣ a → c ∣ b → c ∣ g)

@@ -1,0 +1,4 @@
+/build/
+/bazel-*
+__pycache__/
+*.pdb

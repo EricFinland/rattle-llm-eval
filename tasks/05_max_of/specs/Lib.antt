@@ -1,0 +1,9 @@
+from RattleGenerated.Prelude use List, None, Option, Some, [], max, ℕ, ◌∷◌
+
+abbrev pub larger : ℕ → Option ℕ → ℕ
+larger x None = x
+larger x (Some best) = max x best
+
+abbrev pub maximum : List ℕ → Option ℕ
+maximum [] = None
+maximum (x ∷ rest) = Some (larger x (maximum rest))

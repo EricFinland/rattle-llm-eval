@@ -1,0 +1,15 @@
+{
+  "id": "08_turnstile",
+  "crate": "turnstile",
+  "function": "turnstile",
+  "difficulty": "medium",
+  "proof_skills": [
+    "enums",
+    "loop invariant"
+  ],
+  "banned_methods": [
+    "fold"
+  ],
+  "contract_gaps": [],
+  "verified_with_rattle": false
+}

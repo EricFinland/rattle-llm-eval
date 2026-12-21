@@ -1,0 +1,15 @@
+{
+  "id": "03_get_or_default",
+  "crate": "get_or_default",
+  "function": "get_or_default",
+  "difficulty": "easy",
+  "proof_skills": [
+    "bounds",
+    "branches"
+  ],
+  "banned_methods": [
+    "get"
+  ],
+  "contract_gaps": [],
+  "verified_with_rattle": false
+}

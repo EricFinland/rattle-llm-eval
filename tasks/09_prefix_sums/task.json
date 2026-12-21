@@ -1,0 +1,17 @@
+{
+  "id": "09_prefix_sums",
+  "crate": "prefix_sums",
+  "function": "prefix_sums",
+  "difficulty": "medium",
+  "proof_skills": [
+    "loop invariant",
+    "induction",
+    "building a Vec"
+  ],
+  "banned_methods": [
+    "scan",
+    "sum"
+  ],
+  "contract_gaps": [],
+  "verified_with_rattle": false
+}

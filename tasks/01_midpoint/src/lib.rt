@@ -1,0 +1,12 @@
+#![targets("x86_64-linux")]
+
+// {{HELPERS}}
+
+/// The average of two numbers, rounded down.
+/// The sum in the contract is over the naturals, so it can't overflow. The one in the code can.
+#[total]
+pub fn midpoint(a: u32, b: u32) -> u32
+    ensures { result ≡ (a + b) / 2 }
+{
+    // {{BODY}}
+}

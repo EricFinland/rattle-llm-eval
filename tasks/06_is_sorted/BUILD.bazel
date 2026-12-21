@@ -1,0 +1,6 @@
+load("@rattle//bazel:rules.bzl", "rattle_library")
+
+rattle_library(
+    name = "is_sorted",
+    deps = ["@rattle//library/std"],
+)

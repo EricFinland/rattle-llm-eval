@@ -1,0 +1,25 @@
+#![targets("x86_64-linux")]
+
+#[derive(Clone, Copy)]
+pub enum State {
+    Locked,
+    Unlocked,
+    Alarm,
+}
+
+#[derive(Clone, Copy)]
+pub enum Event {
+    Coin,
+    Push,
+}
+
+// {{HELPERS}}
+
+/// Runs a turnstile through a list of events.
+/// A coin unlocks it and a push locks it again. Pushing it while locked sets off the alarm, which stays on.
+#[total]
+pub fn turnstile(s: State, events: &[Event]) -> State
+    ensures { result ≡ specs.run s events.now }
+{
+    // {{BODY}}
+}

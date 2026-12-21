@@ -1,0 +1,14 @@
+from Rattle.turnstile.types use Alarm, Coin, Event, Locked, Push, State, Unlocked
+from RattleGenerated.Prelude use List, [], ◌∷◌
+
+abbrev pub step : State → Event → State
+step Locked Coin = Unlocked
+step Locked Push = Alarm
+step Unlocked Coin = Unlocked
+step Unlocked Push = Locked
+step Alarm Coin = Alarm
+step Alarm Push = Alarm
+
+abbrev pub run : State → List Event → State
+run state [] = state
+run state (event ∷ rest) = run (step state event) rest

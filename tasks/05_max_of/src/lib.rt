@@ -1,0 +1,11 @@
+#![targets("x86_64-linux")]
+
+// {{HELPERS}}
+
+/// The largest element, or `None` for an empty slice.
+#[total]
+pub fn max_of(xs: &[u32]) -> Option<u32>
+    ensures { result ≡ specs.maximum xs.now }
+{
+    // {{BODY}}
+}

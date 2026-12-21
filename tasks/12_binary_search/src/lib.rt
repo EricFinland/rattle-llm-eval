@@ -1,0 +1,13 @@
+#![targets("x86_64-linux")]
+
+// {{HELPERS}}
+
+/// Finds an index of `key` in a sorted slice by binary search.
+#[total]
+pub fn binary_search(xs: &[u32], key: u32) -> Option<usize>
+    requires { specs.Sorted xs.now }
+    ensures hit { (i : ℕ) → result ≡ Some i → specs.get_elem? xs.now i ≡ Some key }
+    ensures miss { result ≡ None → (i : ℕ) → specs.get_elem? xs.now i ≢ Some key }
+{
+    // {{BODY}}
+}

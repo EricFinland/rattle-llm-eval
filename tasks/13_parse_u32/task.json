@@ -1,0 +1,19 @@
+{
+  "id": "13_parse_u32",
+  "crate": "parse_u32",
+  "function": "parse_u32",
+  "difficulty": "hard",
+  "proof_skills": [
+    "parsing",
+    "overflow",
+    "early return",
+    "loop invariant"
+  ],
+  "banned_methods": [
+    "parse",
+    "from_str_radix",
+    "from_ascii"
+  ],
+  "contract_gaps": [],
+  "verified_with_rattle": false
+}

@@ -1,0 +1,12 @@
+#![targets("x86_64-linux")]
+
+// {{HELPERS}}
+
+/// Sorts a slice in place, smallest first, by insertion sort.
+#[total]
+pub fn insertion_sort(xs: &mut [u32])
+    ensures sorted { specs.Sorted xs.new }
+    ensures permutes { specs.Perm xs.old xs.new }
+{
+    // {{BODY}}
+}

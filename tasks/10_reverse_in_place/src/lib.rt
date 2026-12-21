@@ -1,0 +1,11 @@
+#![targets("x86_64-linux")]
+
+// {{HELPERS}}
+
+/// Reverses a slice in place.
+#[total]
+pub fn reverse_in_place(xs: &mut [u32])
+    ensures { xs.new ≡ specs.reverse xs.old }
+{
+    // {{BODY}}
+}

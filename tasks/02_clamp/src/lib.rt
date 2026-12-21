@@ -1,0 +1,14 @@
+#![targets("x86_64-linux")]
+
+// {{HELPERS}}
+
+/// Limits `x` to the range from `lo` to `hi`.
+#[total]
+pub fn clamp(x: i32, lo: i32, hi: i32) -> i32
+    requires { lo ≤ℤ hi }
+    ensures below { x <ℤ lo → result ≡ lo }
+    ensures above { hi <ℤ x → result ≡ hi }
+    ensures within { lo ≤ℤ x → x ≤ℤ hi → result ≡ x }
+{
+    // {{BODY}}
+}

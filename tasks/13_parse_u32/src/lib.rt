@@ -1,0 +1,12 @@
+#![targets("x86_64-linux")]
+
+// {{HELPERS}}
+
+/// Parses decimal digits.
+/// It gives `None` for empty text, for any other byte (also a sign), and for a number that doesn't fit. Leading zeros are fine.
+#[total]
+pub fn parse_u32(text: &[u8]) -> Option<u32>
+    ensures { result ≡ specs.parse text.now }
+{
+    // {{BODY}}
+}

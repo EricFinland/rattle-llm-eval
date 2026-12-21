@@ -1,0 +1,14 @@
+from RattleGenerated.Prelude use List, None, Option, Some, [], cond, leb, ltb, ℕ, ◌&&◌, ◌*◌, ◌+◌, ◌-◌, ◌^◌, ◌∷◌
+
+-- The number that the digits spell, of any size. The digits 0 to 9 are the bytes 48 to 57.
+abbrev pub value : (seen : ℕ) → List ℕ → Option ℕ
+value seen [] = Some seen
+value seen (c ∷ rest) = cond (leb 48 c && leb c 57) (value (seen * 10 + (c - 48)) rest) None
+
+abbrev pub fits : Option ℕ → Option ℕ
+fits None = None
+fits (Some n) = cond (ltb n (2 ^ 32)) (Some n) None
+
+abbrev pub parse : List ℕ → Option ℕ
+parse [] = None
+parse (c ∷ rest) = fits (value 0 (c ∷ rest))

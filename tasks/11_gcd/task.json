@@ -1,0 +1,13 @@
+{
+  "id": "11_gcd",
+  "crate": "gcd",
+  "function": "gcd",
+  "difficulty": "hard",
+  "proof_skills": [
+    "termination measure",
+    "divisibility"
+  ],
+  "banned_methods": [],
+  "contract_gaps": [],
+  "verified_with_rattle": false
+}

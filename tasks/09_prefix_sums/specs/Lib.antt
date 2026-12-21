@@ -1,0 +1,12 @@
+from Prim.Native.Nat use suc
+from RattleGenerated.Prelude use List, Some, [], length, take, ℕ, ◌+◌, ◌<◌, ◌∷◌, ◌≡◌
+from native.List use get_elem?
+
+abbrev pub sum : List ℕ → ℕ
+sum [] = 0
+sum (x ∷ rest) = x + sum rest
+
+abbrev pub ArePrefixSums : (xs sums : List ℕ) → Type 0
+ArePrefixSums xs sums =
+    (length sums ≡ length xs)
+    × ((i : ℕ) → i < length xs → get_elem? sums i ≡ Some (sum (take (suc i) xs)))

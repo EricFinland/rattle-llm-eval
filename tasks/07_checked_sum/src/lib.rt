@@ -1,0 +1,12 @@
+#![targets("x86_64-linux")]
+
+// {{HELPERS}}
+
+/// The sum of a slice, or `None` if it doesn't fit.
+#[total]
+pub fn checked_sum(xs: &[u32]) -> Option<u32>
+    ensures fits { (v : ℕ) → result ≡ Some v → v ≡ specs.sum xs.now }
+    ensures overflows { result ≡ None → 2 ^ 32 ≤ specs.sum xs.now }
+{
+    // {{BODY}}
+}

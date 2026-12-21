@@ -1,0 +1,12 @@
+#![targets("x86_64-linux")]
+
+// {{HELPERS}}
+
+/// The sum of a slice. The limit on its length is what rules out an overflow.
+#[total]
+pub fn sum(xs: &[u32]) -> u64
+    requires { length xs.now < 2 ^ 32 }
+    ensures { result ≡ specs.sum xs.now }
+{
+    // {{BODY}}
+}

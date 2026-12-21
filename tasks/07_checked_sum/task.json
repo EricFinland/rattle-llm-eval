@@ -1,0 +1,18 @@
+{
+  "id": "07_checked_sum",
+  "crate": "checked_sum",
+  "function": "checked_sum",
+  "difficulty": "medium",
+  "proof_skills": [
+    "loop invariant",
+    "overflow",
+    "early return"
+  ],
+  "banned_methods": [
+    "sum",
+    "fold",
+    "try_fold"
+  ],
+  "contract_gaps": [],
+  "verified_with_rattle": false
+}

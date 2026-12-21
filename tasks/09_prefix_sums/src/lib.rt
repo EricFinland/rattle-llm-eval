@@ -1,0 +1,12 @@
+#![targets("x86_64-linux")]
+
+// {{HELPERS}}
+
+/// Item `i` of the result is the sum of the first `i + 1` elements.
+#[total]
+pub fn prefix_sums(xs: &[u32]) -> Vec<u64>
+    requires { length xs.now < 2 ^ 32 }
+    ensures { specs.ArePrefixSums xs.now result }
+{
+    // {{BODY}}
+}

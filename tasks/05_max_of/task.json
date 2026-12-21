@@ -1,0 +1,17 @@
+{
+  "id": "05_max_of",
+  "crate": "max_of",
+  "function": "max_of",
+  "difficulty": "medium",
+  "proof_skills": [
+    "loop invariant",
+    "induction"
+  ],
+  "banned_methods": [
+    "max",
+    "fold",
+    "reduce"
+  ],
+  "contract_gaps": [],
+  "verified_with_rattle": false
+}

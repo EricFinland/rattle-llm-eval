@@ -1,0 +1,18 @@
+{
+  "id": "06_is_sorted",
+  "crate": "is_sorted",
+  "function": "is_sorted",
+  "difficulty": "medium",
+  "proof_skills": [
+    "loop invariant",
+    "induction",
+    "both directions of an iff"
+  ],
+  "banned_methods": [
+    "is_sorted",
+    "is_sorted_by",
+    "is_sorted_by_key"
+  ],
+  "contract_gaps": [],
+  "verified_with_rattle": false
+}

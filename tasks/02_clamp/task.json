@@ -1,0 +1,17 @@
+{
+  "id": "02_clamp",
+  "crate": "clamp",
+  "function": "clamp",
+  "difficulty": "easy",
+  "proof_skills": [
+    "branches",
+    "signed integers"
+  ],
+  "banned_methods": [
+    "clamp",
+    "min",
+    "max"
+  ],
+  "contract_gaps": [],
+  "verified_with_rattle": false
+}

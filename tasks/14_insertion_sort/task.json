@@ -1,0 +1,24 @@
+{
+  "id": "14_insertion_sort",
+  "crate": "insertion_sort",
+  "function": "insertion_sort",
+  "difficulty": "hard",
+  "proof_skills": [
+    "nested loops",
+    "mutation",
+    "permutation"
+  ],
+  "banned_methods": [
+    "sort",
+    "sort_by",
+    "sort_by_key",
+    "sort_unstable",
+    "sort_unstable_by",
+    "sort_unstable_by_key",
+    "select_nth_unstable"
+  ],
+  "contract_gaps": [
+    "Any sorting algorithm meets this contract."
+  ],
+  "verified_with_rattle": false
+}
