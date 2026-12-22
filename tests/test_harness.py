@@ -35,12 +35,15 @@ class Guard(unittest.TestCase):
         return guard.problems(ALL["sum"], Answer(body=body, **parts))
 
     def test_allows_ordinary_code(self):
+        self.assertEqual(self.refused("let c = '\"'; 'a: loop { break 'a }", helpers="fn f<'a>(x: &'a u32) -> &'a u32 { x }"), [])
         self.assertEqual(self.refused("// it's fine: \"unsafe\"\nlet r#x = b'}';\nsum(&xs[1..]) + core::mem::take(&mut y)", helpers="#[total]\nfn sum_from(i: usize) -> u64 { 0 }"), [])
 
     def test_sees_through_comments_and_strings(self):
         self.assertTrue(self.refused('"//"; unsafe {}'))
         self.assertTrue(self.refused("xs.iter() . sum::<u64> ()"))
         self.assertTrue(self.refused("/* /* */"))
+        self.assertTrue(self.refused('let a = r"\\"; unsafe {} let b = r"\\";'))
+        self.assertTrue(self.refused(proofs="{--} axiom x : A"))
 
     def test_brackets(self):
         for body in ("}{", "(]", "{"):

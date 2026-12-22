@@ -19,6 +19,7 @@ FORBIDDEN = [
     (r"\b(?!prove\b)[A-Za-z_]\w*\s*!\s*[\(\[{]", "calls a macro other than `prove!`"),
     (rf"\b(struct|enum|fn|const)\s+({'|'.join(RESERVED)})\b", "declares a name that the contract relies on"),
     (r"\{\{", "contains a template marker"),
+    (r"\baxiom\b", "declares an axiom"),
 ]
 FORBIDDEN_PROOF = [
     (r"(?<!\S)axiom(?!\S)", "declares an axiom"),
@@ -42,6 +43,8 @@ def strip(text):
             if depth:
                 return "".join(out), "leaves a comment open, which could swallow the contract"
             out.append(" ")
+        elif raw := re.compile(r'\b(r|br|cr)#*"').match(text, i):
+            return "".join(out), f"uses a raw string, {raw.group()}, which this check can't read"
         elif text[i] == '"':
             end = re.compile(r'"(\\.|[^"\\])*"', re.S).match(text, i)
             if not end:
@@ -79,10 +82,12 @@ def problems(task, answer):
             found.append(f"The {name} closes a bracket that it didn't open, or leaves one open.")
         found += [f"The {name} {why}." for pattern, why in FORBIDDEN if re.search(pattern, code)]
         for method in task.banned_methods:
-            if re.search(rf"(\.|::)\s*{method}\s*(::\s*<[^()]*>\s*)?\(", code):
-                found.append(f"The {name} calls `{method}` from the library, which already solves this task.")
+            # Without a call too, since a method can be passed around as a value.
+            if re.search(rf"(\.|::)\s*{method}\b", code):
+                found.append(f"The {name} uses `{method}` from the library, which already solves this task.")
     for name, text in (("invariants", answer.invariants), ("proof", answer.proofs)):
-        code = re.sub(r"--.*", "", text)
+        # A line comment can start inside of a block comment, so with block comments nothing is skipped.
+        code = text if "{-" in text else re.sub(r"--.*", "", text)
         found += [f"The {name} file {why}." for pattern, why in FORBIDDEN_PROOF if re.search(pattern, code)]
     if not answer.body.strip():
         found.append("The body is empty.")
