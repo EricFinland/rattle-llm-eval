@@ -1,0 +1,56 @@
+"""The command line. Run `python -m rattle_eval --help`."""
+import argparse
+import sys
+
+from . import check, models, mutate, report, runner, site, tasks
+
+
+def main():
+    sys.stdout.reconfigure(encoding="utf-8")
+    parser = argparse.ArgumentParser(prog="python -m rattle_eval", description=__doc__.split(".")[0] + ".")
+    commands = parser.add_subparsers(dest="command", required=True)
+    for name, text in (("check", "check the tasks, references and cheats"), ("mutate", "break every reference in small ways, and see what the contracts catch")):
+        commands.add_parser(name, help=text).add_argument("tasks", nargs="*", help="parts of task names")
+    go = commands.add_parser("run", help="ask a model")
+    go.add_argument("tasks", nargs="*", help="parts of task names")
+    go.add_argument("--model", required=True, help="ollama:NAME, command:LINE or scripted:broken,reference")
+    go.add_argument("--name", required=True, help="the run's folder in results/runs")
+    go.add_argument("--track", choices=["code", "proof"], default="code")
+    go.add_argument("--docs", choices=["none", "skills", "full"], default="none", help="which of Rattle's documents the model gets")
+    go.add_argument("--samples", type=int, default=1)
+    go.add_argument("--tries", type=int, default=3)
+    go.add_argument("--allow-paid", action="store_true", help="allow a command that may cost money")
+    commands.add_parser("report", help="summarize a run").add_argument("name")
+    commands.add_parser("site", help="rebuild docs/index.html from the results")
+    args = parser.parse_args()
+
+    if args.command == "check":
+        results = list(check.everything(tasks.load(args.tasks)))
+        for passed, text in results:
+            if not passed:
+                print(f"FAIL  {text}")
+        failed = sum(not passed for passed, _ in results)
+        print(f"{len(results)} checks, {failed} failed. Rattle itself was not run.")
+        return bool(failed)
+    if args.command == "mutate":
+        chosen = tasks.load(args.tasks)
+        rows = mutate.run(chosen)
+        for s in mutate.summarize(chosen, rows):
+            print(f"{s['task']:20} caught {s['caught']:3}  allowed {s['allowed']:2}  equivalent {s['equivalent']:2}")
+        if not args.tasks:
+            print("Wrote", mutate.save(chosen, rows))
+    if args.command == "run":
+        try:
+            runner.run(tasks.load(args.tasks), args.name, args.model, args.track, args.docs, args.samples, args.tries, args.allow_paid)
+        except models.NeedsConsent as problem:
+            raise SystemExit(str(problem))
+        report.write(args.name)
+    if args.command == "report":
+        print(report.write(args.name))
+    if args.command == "site":
+        print("Wrote", site.build())
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

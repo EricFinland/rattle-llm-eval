@@ -1,0 +1,129 @@
+"""Tests of the harness. Run `python -m unittest`. They need rustc, but no Rattle and no model."""
+import shutil
+import unittest
+
+from rattle_eval import check, grade_rattle, grade_tests, guard, models, mutate, prompts, report, runner, tasks
+from rattle_eval.tasks import Answer
+
+ALL = {t.crate: t for t in tasks.load()}
+
+
+class Parsing(unittest.TestCase):
+    def test_tags(self):
+        answer = prompts.parse("Sure!\n<helpers>\nfn f() {}\n</helpers>\n<body>\n    let x = 1;\n    x\n</body>", "sum")
+        self.assertEqual(answer, Answer(body="let x = 1;\nx", helpers="fn f() {}"))
+
+    def test_fence_inside_of_tags(self):
+        self.assertEqual(prompts.parse("<body>\n```rust\na + b\n```\n</body>", "midpoint").body, "a + b")
+
+    def test_repeated_function_with_clauses(self):
+        reply = "```\nfn helper() {}\n#[total]\npub fn sum(xs: &[u32]) -> u64\n    requires { a }\n    ensures { b }\n{\n    if c { d } else { e }\n}\n```"
+        self.assertEqual(prompts.parse(reply, "sum"), Answer(body="if c { d } else { e }", helpers="fn helper() {}"))
+
+    def test_nothing(self):
+        self.assertIsNone(prompts.parse("I can't do that.", "sum"))
+
+    def test_no_prompt_shows_an_answer(self):
+        for task in ALL.values():
+            shown = prompts.first(task, "proof")
+            self.assertNotIn(task.reference().body.strip(), shown)
+            self.assertNotIn("{{", shown)
+
+
+class Guard(unittest.TestCase):
+    def refused(self, body="0", **parts):
+        return guard.problems(ALL["sum"], Answer(body=body, **parts))
+
+    def test_allows_ordinary_code(self):
+        self.assertEqual(self.refused("// it's fine: \"unsafe\"\nlet r#x = b'}';\nsum(&xs[1..]) + core::mem::take(&mut y)", helpers="#[total]\nfn sum_from(i: usize) -> u64 { 0 }"), [])
+
+    def test_sees_through_comments_and_strings(self):
+        self.assertTrue(self.refused('"//"; unsafe {}'))
+        self.assertTrue(self.refused("xs.iter() . sum::<u64> ()"))
+        self.assertTrue(self.refused("/* /* */"))
+
+    def test_brackets(self):
+        for body in ("}{", "(]", "{"):
+            self.assertTrue(self.refused(body), body)
+
+    def test_proof_comments_are_fine(self):
+        self.assertEqual(self.refused(proofs="-- no axiom here, is there?\nf = get_elem? xs"), [])
+
+
+class Tests(unittest.TestCase):
+    def test_outcomes(self):
+        cases = {"a / 2 + b / 2 + (a % 2 + b % 2) / 2": "same", "a": "wrong", "(a + b) / 2": "wrong", "nonsense": "rejected", "loop {}": "wrong"}
+        for body, outcome in cases.items():
+            self.assertEqual(grade_tests.test(ALL["midpoint"], Answer(body)).outcome, outcome, body)
+
+    def test_another_allowed_answer(self):
+        scan = "let mut i = 0;\nwhile i < xs.len() {\n    if xs[i] == key {\n        return Some(i);\n    }\n    i += 1;\n}\nNone"
+        self.assertEqual(grade_tests.test(ALL["binary_search"], Answer(scan)).outcome, "differs")
+
+    def test_counterexample_is_small(self):
+        tested = grade_tests.test(ALL["max_of"], ALL["max_of"].broken())
+        self.assertEqual((tested.input, tested.got, tested.want), ("[]", "Some(0)", "None"))
+
+
+class Mutants(unittest.TestCase):
+    def test_each_changes_one_line(self):
+        found = list(mutate.mutants("if a < 10 {\n    b += 1;\n}"))
+        self.assertIn((0, "if a < 10 {", "if a <= 10 {"), found)
+        self.assertIn((1, "    b += 1;", "    "), found)
+        self.assertEqual(len(found), len({(n, new) for n, _, new in found}))
+        self.assertTrue(all(old != new for _, old, new in found))
+
+
+class Rattle(unittest.TestCase):
+    def test_categories(self):
+        for text, category in {"error: Parse: expected an expression, found )": "syntax", "error: loop-i-preserved is open\n    goal length xs ≡ 3": "open goal",
+                               "omega: the goal does not follow from what it read": "proof error", "expected type ℕ, but this has type ℤ": "type",
+                               "exceeds antt's step or memory limit": "limit", "hm": "other"}.items():
+            self.assertEqual(grade_rattle.classify(text), category, text)
+
+    def test_crate_is_locked(self):
+        folder = tasks.ROOT / "build/test_crate"
+        self.addCleanup(shutil.rmtree, folder, ignore_errors=True)
+        (folder / "proofs").mkdir(parents=True, exist_ok=True)
+        (folder / "proofs/Old.antt").write_text("left from the last try")
+        task = ALL["sum"]
+        grade_rattle.write_crate(task, Answer("0", proofs="mod proofs where"), folder)
+        self.assertEqual(sorted(p.relative_to(folder).as_posix() for p in folder.rglob("*") if p.is_file()),
+                         ["BUILD.bazel", "proofs/Lib.antt", "specs/Lib.antt", "src/lib.rt"])
+        self.assertTrue(all(clause in tasks.read(folder / "src/lib.rt") for clause in task.clauses))
+
+
+class Running(unittest.TestCase):
+    def go(self, model, **options):
+        self.addCleanup(shutil.rmtree, runner.RUNS / "_test", ignore_errors=True)
+        return runner.run([ALL["midpoint"]], "_test", model, say=lambda _: None, **options)
+
+    def test_retry_and_resume(self):
+        rows = self.go("scripted:broken,reference")
+        self.assertEqual([(r["attempt"], r["passed"]) for r in rows], [(1, False), (2, True)])
+        self.assertEqual(self.go("scripted:broken,reference"), rows)
+        summary = report.write("_test")
+        self.assertEqual((summary["first"], summary["final"], summary["n"]), (0, 1, 1))
+
+    def test_gives_up(self):
+        self.assertEqual(len(self.go("scripted:broken", tries=2)), 2)
+
+    def test_paid_needs_consent(self):
+        with self.assertRaises(models.NeedsConsent):
+            self.go("command:anything")
+
+    def test_interval(self):
+        low, high = report.interval(5, 10)
+        self.assertAlmostEqual(low, 0.2366, 3)
+        self.assertAlmostEqual(high, 0.7634, 3)
+
+
+class Benchmark(unittest.TestCase):
+    def test_everything(self):
+        for passed, text in check.everything(list(ALL.values())):
+            with self.subTest(text):
+                self.assertTrue(passed, text)
+
+
+if __name__ == "__main__":
+    unittest.main()

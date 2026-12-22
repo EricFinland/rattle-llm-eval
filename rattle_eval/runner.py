@@ -1,0 +1,82 @@
+"""Asks a model for each task, grades the answer, and lets it try again with the grader's feedback.
+
+There are two tracks:
+- `code`: the model writes only the code, and tests grade it. It runs anywhere.
+- `proof`: the model also writes the proofs, and Rattle grades it. Tests run too, but the model never sees
+  their result. That way, the difference between the two shows what testing alone would have let through.
+"""
+import json
+import time
+from datetime import datetime, timezone
+
+from . import grade_rattle, grade_tests, guard, models, prompts
+from .tasks import ROOT
+
+RUNS = ROOT / "results/runs"
+
+
+def grade(task, answer, track):
+    """Gives (passed, category, feedback, details)."""
+    if answer is None:
+        return False, "format", "I couldn't find a <body> in it.", {}
+    if refused := guard.problems(task, answer):
+        return False, "not allowed", " ".join(refused), {"refused": refused}
+    tested = grade_tests.test(task, answer)
+    details = {"tests": tested.outcome, "input": tested.input, "got": tested.got, "want": tested.want}
+    if track == "code":
+        if tested.passed:
+            return True, "passed", "", details
+        category = "compile" if tested.outcome == "rejected" else "panic" if tested.got == "a panic" else "never ends" if "never ends" in tested.got else "wrong result"
+        return False, category, tested.feedback(), details
+    verified = grade_rattle.verify(task, answer)
+    return verified.passed, verified.category, verified.feedback(), details | {"verifier": verified.output}
+
+
+def attempt_all(task, model, track, docs, sample, tries, allow_paid):
+    ask = models.open_model(model, task, sample, allow_paid)
+    messages = [{"role": "user", "content": prompts.first(task, track, docs)}]
+    for number in range(1, tries + 1):
+        start = time.monotonic()
+        reply = ask(messages)
+        thought = time.monotonic()
+        answer = prompts.parse(reply, task.function)
+        passed, category, feedback, details = grade(task, answer, track)
+        yield {"model": model, "track": track, "docs": docs, "task": task.id, "difficulty": task.difficulty, "sample": sample, "attempt": number,
+               "passed": passed, "category": category, "model_seconds": round(thought - start, 1), "grade_seconds": round(time.monotonic() - thought, 1),
+               "body": answer.body if answer else "", "helpers": answer.helpers if answer else "", "reply": reply, "feedback": feedback, **details,
+               "at": datetime.now(timezone.utc).isoformat(timespec="seconds")}
+        if passed:
+            return
+        messages += [{"role": "assistant", "content": reply}, {"role": "user", "content": prompts.retry(feedback, track)}]
+
+
+def read_run(name):
+    path = RUNS / name / "attempts.jsonl"
+    return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines()] if path.exists() else []
+
+
+def run(tasks, name, model, track="code", docs="none", samples=1, tries=3, allow_paid=False, say=print):
+    """Runs what is missing. A run that was stopped picks up at the first unfinished task."""
+    if track == "proof" and not grade_rattle.is_ready():
+        raise SystemExit("The proof track needs Linux, Bazel, and RATTLE_DIR set to a bootstrapped clone of Rattle.")
+    done = {}
+    for row in read_run(name):
+        if (row["model"], row["track"], row["docs"]) != (model, track, docs):
+            raise SystemExit(f"The run {name} belongs to another model or setting. Pick another name.")
+        done[row["task"], row["sample"]] = row["passed"] or row["attempt"] >= tries
+    path = RUNS / name / "attempts.jsonl"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    # Half of a task is dropped, since its conversation is gone.
+    kept = [row for row in read_run(name) if done[row["task"], row["sample"]]]
+    with path.open("w", encoding="utf-8", newline="\n") as file:
+        for row in kept:
+            file.write(json.dumps(row, ensure_ascii=False) + "\n")
+        for task in tasks:
+            for sample in range(samples):
+                if done.get((task.id, sample)):
+                    continue
+                for row in attempt_all(task, model, track, docs, sample, tries, allow_paid):
+                    file.write(json.dumps(row, ensure_ascii=False) + "\n")
+                    file.flush()
+                    say(f"{task.id:20} try {row['attempt']}: {row['category']} ({row['model_seconds']} s)")
+    return read_run(name)
