@@ -1,0 +1,3056 @@
+{
+ "summary": [
+  {
+   "task": "01_midpoint",
+   "caught": 18,
+   "allowed": 0,
+   "equivalent": 0,
+   "invalid": 0,
+   "strength": 1.0
+  },
+  {
+   "task": "02_clamp",
+   "caught": 8,
+   "allowed": 0,
+   "equivalent": 2,
+   "invalid": 0,
+   "strength": 1.0
+  },
+  {
+   "task": "03_get_or_default",
+   "caught": 2,
+   "allowed": 0,
+   "equivalent": 0,
+   "invalid": 1,
+   "strength": 1.0
+  },
+  {
+   "task": "04_sum",
+   "caught": 3,
+   "allowed": 0,
+   "equivalent": 0,
+   "invalid": 0,
+   "strength": 1.0
+  },
+  {
+   "task": "05_max_of",
+   "caught": 7,
+   "allowed": 0,
+   "equivalent": 1,
+   "invalid": 0,
+   "strength": 1.0
+  },
+  {
+   "task": "06_is_sorted",
+   "caught": 16,
+   "allowed": 0,
+   "equivalent": 0,
+   "invalid": 0,
+   "strength": 1.0
+  },
+  {
+   "task": "07_checked_sum",
+   "caught": 8,
+   "allowed": 0,
+   "equivalent": 0,
+   "invalid": 0,
+   "strength": 1.0
+  },
+  {
+   "task": "08_turnstile",
+   "caught": 5,
+   "allowed": 0,
+   "equivalent": 0,
+   "invalid": 4,
+   "strength": 1.0
+  },
+  {
+   "task": "09_prefix_sums",
+   "caught": 4,
+   "allowed": 0,
+   "equivalent": 0,
+   "invalid": 0,
+   "strength": 1.0
+  },
+  {
+   "task": "10_reverse_in_place",
+   "caught": 16,
+   "allowed": 0,
+   "equivalent": 0,
+   "invalid": 0,
+   "strength": 1.0
+  },
+  {
+   "task": "11_gcd",
+   "caught": 5,
+   "allowed": 0,
+   "equivalent": 0,
+   "invalid": 0,
+   "strength": 1.0
+  },
+  {
+   "task": "12_binary_search",
+   "caught": 18,
+   "allowed": 1,
+   "equivalent": 0,
+   "invalid": 0,
+   "strength": 0.9473684210526315
+  },
+  {
+   "task": "13_parse_u32",
+   "caught": 32,
+   "allowed": 0,
+   "equivalent": 0,
+   "invalid": 0,
+   "strength": 1.0
+  },
+  {
+   "task": "14_insertion_sort",
+   "caught": 27,
+   "allowed": 0,
+   "equivalent": 2,
+   "invalid": 0,
+   "strength": 1.0
+  },
+  {
+   "task": "15_isqrt",
+   "caught": 18,
+   "allowed": 0,
+   "equivalent": 0,
+   "invalid": 0,
+   "strength": 1.0
+  },
+  {
+   "task": "16_pow_mod",
+   "caught": 23,
+   "allowed": 0,
+   "equivalent": 0,
+   "invalid": 0,
+   "strength": 1.0
+  },
+  {
+   "task": "17_majority",
+   "caught": 28,
+   "allowed": 0,
+   "equivalent": 1,
+   "invalid": 0,
+   "strength": 1.0
+  },
+  {
+   "task": "18_max_subarray",
+   "caught": 9,
+   "allowed": 0,
+   "equivalent": 3,
+   "invalid": 0,
+   "strength": 1.0
+  },
+  {
+   "task": "19_run_length",
+   "caught": 16,
+   "allowed": 0,
+   "equivalent": 0,
+   "invalid": 0,
+   "strength": 1.0
+  },
+  {
+   "task": "20_varint",
+   "caught": 16,
+   "allowed": 0,
+   "equivalent": 0,
+   "invalid": 0,
+   "strength": 1.0
+  }
+ ],
+ "mutants": [
+  {
+   "task": "01_midpoint",
+   "line": 0,
+   "old": "a / 2 + b / 2 + (a % 2 + b % 2) / 2",
+   "new": "a / 2 - b / 2 + (a % 2 + b % 2) / 2",
+   "outcome": "wrong",
+   "input": "(3, 4)",
+   "got": "a panic",
+   "want": "3"
+  },
+  {
+   "task": "01_midpoint",
+   "line": 0,
+   "old": "a / 2 + b / 2 + (a % 2 + b % 2) / 2",
+   "new": "a / 2 + b / 2 - (a % 2 + b % 2) / 2",
+   "outcome": "wrong",
+   "input": "(3, 3)",
+   "got": "1",
+   "want": "3"
+  },
+  {
+   "task": "01_midpoint",
+   "line": 0,
+   "old": "a / 2 + b / 2 + (a % 2 + b % 2) / 2",
+   "new": "a / 2 + b / 2 + (a % 2 - b % 2) / 2",
+   "outcome": "wrong",
+   "input": "(4, 1)",
+   "got": "a panic",
+   "want": "2"
+  },
+  {
+   "task": "01_midpoint",
+   "line": 0,
+   "old": "a / 2 + b / 2 + (a % 2 + b % 2) / 2",
+   "new": "a * 2 + b / 2 + (a % 2 + b % 2) / 2",
+   "outcome": "wrong",
+   "input": "(3, 4)",
+   "got": "8",
+   "want": "3"
+  },
+  {
+   "task": "01_midpoint",
+   "line": 0,
+   "old": "a / 2 + b / 2 + (a % 2 + b % 2) / 2",
+   "new": "a / 2 + b * 2 + (a % 2 + b % 2) / 2",
+   "outcome": "wrong",
+   "input": "(3, 4)",
+   "got": "9",
+   "want": "3"
+  },
+  {
+   "task": "01_midpoint",
+   "line": 0,
+   "old": "a / 2 + b / 2 + (a % 2 + b % 2) / 2",
+   "new": "a / 2 + b / 2 + (a % 2 + b % 2) * 2",
+   "outcome": "wrong",
+   "input": "(3, 4)",
+   "got": "5",
+   "want": "3"
+  },
+  {
+   "task": "01_midpoint",
+   "line": 0,
+   "old": "a / 2 + b / 2 + (a % 2 + b % 2) / 2",
+   "new": "a / 2 + b / 2 + (a / 2 + b % 2) / 2",
+   "outcome": "wrong",
+   "input": "(4, 1)",
+   "got": "3",
+   "want": "2"
+  },
+  {
+   "task": "01_midpoint",
+   "line": 0,
+   "old": "a / 2 + b / 2 + (a % 2 + b % 2) / 2",
+   "new": "a / 2 + b / 2 + (a % 2 + b / 2) / 2",
+   "outcome": "wrong",
+   "input": "(3, 4)",
+   "got": "4",
+   "want": "3"
+  },
+  {
+   "task": "01_midpoint",
+   "line": 0,
+   "old": "a / 2 + b / 2 + (a % 2 + b % 2) / 2",
+   "new": "a / 1 + b / 2 + (a % 2 + b % 2) / 2",
+   "outcome": "wrong",
+   "input": "(3, 4)",
+   "got": "5",
+   "want": "3"
+  },
+  {
+   "task": "01_midpoint",
+   "line": 0,
+   "old": "a / 2 + b / 2 + (a % 2 + b % 2) / 2",
+   "new": "a / 3 + b / 2 + (a % 2 + b % 2) / 2",
+   "outcome": "wrong",
+   "input": "(4, 1)",
+   "got": "1",
+   "want": "2"
+  },
+  {
+   "task": "01_midpoint",
+   "line": 0,
+   "old": "a / 2 + b / 2 + (a % 2 + b % 2) / 2",
+   "new": "a / 2 + b / 1 + (a % 2 + b % 2) / 2",
+   "outcome": "wrong",
+   "input": "(3, 4)",
+   "got": "5",
+   "want": "3"
+  },
+  {
+   "task": "01_midpoint",
+   "line": 0,
+   "old": "a / 2 + b / 2 + (a % 2 + b % 2) / 2",
+   "new": "a / 2 + b / 3 + (a % 2 + b % 2) / 2",
+   "outcome": "wrong",
+   "input": "(3, 4)",
+   "got": "2",
+   "want": "3"
+  },
+  {
+   "task": "01_midpoint",
+   "line": 0,
+   "old": "a / 2 + b / 2 + (a % 2 + b % 2) / 2",
+   "new": "a / 2 + b / 2 + (a % 1 + b % 2) / 2",
+   "outcome": "wrong",
+   "input": "(3, 3)",
+   "got": "2",
+   "want": "3"
+  },
+  {
+   "task": "01_midpoint",
+   "line": 0,
+   "old": "a / 2 + b / 2 + (a % 2 + b % 2) / 2",
+   "new": "a / 2 + b / 2 + (a % 3 + b % 2) / 2",
+   "outcome": "wrong",
+   "input": "(4, 1)",
+   "got": "3",
+   "want": "2"
+  },
+  {
+   "task": "01_midpoint",
+   "line": 0,
+   "old": "a / 2 + b / 2 + (a % 2 + b % 2) / 2",
+   "new": "a / 2 + b / 2 + (a % 2 + b % 1) / 2",
+   "outcome": "wrong",
+   "input": "(3, 3)",
+   "got": "2",
+   "want": "3"
+  },
+  {
+   "task": "01_midpoint",
+   "line": 0,
+   "old": "a / 2 + b / 2 + (a % 2 + b % 2) / 2",
+   "new": "a / 2 + b / 2 + (a % 2 + b % 3) / 2",
+   "outcome": "wrong",
+   "input": "(3, 4)",
+   "got": "4",
+   "want": "3"
+  },
+  {
+   "task": "01_midpoint",
+   "line": 0,
+   "old": "a / 2 + b / 2 + (a % 2 + b % 2) / 2",
+   "new": "a / 2 + b / 2 + (a % 2 + b % 2) / 1",
+   "outcome": "wrong",
+   "input": "(3, 4)",
+   "got": "4",
+   "want": "3"
+  },
+  {
+   "task": "01_midpoint",
+   "line": 0,
+   "old": "a / 2 + b / 2 + (a % 2 + b % 2) / 2",
+   "new": "a / 2 + b / 2 + (a % 2 + b % 2) / 3",
+   "outcome": "wrong",
+   "input": "(3, 3)",
+   "got": "2",
+   "want": "3"
+  },
+  {
+   "task": "02_clamp",
+   "line": 0,
+   "old": "if x < lo {",
+   "new": "if x <= lo {",
+   "outcome": "same",
+   "input": "",
+   "got": "",
+   "want": ""
+  },
+  {
+   "task": "02_clamp",
+   "line": 0,
+   "old": "if x < lo {",
+   "new": "if x > lo {",
+   "outcome": "wrong",
+   "input": "(0, 2, 2)",
+   "got": "0",
+   "want": "2"
+  },
+  {
+   "task": "02_clamp",
+   "line": 1,
+   "old": "    lo",
+   "new": "    x",
+   "outcome": "wrong",
+   "input": "(0, 2, 2)",
+   "got": "0",
+   "want": "2"
+  },
+  {
+   "task": "02_clamp",
+   "line": 1,
+   "old": "    lo",
+   "new": "    hi",
+   "outcome": "wrong",
+   "input": "(1, 2, 4)",
+   "got": "4",
+   "want": "2"
+  },
+  {
+   "task": "02_clamp",
+   "line": 2,
+   "old": "} else if hi < x {",
+   "new": "} else if hi <= x {",
+   "outcome": "same",
+   "input": "",
+   "got": "",
+   "want": ""
+  },
+  {
+   "task": "02_clamp",
+   "line": 2,
+   "old": "} else if hi < x {",
+   "new": "} else if hi > x {",
+   "outcome": "wrong",
+   "input": "(0, 0, 4)",
+   "got": "4",
+   "want": "0"
+  },
+  {
+   "task": "02_clamp",
+   "line": 3,
+   "old": "    hi",
+   "new": "    x",
+   "outcome": "wrong",
+   "input": "(3, 1, 2)",
+   "got": "3",
+   "want": "2"
+  },
+  {
+   "task": "02_clamp",
+   "line": 3,
+   "old": "    hi",
+   "new": "    lo",
+   "outcome": "wrong",
+   "input": "(3, 1, 2)",
+   "got": "1",
+   "want": "2"
+  },
+  {
+   "task": "02_clamp",
+   "line": 5,
+   "old": "    x",
+   "new": "    lo",
+   "outcome": "wrong",
+   "input": "(1, 0, 2)",
+   "got": "0",
+   "want": "1"
+  },
+  {
+   "task": "02_clamp",
+   "line": 5,
+   "old": "    x",
+   "new": "    hi",
+   "outcome": "wrong",
+   "input": "(0, 0, 4)",
+   "got": "4",
+   "want": "0"
+  },
+  {
+   "task": "03_get_or_default",
+   "line": 0,
+   "old": "if i < xs.len() {",
+   "new": "if i <= xs.len() {",
+   "outcome": "wrong",
+   "input": "([], 0, 1)",
+   "got": "a panic",
+   "want": "1"
+  },
+  {
+   "task": "03_get_or_default",
+   "line": 0,
+   "old": "if i < xs.len() {",
+   "new": "if i > xs.len() {",
+   "outcome": "wrong",
+   "input": "([], 2, 3)",
+   "got": "a panic",
+   "want": "3"
+  },
+  {
+   "task": "04_sum",
+   "line": 0,
+   "old": "let mut total: u64 = 0;",
+   "new": "let mut total: u64 = 1;",
+   "outcome": "wrong",
+   "input": "[]",
+   "got": "1",
+   "want": "0"
+  },
+  {
+   "task": "04_sum",
+   "line": 2,
+   "old": "    total += x as u64;",
+   "new": "    total -= x as u64;",
+   "outcome": "wrong",
+   "input": "[4]",
+   "got": "a panic",
+   "want": "4"
+  },
+  {
+   "task": "04_sum",
+   "line": 2,
+   "old": "    total += x as u64;",
+   "new": "    ",
+   "outcome": "wrong",
+   "input": "[4]",
+   "got": "0",
+   "want": "4"
+  },
+  {
+   "task": "05_max_of",
+   "line": 0,
+   "old": "if xs.len() == 0 {",
+   "new": "if xs.len() != 0 {",
+   "outcome": "wrong",
+   "input": "[]",
+   "got": "a panic",
+   "want": "None"
+  },
+  {
+   "task": "05_max_of",
+   "line": 0,
+   "old": "if xs.len() == 0 {",
+   "new": "if xs.len() == 1 {",
+   "outcome": "wrong",
+   "input": "[]",
+   "got": "a panic",
+   "want": "None"
+  },
+  {
+   "task": "05_max_of",
+   "line": 1,
+   "old": "    return None;",
+   "new": "    return Some(0);",
+   "outcome": "wrong",
+   "input": "[]",
+   "got": "Some(0)",
+   "want": "None"
+  },
+  {
+   "task": "05_max_of",
+   "line": 1,
+   "old": "    return None;",
+   "new": "    ",
+   "outcome": "wrong",
+   "input": "[]",
+   "got": "a panic",
+   "want": "None"
+  },
+  {
+   "task": "05_max_of",
+   "line": 3,
+   "old": "let mut best = xs[0];",
+   "new": "let mut best = xs[1];",
+   "outcome": "wrong",
+   "input": "[4]",
+   "got": "a panic",
+   "want": "Some(4)"
+  },
+  {
+   "task": "05_max_of",
+   "line": 5,
+   "old": "    if best < x {",
+   "new": "    if best <= x {",
+   "outcome": "same",
+   "input": "",
+   "got": "",
+   "want": ""
+  },
+  {
+   "task": "05_max_of",
+   "line": 5,
+   "old": "    if best < x {",
+   "new": "    if best > x {",
+   "outcome": "wrong",
+   "input": "[0, 4]",
+   "got": "Some(0)",
+   "want": "Some(4)"
+  },
+  {
+   "task": "05_max_of",
+   "line": 6,
+   "old": "        best = x;",
+   "new": "        ",
+   "outcome": "wrong",
+   "input": "[0, 4]",
+   "got": "Some(0)",
+   "want": "Some(4)"
+  },
+  {
+   "task": "06_is_sorted",
+   "line": 0,
+   "old": "let mut i = 1;",
+   "new": "let mut i = 0;",
+   "outcome": "wrong",
+   "input": "[4]",
+   "got": "a panic",
+   "want": "true"
+  },
+  {
+   "task": "06_is_sorted",
+   "line": 0,
+   "old": "let mut i = 1;",
+   "new": "let mut i = 2;",
+   "outcome": "wrong",
+   "input": "[4, 2]",
+   "got": "true",
+   "want": "false"
+  },
+  {
+   "task": "06_is_sorted",
+   "line": 1,
+   "old": "while i < xs.len() {",
+   "new": "while i <= xs.len() {",
+   "outcome": "wrong",
+   "input": "[4]",
+   "got": "a panic",
+   "want": "true"
+  },
+  {
+   "task": "06_is_sorted",
+   "line": 1,
+   "old": "while i < xs.len() {",
+   "new": "while i > xs.len() {",
+   "outcome": "wrong",
+   "input": "[]",
+   "got": "a panic",
+   "want": "true"
+  },
+  {
+   "task": "06_is_sorted",
+   "line": 2,
+   "old": "    if xs[i] < xs[i - 1] {",
+   "new": "    if xs[i] <= xs[i - 1] {",
+   "outcome": "wrong",
+   "input": "[1, 1]",
+   "got": "false",
+   "want": "true"
+  },
+  {
+   "task": "06_is_sorted",
+   "line": 2,
+   "old": "    if xs[i] < xs[i - 1] {",
+   "new": "    if xs[i] > xs[i - 1] {",
+   "outcome": "wrong",
+   "input": "[0, 4]",
+   "got": "false",
+   "want": "true"
+  },
+  {
+   "task": "06_is_sorted",
+   "line": 2,
+   "old": "    if xs[i] < xs[i - 1] {",
+   "new": "    if xs[i] < xs[i + 1] {",
+   "outcome": "wrong",
+   "input": "[0, 4]",
+   "got": "a panic",
+   "want": "true"
+  },
+  {
+   "task": "06_is_sorted",
+   "line": 2,
+   "old": "    if xs[i] < xs[i - 1] {",
+   "new": "    if xs[i] < xs[i - 0] {",
+   "outcome": "wrong",
+   "input": "[4, 2]",
+   "got": "true",
+   "want": "false"
+  },
+  {
+   "task": "06_is_sorted",
+   "line": 2,
+   "old": "    if xs[i] < xs[i - 1] {",
+   "new": "    if xs[i] < xs[i - 2] {",
+   "outcome": "wrong",
+   "input": "[0, 4]",
+   "got": "a panic",
+   "want": "true"
+  },
+  {
+   "task": "06_is_sorted",
+   "line": 3,
+   "old": "        return false;",
+   "new": "        return true;",
+   "outcome": "wrong",
+   "input": "[4, 2]",
+   "got": "true",
+   "want": "false"
+  },
+  {
+   "task": "06_is_sorted",
+   "line": 3,
+   "old": "        return false;",
+   "new": "        ",
+   "outcome": "wrong",
+   "input": "[4, 2]",
+   "got": "true",
+   "want": "false"
+  },
+  {
+   "task": "06_is_sorted",
+   "line": 5,
+   "old": "    i += 1;",
+   "new": "    i -= 1;",
+   "outcome": "wrong",
+   "input": "[0, 4]",
+   "got": "a panic",
+   "want": "true"
+  },
+  {
+   "task": "06_is_sorted",
+   "line": 5,
+   "old": "    i += 1;",
+   "new": "    i += 0;",
+   "outcome": "wrong",
+   "input": "[3, 4, 4, 2408491475, 2737756863, 3312865401, 4294967295]",
+   "got": "no answer: it never ends",
+   "want": "true"
+  },
+  {
+   "task": "06_is_sorted",
+   "line": 5,
+   "old": "    i += 1;",
+   "new": "    i += 2;",
+   "outcome": "wrong",
+   "input": "[1, 4, 0]",
+   "got": "true",
+   "want": "false"
+  },
+  {
+   "task": "06_is_sorted",
+   "line": 5,
+   "old": "    i += 1;",
+   "new": "    ",
+   "outcome": "wrong",
+   "input": "[3, 4, 4, 2408491475, 2737756863, 3312865401, 4294967295]",
+   "got": "no answer: it never ends",
+   "want": "true"
+  },
+  {
+   "task": "06_is_sorted",
+   "line": 7,
+   "old": "true",
+   "new": "false",
+   "outcome": "wrong",
+   "input": "[]",
+   "got": "false",
+   "want": "true"
+  },
+  {
+   "task": "07_checked_sum",
+   "line": 0,
+   "old": "let mut total: u32 = 0;",
+   "new": "let mut total: u32 = 1;",
+   "outcome": "wrong",
+   "input": "[]",
+   "got": "Some(1)",
+   "want": "Some(0)"
+  },
+  {
+   "task": "07_checked_sum",
+   "line": 2,
+   "old": "    if u32::MAX - total < x {",
+   "new": "    if u32::MAX - total <= x {",
+   "outcome": "wrong",
+   "input": "[4294967295]",
+   "got": "None",
+   "want": "Some(4294967295)"
+  },
+  {
+   "task": "07_checked_sum",
+   "line": 2,
+   "old": "    if u32::MAX - total < x {",
+   "new": "    if u32::MAX - total > x {",
+   "outcome": "wrong",
+   "input": "[4]",
+   "got": "None",
+   "want": "Some(4)"
+  },
+  {
+   "task": "07_checked_sum",
+   "line": 2,
+   "old": "    if u32::MAX - total < x {",
+   "new": "    if u32::MAX + total < x {",
+   "outcome": "wrong",
+   "input": "[4, 2]",
+   "got": "a panic",
+   "want": "Some(6)"
+  },
+  {
+   "task": "07_checked_sum",
+   "line": 3,
+   "old": "        return None;",
+   "new": "        return Some(0);",
+   "outcome": "wrong",
+   "input": "[4294967293, 4]",
+   "got": "Some(0)",
+   "want": "None"
+  },
+  {
+   "task": "07_checked_sum",
+   "line": 3,
+   "old": "        return None;",
+   "new": "        ",
+   "outcome": "wrong",
+   "input": "[4294967293, 4]",
+   "got": "a panic",
+   "want": "None"
+  },
+  {
+   "task": "07_checked_sum",
+   "line": 5,
+   "old": "    total += x;",
+   "new": "    total -= x;",
+   "outcome": "wrong",
+   "input": "[4]",
+   "got": "a panic",
+   "want": "Some(4)"
+  },
+  {
+   "task": "07_checked_sum",
+   "line": 5,
+   "old": "    total += x;",
+   "new": "    ",
+   "outcome": "wrong",
+   "input": "[4]",
+   "got": "Some(0)",
+   "want": "Some(4)"
+  },
+  {
+   "task": "08_turnstile",
+   "line": 4,
+   "old": "            Event::Coin => State::Unlocked,",
+   "new": "            Event::Coin => State::Locked,",
+   "outcome": "wrong",
+   "input": "(\"Locked\", [\"Coin\"])",
+   "got": "\"Locked\"",
+   "want": "\"Unlocked\""
+  },
+  {
+   "task": "08_turnstile",
+   "line": 5,
+   "old": "            Event::Push => State::Alarm,",
+   "new": "            Event::Push => State::Unlocked,",
+   "outcome": "wrong",
+   "input": "(\"Locked\", [\"Push\"])",
+   "got": "\"Unlocked\"",
+   "want": "\"Alarm\""
+  },
+  {
+   "task": "08_turnstile",
+   "line": 8,
+   "old": "            Event::Coin => State::Unlocked,",
+   "new": "            Event::Coin => State::Locked,",
+   "outcome": "wrong",
+   "input": "(\"Unlocked\", [\"Coin\"])",
+   "got": "\"Locked\"",
+   "want": "\"Unlocked\""
+  },
+  {
+   "task": "08_turnstile",
+   "line": 9,
+   "old": "            Event::Push => State::Locked,",
+   "new": "            Event::Push => State::Alarm,",
+   "outcome": "wrong",
+   "input": "(\"Unlocked\", [\"Push\"])",
+   "got": "\"Alarm\"",
+   "want": "\"Locked\""
+  },
+  {
+   "task": "08_turnstile",
+   "line": 11,
+   "old": "        State::Alarm => State::Alarm,",
+   "new": "        State::Alarm => State::Unlocked,",
+   "outcome": "wrong",
+   "input": "(\"Alarm\", [\"Coin\"])",
+   "got": "\"Unlocked\"",
+   "want": "\"Alarm\""
+  },
+  {
+   "task": "09_prefix_sums",
+   "line": 1,
+   "old": "let mut total: u64 = 0;",
+   "new": "let mut total: u64 = 1;",
+   "outcome": "wrong",
+   "input": "[4]",
+   "got": "[5]",
+   "want": "[4]"
+  },
+  {
+   "task": "09_prefix_sums",
+   "line": 3,
+   "old": "    total += x as u64;",
+   "new": "    total -= x as u64;",
+   "outcome": "wrong",
+   "input": "[4]",
+   "got": "a panic",
+   "want": "[4]"
+  },
+  {
+   "task": "09_prefix_sums",
+   "line": 3,
+   "old": "    total += x as u64;",
+   "new": "    ",
+   "outcome": "wrong",
+   "input": "[4]",
+   "got": "[0]",
+   "want": "[4]"
+  },
+  {
+   "task": "09_prefix_sums",
+   "line": 4,
+   "old": "    sums.push(total);",
+   "new": "    ",
+   "outcome": "wrong",
+   "input": "[4]",
+   "got": "[]",
+   "want": "[4]"
+  },
+  {
+   "task": "10_reverse_in_place",
+   "line": 0,
+   "old": "let mut i = 0;",
+   "new": "let mut i = 1;",
+   "outcome": "wrong",
+   "input": "[0, 4]",
+   "got": "[0, 4]",
+   "want": "[4, 0]"
+  },
+  {
+   "task": "10_reverse_in_place",
+   "line": 1,
+   "old": "while i < xs.len() / 2 {",
+   "new": "while i <= xs.len() / 2 {",
+   "outcome": "wrong",
+   "input": "[]",
+   "got": "a panic",
+   "want": "[]"
+  },
+  {
+   "task": "10_reverse_in_place",
+   "line": 1,
+   "old": "while i < xs.len() / 2 {",
+   "new": "while i > xs.len() / 2 {",
+   "outcome": "wrong",
+   "input": "[0, 4]",
+   "got": "[0, 4]",
+   "want": "[4, 0]"
+  },
+  {
+   "task": "10_reverse_in_place",
+   "line": 1,
+   "old": "while i < xs.len() / 2 {",
+   "new": "while i < xs.len() * 2 {",
+   "outcome": "wrong",
+   "input": "[4]",
+   "got": "a panic",
+   "want": "[4]"
+  },
+  {
+   "task": "10_reverse_in_place",
+   "line": 1,
+   "old": "while i < xs.len() / 2 {",
+   "new": "while i < xs.len() / 1 {",
+   "outcome": "wrong",
+   "input": "[0, 4]",
+   "got": "[0, 4]",
+   "want": "[4, 0]"
+  },
+  {
+   "task": "10_reverse_in_place",
+   "line": 1,
+   "old": "while i < xs.len() / 2 {",
+   "new": "while i < xs.len() / 3 {",
+   "outcome": "wrong",
+   "input": "[0, 4]",
+   "got": "[0, 4]",
+   "want": "[4, 0]"
+  },
+  {
+   "task": "10_reverse_in_place",
+   "line": 2,
+   "old": "    let j = xs.len() - 1 - i;",
+   "new": "    let j = xs.len() + 1 - i;",
+   "outcome": "wrong",
+   "input": "[0, 4]",
+   "got": "a panic",
+   "want": "[4, 0]"
+  },
+  {
+   "task": "10_reverse_in_place",
+   "line": 2,
+   "old": "    let j = xs.len() - 1 - i;",
+   "new": "    let j = xs.len() - 1 + i;",
+   "outcome": "wrong",
+   "input": "[0, 3, 4, 0]",
+   "got": "a panic",
+   "want": "[0, 4, 3, 0]"
+  },
+  {
+   "task": "10_reverse_in_place",
+   "line": 2,
+   "old": "    let j = xs.len() - 1 - i;",
+   "new": "    let j = xs.len() - 0 - i;",
+   "outcome": "wrong",
+   "input": "[0, 4]",
+   "got": "a panic",
+   "want": "[4, 0]"
+  },
+  {
+   "task": "10_reverse_in_place",
+   "line": 2,
+   "old": "    let j = xs.len() - 1 - i;",
+   "new": "    let j = xs.len() - 2 - i;",
+   "outcome": "wrong",
+   "input": "[0, 4]",
+   "got": "[0, 4]",
+   "want": "[4, 0]"
+  },
+  {
+   "task": "10_reverse_in_place",
+   "line": 4,
+   "old": "    xs[i] = xs[j];",
+   "new": "    ",
+   "outcome": "wrong",
+   "input": "[0, 4]",
+   "got": "[0, 0]",
+   "want": "[4, 0]"
+  },
+  {
+   "task": "10_reverse_in_place",
+   "line": 5,
+   "old": "    xs[j] = kept;",
+   "new": "    ",
+   "outcome": "wrong",
+   "input": "[0, 4]",
+   "got": "[4, 4]",
+   "want": "[4, 0]"
+  },
+  {
+   "task": "10_reverse_in_place",
+   "line": 6,
+   "old": "    i += 1;",
+   "new": "    i -= 1;",
+   "outcome": "wrong",
+   "input": "[0, 4]",
+   "got": "a panic",
+   "want": "[4, 0]"
+  },
+  {
+   "task": "10_reverse_in_place",
+   "line": 6,
+   "old": "    i += 1;",
+   "new": "    i += 0;",
+   "outcome": "wrong",
+   "input": "[4, 2408491475, 4, 4294967295, 3312865401, 2737756863, 3]",
+   "got": "no answer: it never ends",
+   "want": "[3, 2737756863, 3312865401, 4294967295, 4, 2408491475, 4]"
+  },
+  {
+   "task": "10_reverse_in_place",
+   "line": 6,
+   "old": "    i += 1;",
+   "new": "    i += 2;",
+   "outcome": "wrong",
+   "input": "[0, 3, 4, 0]",
+   "got": "[0, 3, 4, 0]",
+   "want": "[0, 4, 3, 0]"
+  },
+  {
+   "task": "10_reverse_in_place",
+   "line": 6,
+   "old": "    i += 1;",
+   "new": "    ",
+   "outcome": "wrong",
+   "input": "[4, 2408491475, 4, 4294967295, 3312865401, 2737756863, 3]",
+   "got": "no answer: it never ends",
+   "want": "[3, 2737756863, 3312865401, 4294967295, 4, 2408491475, 4]"
+  },
+  {
+   "task": "11_gcd",
+   "line": 2,
+   "old": "while y != 0 {",
+   "new": "while y == 0 {",
+   "outcome": "wrong",
+   "input": "(3, 8)",
+   "got": "3",
+   "want": "1"
+  },
+  {
+   "task": "11_gcd",
+   "line": 2,
+   "old": "while y != 0 {",
+   "new": "while y != 1 {",
+   "outcome": "wrong",
+   "input": "(3, 8)",
+   "got": "2",
+   "want": "1"
+  },
+  {
+   "task": "11_gcd",
+   "line": 3,
+   "old": "    let r = x % y;",
+   "new": "    let r = x / y;",
+   "outcome": "wrong",
+   "input": "(1, 1)",
+   "got": "no answer: it never ends",
+   "want": "1"
+  },
+  {
+   "task": "11_gcd",
+   "line": 4,
+   "old": "    x = y;",
+   "new": "    ",
+   "outcome": "wrong",
+   "input": "(3, 8)",
+   "got": "3",
+   "want": "1"
+  },
+  {
+   "task": "11_gcd",
+   "line": 5,
+   "old": "    y = r;",
+   "new": "    ",
+   "outcome": "wrong",
+   "input": "(3, 8)",
+   "got": "no answer: it never ends",
+   "want": "1"
+  },
+  {
+   "task": "12_binary_search",
+   "line": 0,
+   "old": "let mut low = 0;",
+   "new": "let mut low = 1;",
+   "outcome": "wrong",
+   "input": "([3], 3)",
+   "got": "None",
+   "want": "Some(0)"
+  },
+  {
+   "task": "12_binary_search",
+   "line": 2,
+   "old": "while low < high {",
+   "new": "while low <= high {",
+   "outcome": "wrong",
+   "input": "([4], 1)",
+   "got": "no answer: it never ends",
+   "want": "None"
+  },
+  {
+   "task": "12_binary_search",
+   "line": 2,
+   "old": "while low < high {",
+   "new": "while low > high {",
+   "outcome": "wrong",
+   "input": "([3], 3)",
+   "got": "None",
+   "want": "Some(0)"
+  },
+  {
+   "task": "12_binary_search",
+   "line": 3,
+   "old": "    let mid = low + (high - low) / 2;",
+   "new": "    let mid = low - (high - low) / 2;",
+   "outcome": "wrong",
+   "input": "([0, 4], 2)",
+   "got": "a panic",
+   "want": "None"
+  },
+  {
+   "task": "12_binary_search",
+   "line": 3,
+   "old": "    let mid = low + (high - low) / 2;",
+   "new": "    let mid = low + (high + low) / 2;",
+   "outcome": "wrong",
+   "input": "([1, 3, 4, 2765307807, 4258697029, 4294967294], 4)",
+   "got": "no answer: it never ends",
+   "want": "Some(2)"
+  },
+  {
+   "task": "12_binary_search",
+   "line": 3,
+   "old": "    let mid = low + (high - low) / 2;",
+   "new": "    let mid = low + (high - low) * 2;",
+   "outcome": "wrong",
+   "input": "([4], 1)",
+   "got": "a panic",
+   "want": "None"
+  },
+  {
+   "task": "12_binary_search",
+   "line": 3,
+   "old": "    let mid = low + (high - low) / 2;",
+   "new": "    let mid = low + (high - low) / 1;",
+   "outcome": "wrong",
+   "input": "([4], 1)",
+   "got": "a panic",
+   "want": "None"
+  },
+  {
+   "task": "12_binary_search",
+   "line": 3,
+   "old": "    let mid = low + (high - low) / 2;",
+   "new": "    let mid = low + (high - low) / 3;",
+   "outcome": "differs",
+   "input": "([2, 2], 2)",
+   "got": "Some(0)",
+   "want": "Some(1)"
+  },
+  {
+   "task": "12_binary_search",
+   "line": 4,
+   "old": "    if xs[mid] < key {",
+   "new": "    if xs[mid] <= key {",
+   "outcome": "wrong",
+   "input": "([3], 3)",
+   "got": "None",
+   "want": "Some(0)"
+  },
+  {
+   "task": "12_binary_search",
+   "line": 4,
+   "old": "    if xs[mid] < key {",
+   "new": "    if xs[mid] > key {",
+   "outcome": "wrong",
+   "input": "([1], 4)",
+   "got": "Some(0)",
+   "want": "None"
+  },
+  {
+   "task": "12_binary_search",
+   "line": 5,
+   "old": "        low = mid + 1;",
+   "new": "        low = mid - 1;",
+   "outcome": "wrong",
+   "input": "([0, 1, 4, 375049749, 1783752029, 4294967293], 4294967294)",
+   "got": "no answer: it never ends",
+   "want": "None"
+  },
+  {
+   "task": "12_binary_search",
+   "line": 5,
+   "old": "        low = mid + 1;",
+   "new": "        low = mid + 0;",
+   "outcome": "wrong",
+   "input": "([0, 1, 4, 375049749, 1783752029, 4294967293], 4294967294)",
+   "got": "no answer: it never ends",
+   "want": "None"
+  },
+  {
+   "task": "12_binary_search",
+   "line": 5,
+   "old": "        low = mid + 1;",
+   "new": "        low = mid + 2;",
+   "outcome": "wrong",
+   "input": "([1, 1, 2], 2)",
+   "got": "None",
+   "want": "Some(2)"
+  },
+  {
+   "task": "12_binary_search",
+   "line": 5,
+   "old": "        low = mid + 1;",
+   "new": "        ",
+   "outcome": "wrong",
+   "input": "([0, 1, 4, 375049749, 1783752029, 4294967293], 4294967294)",
+   "got": "no answer: it never ends",
+   "want": "None"
+  },
+  {
+   "task": "12_binary_search",
+   "line": 6,
+   "old": "    } else if key < xs[mid] {",
+   "new": "    } else if key <= xs[mid] {",
+   "outcome": "wrong",
+   "input": "([3], 3)",
+   "got": "None",
+   "want": "Some(0)"
+  },
+  {
+   "task": "12_binary_search",
+   "line": 6,
+   "old": "    } else if key < xs[mid] {",
+   "new": "    } else if key > xs[mid] {",
+   "outcome": "wrong",
+   "input": "([4], 1)",
+   "got": "Some(0)",
+   "want": "None"
+  },
+  {
+   "task": "12_binary_search",
+   "line": 7,
+   "old": "        high = mid;",
+   "new": "        ",
+   "outcome": "wrong",
+   "input": "([3, 4, 4, 2408491475, 2737756863, 3312865401, 4294967295], 4)",
+   "got": "no answer: it never ends",
+   "want": "Some(1)"
+  },
+  {
+   "task": "12_binary_search",
+   "line": 9,
+   "old": "        return Some(mid);",
+   "new": "        ",
+   "outcome": "wrong",
+   "input": "([3, 4, 4, 2408491475, 2737756863, 3312865401, 4294967295], 4)",
+   "got": "no answer: it never ends",
+   "want": "Some(1)"
+  },
+  {
+   "task": "12_binary_search",
+   "line": 12,
+   "old": "None",
+   "new": "Some(0)",
+   "outcome": "wrong",
+   "input": "([], 3)",
+   "got": "Some(0)",
+   "want": "None"
+  },
+  {
+   "task": "13_parse_u32",
+   "line": 0,
+   "old": "if text.len() == 0 {",
+   "new": "if text.len() != 0 {",
+   "outcome": "wrong",
+   "input": "\"\"",
+   "got": "Some(0)",
+   "want": "None"
+  },
+  {
+   "task": "13_parse_u32",
+   "line": 0,
+   "old": "if text.len() == 0 {",
+   "new": "if text.len() == 1 {",
+   "outcome": "wrong",
+   "input": "\"\"",
+   "got": "Some(0)",
+   "want": "None"
+  },
+  {
+   "task": "13_parse_u32",
+   "line": 1,
+   "old": "    return None;",
+   "new": "    return Some(0);",
+   "outcome": "wrong",
+   "input": "\"\"",
+   "got": "Some(0)",
+   "want": "None"
+  },
+  {
+   "task": "13_parse_u32",
+   "line": 1,
+   "old": "    return None;",
+   "new": "    ",
+   "outcome": "wrong",
+   "input": "\"\"",
+   "got": "Some(0)",
+   "want": "None"
+  },
+  {
+   "task": "13_parse_u32",
+   "line": 3,
+   "old": "let mut total: u32 = 0;",
+   "new": "let mut total: u32 = 1;",
+   "outcome": "wrong",
+   "input": "\"5\"",
+   "got": "Some(15)",
+   "want": "Some(5)"
+  },
+  {
+   "task": "13_parse_u32",
+   "line": 5,
+   "old": "    if c < 48 || 57 < c {",
+   "new": "    if c <= 48 || 57 < c {",
+   "outcome": "wrong",
+   "input": "\"0\"",
+   "got": "None",
+   "want": "Some(0)"
+  },
+  {
+   "task": "13_parse_u32",
+   "line": 5,
+   "old": "    if c < 48 || 57 < c {",
+   "new": "    if c < 48 || 57 <= c {",
+   "outcome": "wrong",
+   "input": "\"9\"",
+   "got": "None",
+   "want": "Some(9)"
+  },
+  {
+   "task": "13_parse_u32",
+   "line": 5,
+   "old": "    if c < 48 || 57 < c {",
+   "new": "    if c > 48 || 57 < c {",
+   "outcome": "wrong",
+   "input": "\"5\"",
+   "got": "None",
+   "want": "Some(5)"
+  },
+  {
+   "task": "13_parse_u32",
+   "line": 5,
+   "old": "    if c < 48 || 57 < c {",
+   "new": "    if c < 48 || 57 > c {",
+   "outcome": "wrong",
+   "input": "\"5\"",
+   "got": "None",
+   "want": "Some(5)"
+  },
+  {
+   "task": "13_parse_u32",
+   "line": 5,
+   "old": "    if c < 48 || 57 < c {",
+   "new": "    if c < 48 && 57 < c {",
+   "outcome": "wrong",
+   "input": "\"+\"",
+   "got": "a panic",
+   "want": "None"
+  },
+  {
+   "task": "13_parse_u32",
+   "line": 5,
+   "old": "    if c < 48 || 57 < c {",
+   "new": "    if c < 49 || 57 < c {",
+   "outcome": "wrong",
+   "input": "\"0\"",
+   "got": "None",
+   "want": "Some(0)"
+  },
+  {
+   "task": "13_parse_u32",
+   "line": 5,
+   "old": "    if c < 48 || 57 < c {",
+   "new": "    if c < 47 || 57 < c {",
+   "outcome": "wrong",
+   "input": "\"/\"",
+   "got": "a panic",
+   "want": "None"
+  },
+  {
+   "task": "13_parse_u32",
+   "line": 5,
+   "old": "    if c < 48 || 57 < c {",
+   "new": "    if c < 48 || 56 < c {",
+   "outcome": "wrong",
+   "input": "\"9\"",
+   "got": "None",
+   "want": "Some(9)"
+  },
+  {
+   "task": "13_parse_u32",
+   "line": 5,
+   "old": "    if c < 48 || 57 < c {",
+   "new": "    if c < 48 || 58 < c {",
+   "outcome": "wrong",
+   "input": "\":\"",
+   "got": "Some(10)",
+   "want": "None"
+  },
+  {
+   "task": "13_parse_u32",
+   "line": 6,
+   "old": "        return None;",
+   "new": "        return Some(0);",
+   "outcome": "wrong",
+   "input": "\"+\"",
+   "got": "Some(0)",
+   "want": "None"
+  },
+  {
+   "task": "13_parse_u32",
+   "line": 6,
+   "old": "        return None;",
+   "new": "        ",
+   "outcome": "wrong",
+   "input": "\"+\"",
+   "got": "a panic",
+   "want": "None"
+  },
+  {
+   "task": "13_parse_u32",
+   "line": 8,
+   "old": "    let digit = (c - 48) as u32;",
+   "new": "    let digit = (c + 48) as u32;",
+   "outcome": "wrong",
+   "input": "\"5\"",
+   "got": "Some(101)",
+   "want": "Some(5)"
+  },
+  {
+   "task": "13_parse_u32",
+   "line": 8,
+   "old": "    let digit = (c - 48) as u32;",
+   "new": "    let digit = (c - 49) as u32;",
+   "outcome": "wrong",
+   "input": "\"5\"",
+   "got": "Some(4)",
+   "want": "Some(5)"
+  },
+  {
+   "task": "13_parse_u32",
+   "line": 8,
+   "old": "    let digit = (c - 48) as u32;",
+   "new": "    let digit = (c - 47) as u32;",
+   "outcome": "wrong",
+   "input": "\"5\"",
+   "got": "Some(6)",
+   "want": "Some(5)"
+  },
+  {
+   "task": "13_parse_u32",
+   "line": 9,
+   "old": "    if (u32::MAX - digit) / 10 < total {",
+   "new": "    if (u32::MAX - digit) / 10 <= total {",
+   "outcome": "wrong",
+   "input": "\"4294967293\"",
+   "got": "None",
+   "want": "Some(4294967293)"
+  },
+  {
+   "task": "13_parse_u32",
+   "line": 9,
+   "old": "    if (u32::MAX - digit) / 10 < total {",
+   "new": "    if (u32::MAX - digit) / 10 > total {",
+   "outcome": "wrong",
+   "input": "\"5\"",
+   "got": "None",
+   "want": "Some(5)"
+  },
+  {
+   "task": "13_parse_u32",
+   "line": 9,
+   "old": "    if (u32::MAX - digit) / 10 < total {",
+   "new": "    if (u32::MAX + digit) / 10 < total {",
+   "outcome": "wrong",
+   "input": "\"5\"",
+   "got": "a panic",
+   "want": "Some(5)"
+  },
+  {
+   "task": "13_parse_u32",
+   "line": 9,
+   "old": "    if (u32::MAX - digit) / 10 < total {",
+   "new": "    if (u32::MAX - digit) * 10 < total {",
+   "outcome": "wrong",
+   "input": "\"5\"",
+   "got": "a panic",
+   "want": "Some(5)"
+  },
+  {
+   "task": "13_parse_u32",
+   "line": 9,
+   "old": "    if (u32::MAX - digit) / 10 < total {",
+   "new": "    if (u32::MAX - digit) / 9 < total {",
+   "outcome": "wrong",
+   "input": "\"4294967297\"",
+   "got": "a panic",
+   "want": "None"
+  },
+  {
+   "task": "13_parse_u32",
+   "line": 9,
+   "old": "    if (u32::MAX - digit) / 10 < total {",
+   "new": "    if (u32::MAX - digit) / 11 < total {",
+   "outcome": "wrong",
+   "input": "\"4294967293\"",
+   "got": "None",
+   "want": "Some(4294967293)"
+  },
+  {
+   "task": "13_parse_u32",
+   "line": 10,
+   "old": "        return None;",
+   "new": "        return Some(0);",
+   "outcome": "wrong",
+   "input": "\"6076547702\"",
+   "got": "Some(0)",
+   "want": "None"
+  },
+  {
+   "task": "13_parse_u32",
+   "line": 10,
+   "old": "        return None;",
+   "new": "        ",
+   "outcome": "wrong",
+   "input": "\"6076547702\"",
+   "got": "a panic",
+   "want": "None"
+  },
+  {
+   "task": "13_parse_u32",
+   "line": 12,
+   "old": "    total = total * 10 + digit;",
+   "new": "    total = total * 10 - digit;",
+   "outcome": "wrong",
+   "input": "\"5\"",
+   "got": "a panic",
+   "want": "Some(5)"
+  },
+  {
+   "task": "13_parse_u32",
+   "line": 12,
+   "old": "    total = total * 10 + digit;",
+   "new": "    total = total + 10 + digit;",
+   "outcome": "wrong",
+   "input": "\"5\"",
+   "got": "Some(15)",
+   "want": "Some(5)"
+  },
+  {
+   "task": "13_parse_u32",
+   "line": 12,
+   "old": "    total = total * 10 + digit;",
+   "new": "    total = total * 9 + digit;",
+   "outcome": "wrong",
+   "input": "\"18\"",
+   "got": "Some(17)",
+   "want": "Some(18)"
+  },
+  {
+   "task": "13_parse_u32",
+   "line": 12,
+   "old": "    total = total * 10 + digit;",
+   "new": "    total = total * 11 + digit;",
+   "outcome": "wrong",
+   "input": "\"18\"",
+   "got": "Some(19)",
+   "want": "Some(18)"
+  },
+  {
+   "task": "13_parse_u32",
+   "line": 12,
+   "old": "    total = total * 10 + digit;",
+   "new": "    ",
+   "outcome": "wrong",
+   "input": "\"5\"",
+   "got": "Some(0)",
+   "want": "Some(5)"
+  },
+  {
+   "task": "14_insertion_sort",
+   "line": 0,
+   "old": "let mut i = 1;",
+   "new": "let mut i = 0;",
+   "outcome": "same",
+   "input": "",
+   "got": "",
+   "want": ""
+  },
+  {
+   "task": "14_insertion_sort",
+   "line": 0,
+   "old": "let mut i = 1;",
+   "new": "let mut i = 2;",
+   "outcome": "wrong",
+   "input": "[4, 2]",
+   "got": "[4, 2]",
+   "want": "[2, 4]"
+  },
+  {
+   "task": "14_insertion_sort",
+   "line": 1,
+   "old": "while i < xs.len() {",
+   "new": "while i <= xs.len() {",
+   "outcome": "wrong",
+   "input": "[4]",
+   "got": "a panic",
+   "want": "[4]"
+  },
+  {
+   "task": "14_insertion_sort",
+   "line": 1,
+   "old": "while i < xs.len() {",
+   "new": "while i > xs.len() {",
+   "outcome": "wrong",
+   "input": "[]",
+   "got": "a panic",
+   "want": "[]"
+  },
+  {
+   "task": "14_insertion_sort",
+   "line": 3,
+   "old": "    while 0 < j && xs[j] < xs[j - 1] {",
+   "new": "    while 0 <= j && xs[j] < xs[j - 1] {",
+   "outcome": "wrong",
+   "input": "[4, 2]",
+   "got": "a panic",
+   "want": "[2, 4]"
+  },
+  {
+   "task": "14_insertion_sort",
+   "line": 3,
+   "old": "    while 0 < j && xs[j] < xs[j - 1] {",
+   "new": "    while 0 < j && xs[j] <= xs[j - 1] {",
+   "outcome": "same",
+   "input": "",
+   "got": "",
+   "want": ""
+  },
+  {
+   "task": "14_insertion_sort",
+   "line": 3,
+   "old": "    while 0 < j && xs[j] < xs[j - 1] {",
+   "new": "    while 0 > j && xs[j] < xs[j - 1] {",
+   "outcome": "wrong",
+   "input": "[4, 2]",
+   "got": "[4, 2]",
+   "want": "[2, 4]"
+  },
+  {
+   "task": "14_insertion_sort",
+   "line": 3,
+   "old": "    while 0 < j && xs[j] < xs[j - 1] {",
+   "new": "    while 0 < j && xs[j] > xs[j - 1] {",
+   "outcome": "wrong",
+   "input": "[0, 4]",
+   "got": "[4, 0]",
+   "want": "[0, 4]"
+  },
+  {
+   "task": "14_insertion_sort",
+   "line": 3,
+   "old": "    while 0 < j && xs[j] < xs[j - 1] {",
+   "new": "    while 0 < j && xs[j] < xs[j + 1] {",
+   "outcome": "wrong",
+   "input": "[0, 4]",
+   "got": "a panic",
+   "want": "[0, 4]"
+  },
+  {
+   "task": "14_insertion_sort",
+   "line": 3,
+   "old": "    while 0 < j && xs[j] < xs[j - 1] {",
+   "new": "    while 0 < j || xs[j] < xs[j - 1] {",
+   "outcome": "wrong",
+   "input": "[0, 4]",
+   "got": "a panic",
+   "want": "[0, 4]"
+  },
+  {
+   "task": "14_insertion_sort",
+   "line": 3,
+   "old": "    while 0 < j && xs[j] < xs[j - 1] {",
+   "new": "    while 1 < j && xs[j] < xs[j - 1] {",
+   "outcome": "wrong",
+   "input": "[4, 2]",
+   "got": "[4, 2]",
+   "want": "[2, 4]"
+  },
+  {
+   "task": "14_insertion_sort",
+   "line": 3,
+   "old": "    while 0 < j && xs[j] < xs[j - 1] {",
+   "new": "    while 0 < j && xs[j] < xs[j - 0] {",
+   "outcome": "wrong",
+   "input": "[4, 2]",
+   "got": "[4, 2]",
+   "want": "[2, 4]"
+  },
+  {
+   "task": "14_insertion_sort",
+   "line": 3,
+   "old": "    while 0 < j && xs[j] < xs[j - 1] {",
+   "new": "    while 0 < j && xs[j] < xs[j - 2] {",
+   "outcome": "wrong",
+   "input": "[0, 4]",
+   "got": "a panic",
+   "want": "[0, 4]"
+  },
+  {
+   "task": "14_insertion_sort",
+   "line": 5,
+   "old": "        xs[j] = xs[j - 1];",
+   "new": "        xs[j] = xs[j + 1];",
+   "outcome": "wrong",
+   "input": "[4, 2]",
+   "got": "a panic",
+   "want": "[2, 4]"
+  },
+  {
+   "task": "14_insertion_sort",
+   "line": 5,
+   "old": "        xs[j] = xs[j - 1];",
+   "new": "        xs[j] = xs[j - 0];",
+   "outcome": "wrong",
+   "input": "[4, 2]",
+   "got": "[2, 2]",
+   "want": "[2, 4]"
+  },
+  {
+   "task": "14_insertion_sort",
+   "line": 5,
+   "old": "        xs[j] = xs[j - 1];",
+   "new": "        xs[j] = xs[j - 2];",
+   "outcome": "wrong",
+   "input": "[4, 2]",
+   "got": "a panic",
+   "want": "[2, 4]"
+  },
+  {
+   "task": "14_insertion_sort",
+   "line": 5,
+   "old": "        xs[j] = xs[j - 1];",
+   "new": "        ",
+   "outcome": "wrong",
+   "input": "[4, 2]",
+   "got": "[2, 2]",
+   "want": "[2, 4]"
+  },
+  {
+   "task": "14_insertion_sort",
+   "line": 6,
+   "old": "        xs[j - 1] = kept;",
+   "new": "        xs[j + 1] = kept;",
+   "outcome": "wrong",
+   "input": "[4, 2]",
+   "got": "a panic",
+   "want": "[2, 4]"
+  },
+  {
+   "task": "14_insertion_sort",
+   "line": 6,
+   "old": "        xs[j - 1] = kept;",
+   "new": "        xs[j - 0] = kept;",
+   "outcome": "wrong",
+   "input": "[4, 2]",
+   "got": "[4, 2]",
+   "want": "[2, 4]"
+  },
+  {
+   "task": "14_insertion_sort",
+   "line": 6,
+   "old": "        xs[j - 1] = kept;",
+   "new": "        xs[j - 2] = kept;",
+   "outcome": "wrong",
+   "input": "[4, 2]",
+   "got": "a panic",
+   "want": "[2, 4]"
+  },
+  {
+   "task": "14_insertion_sort",
+   "line": 6,
+   "old": "        xs[j - 1] = kept;",
+   "new": "        ",
+   "outcome": "wrong",
+   "input": "[4, 2]",
+   "got": "[4, 4]",
+   "want": "[2, 4]"
+  },
+  {
+   "task": "14_insertion_sort",
+   "line": 7,
+   "old": "        j -= 1;",
+   "new": "        j += 1;",
+   "outcome": "wrong",
+   "input": "[4, 2]",
+   "got": "a panic",
+   "want": "[2, 4]"
+  },
+  {
+   "task": "14_insertion_sort",
+   "line": 7,
+   "old": "        j -= 1;",
+   "new": "        j -= 0;",
+   "outcome": "wrong",
+   "input": "[1, 4, 0]",
+   "got": "[1, 0, 4]",
+   "want": "[0, 1, 4]"
+  },
+  {
+   "task": "14_insertion_sort",
+   "line": 7,
+   "old": "        j -= 1;",
+   "new": "        j -= 2;",
+   "outcome": "wrong",
+   "input": "[4, 2]",
+   "got": "a panic",
+   "want": "[2, 4]"
+  },
+  {
+   "task": "14_insertion_sort",
+   "line": 7,
+   "old": "        j -= 1;",
+   "new": "        ",
+   "outcome": "wrong",
+   "input": "[1, 4, 0]",
+   "got": "[1, 0, 4]",
+   "want": "[0, 1, 4]"
+  },
+  {
+   "task": "14_insertion_sort",
+   "line": 9,
+   "old": "    i += 1;",
+   "new": "    i -= 1;",
+   "outcome": "wrong",
+   "input": "[0, 4]",
+   "got": "a panic",
+   "want": "[0, 4]"
+  },
+  {
+   "task": "14_insertion_sort",
+   "line": 9,
+   "old": "    i += 1;",
+   "new": "    i += 0;",
+   "outcome": "wrong",
+   "input": "[4, 2408491475, 4, 4294967295, 3312865401, 2737756863, 3]",
+   "got": "no answer: it never ends",
+   "want": "[3, 4, 4, 2408491475, 2737756863, 3312865401, 4294967295]"
+  },
+  {
+   "task": "14_insertion_sort",
+   "line": 9,
+   "old": "    i += 1;",
+   "new": "    i += 2;",
+   "outcome": "wrong",
+   "input": "[1, 2, 1]",
+   "got": "[1, 2, 1]",
+   "want": "[1, 1, 2]"
+  },
+  {
+   "task": "14_insertion_sort",
+   "line": 9,
+   "old": "    i += 1;",
+   "new": "    ",
+   "outcome": "wrong",
+   "input": "[4, 2408491475, 4, 4294967295, 3312865401, 2737756863, 3]",
+   "got": "no answer: it never ends",
+   "want": "[3, 4, 4, 2408491475, 2737756863, 3312865401, 4294967295]"
+  },
+  {
+   "task": "15_isqrt",
+   "line": 0,
+   "old": "let mut low: u64 = 0;",
+   "new": "let mut low: u64 = 1;",
+   "outcome": "wrong",
+   "input": "0",
+   "got": "1",
+   "want": "0"
+  },
+  {
+   "task": "15_isqrt",
+   "line": 1,
+   "old": "let mut high: u64 = 4294967296;",
+   "new": "let mut high: u64 = 4294967297;",
+   "outcome": "wrong",
+   "input": "18446744073709551615",
+   "got": "a panic",
+   "want": "4294967295"
+  },
+  {
+   "task": "15_isqrt",
+   "line": 1,
+   "old": "let mut high: u64 = 4294967296;",
+   "new": "let mut high: u64 = 4294967295;",
+   "outcome": "wrong",
+   "input": "18446744073709551615",
+   "got": "4294967294",
+   "want": "4294967295"
+  },
+  {
+   "task": "15_isqrt",
+   "line": 2,
+   "old": "while 1 < high - low {",
+   "new": "while 1 <= high - low {",
+   "outcome": "wrong",
+   "input": "18446744073709551615",
+   "got": "no answer: it never ends",
+   "want": "4294967295"
+  },
+  {
+   "task": "15_isqrt",
+   "line": 2,
+   "old": "while 1 < high - low {",
+   "new": "while 1 > high - low {",
+   "outcome": "wrong",
+   "input": "4",
+   "got": "0",
+   "want": "2"
+  },
+  {
+   "task": "15_isqrt",
+   "line": 2,
+   "old": "while 1 < high - low {",
+   "new": "while 1 < high + low {",
+   "outcome": "wrong",
+   "input": "18446744073709551615",
+   "got": "no answer: it never ends",
+   "want": "4294967295"
+  },
+  {
+   "task": "15_isqrt",
+   "line": 2,
+   "old": "while 1 < high - low {",
+   "new": "while 0 < high - low {",
+   "outcome": "wrong",
+   "input": "18446744073709551615",
+   "got": "no answer: it never ends",
+   "want": "4294967295"
+  },
+  {
+   "task": "15_isqrt",
+   "line": 2,
+   "old": "while 1 < high - low {",
+   "new": "while 2 < high - low {",
+   "outcome": "wrong",
+   "input": "9",
+   "got": "2",
+   "want": "3"
+  },
+  {
+   "task": "15_isqrt",
+   "line": 3,
+   "old": "    let mid = low + (high - low) / 2;",
+   "new": "    let mid = low - (high - low) / 2;",
+   "outcome": "wrong",
+   "input": "4",
+   "got": "a panic",
+   "want": "2"
+  },
+  {
+   "task": "15_isqrt",
+   "line": 3,
+   "old": "    let mid = low + (high - low) / 2;",
+   "new": "    let mid = low + (high + low) / 2;",
+   "outcome": "wrong",
+   "input": "7225",
+   "got": "no answer: it never ends",
+   "want": "85"
+  },
+  {
+   "task": "15_isqrt",
+   "line": 3,
+   "old": "    let mid = low + (high - low) / 2;",
+   "new": "    let mid = low + (high - low) * 2;",
+   "outcome": "wrong",
+   "input": "4",
+   "got": "a panic",
+   "want": "2"
+  },
+  {
+   "task": "15_isqrt",
+   "line": 3,
+   "old": "    let mid = low + (high - low) / 2;",
+   "new": "    let mid = low + (high - low) / 1;",
+   "outcome": "wrong",
+   "input": "4",
+   "got": "a panic",
+   "want": "2"
+  },
+  {
+   "task": "15_isqrt",
+   "line": 3,
+   "old": "    let mid = low + (high - low) / 2;",
+   "new": "    let mid = low + (high - low) / 3;",
+   "outcome": "wrong",
+   "input": "18446744073709551615",
+   "got": "no answer: it never ends",
+   "want": "4294967295"
+  },
+  {
+   "task": "15_isqrt",
+   "line": 4,
+   "old": "    if mid * mid <= n {",
+   "new": "    if mid * mid < n {",
+   "outcome": "wrong",
+   "input": "4",
+   "got": "1",
+   "want": "2"
+  },
+  {
+   "task": "15_isqrt",
+   "line": 4,
+   "old": "    if mid * mid <= n {",
+   "new": "    if mid * mid >= n {",
+   "outcome": "wrong",
+   "input": "4",
+   "got": "4294967295",
+   "want": "2"
+  },
+  {
+   "task": "15_isqrt",
+   "line": 4,
+   "old": "    if mid * mid <= n {",
+   "new": "    if mid + mid <= n {",
+   "outcome": "wrong",
+   "input": "9",
+   "got": "4",
+   "want": "3"
+  },
+  {
+   "task": "15_isqrt",
+   "line": 5,
+   "old": "        low = mid;",
+   "new": "        ",
+   "outcome": "wrong",
+   "input": "18446744073709551615",
+   "got": "no answer: it never ends",
+   "want": "4294967295"
+  },
+  {
+   "task": "15_isqrt",
+   "line": 7,
+   "old": "        high = mid;",
+   "new": "        ",
+   "outcome": "wrong",
+   "input": "7225",
+   "got": "no answer: it never ends",
+   "want": "85"
+  },
+  {
+   "task": "16_pow_mod",
+   "line": 0,
+   "old": "let mut power = 1 % m;",
+   "new": "let mut power = 1 / m;",
+   "outcome": "wrong",
+   "input": "(2, 0, 1)",
+   "got": "1",
+   "want": "0"
+  },
+  {
+   "task": "16_pow_mod",
+   "line": 0,
+   "old": "let mut power = 1 % m;",
+   "new": "let mut power = 0 % m;",
+   "outcome": "wrong",
+   "input": "(7, 9, 6)",
+   "got": "0",
+   "want": "1"
+  },
+  {
+   "task": "16_pow_mod",
+   "line": 0,
+   "old": "let mut power = 1 % m;",
+   "new": "let mut power = 2 % m;",
+   "outcome": "wrong",
+   "input": "(7, 9, 6)",
+   "got": "2",
+   "want": "1"
+  },
+  {
+   "task": "16_pow_mod",
+   "line": 1,
+   "old": "let mut square = base % m;",
+   "new": "let mut square = base / m;",
+   "outcome": "wrong",
+   "input": "(4, 1, 4)",
+   "got": "1",
+   "want": "0"
+  },
+  {
+   "task": "16_pow_mod",
+   "line": 3,
+   "old": "while 0 < left {",
+   "new": "while 0 <= left {",
+   "outcome": "wrong",
+   "input": "(4, 22, 4294967296)",
+   "got": "no answer: it never ends",
+   "want": "0"
+  },
+  {
+   "task": "16_pow_mod",
+   "line": 3,
+   "old": "while 0 < left {",
+   "new": "while 0 > left {",
+   "outcome": "wrong",
+   "input": "(6, 4, 9)",
+   "got": "1",
+   "want": "0"
+  },
+  {
+   "task": "16_pow_mod",
+   "line": 3,
+   "old": "while 0 < left {",
+   "new": "while 1 < left {",
+   "outcome": "wrong",
+   "input": "(6, 4, 9)",
+   "got": "1",
+   "want": "0"
+  },
+  {
+   "task": "16_pow_mod",
+   "line": 4,
+   "old": "    if left % 2 == 1 {",
+   "new": "    if left % 2 != 1 {",
+   "outcome": "wrong",
+   "input": "(4, 1, 4)",
+   "got": "1",
+   "want": "0"
+  },
+  {
+   "task": "16_pow_mod",
+   "line": 4,
+   "old": "    if left % 2 == 1 {",
+   "new": "    if left / 2 == 1 {",
+   "outcome": "wrong",
+   "input": "(4, 1, 4)",
+   "got": "1",
+   "want": "0"
+  },
+  {
+   "task": "16_pow_mod",
+   "line": 4,
+   "old": "    if left % 2 == 1 {",
+   "new": "    if left % 1 == 1 {",
+   "outcome": "wrong",
+   "input": "(6, 4, 9)",
+   "got": "1",
+   "want": "0"
+  },
+  {
+   "task": "16_pow_mod",
+   "line": 4,
+   "old": "    if left % 2 == 1 {",
+   "new": "    if left % 3 == 1 {",
+   "outcome": "wrong",
+   "input": "(5, 8, 9)",
+   "got": "4",
+   "want": "7"
+  },
+  {
+   "task": "16_pow_mod",
+   "line": 4,
+   "old": "    if left % 2 == 1 {",
+   "new": "    if left % 2 == 0 {",
+   "outcome": "wrong",
+   "input": "(4, 1, 4)",
+   "got": "1",
+   "want": "0"
+  },
+  {
+   "task": "16_pow_mod",
+   "line": 4,
+   "old": "    if left % 2 == 1 {",
+   "new": "    if left % 2 == 2 {",
+   "outcome": "wrong",
+   "input": "(6, 4, 9)",
+   "got": "1",
+   "want": "0"
+  },
+  {
+   "task": "16_pow_mod",
+   "line": 5,
+   "old": "        power = power * square % m;",
+   "new": "        power = power + square % m;",
+   "outcome": "wrong",
+   "input": "(6, 4, 9)",
+   "got": "1",
+   "want": "0"
+  },
+  {
+   "task": "16_pow_mod",
+   "line": 5,
+   "old": "        power = power * square % m;",
+   "new": "        power = power * square / m;",
+   "outcome": "wrong",
+   "input": "(7, 9, 6)",
+   "got": "0",
+   "want": "1"
+  },
+  {
+   "task": "16_pow_mod",
+   "line": 5,
+   "old": "        power = power * square % m;",
+   "new": "        ",
+   "outcome": "wrong",
+   "input": "(6, 4, 9)",
+   "got": "1",
+   "want": "0"
+  },
+  {
+   "task": "16_pow_mod",
+   "line": 7,
+   "old": "    square = square * square % m;",
+   "new": "    square = square + square % m;",
+   "outcome": "wrong",
+   "input": "(6, 4, 9)",
+   "got": "6",
+   "want": "0"
+  },
+  {
+   "task": "16_pow_mod",
+   "line": 7,
+   "old": "    square = square * square % m;",
+   "new": "    square = square * square / m;",
+   "outcome": "wrong",
+   "input": "(6, 4, 9)",
+   "got": "1",
+   "want": "0"
+  },
+  {
+   "task": "16_pow_mod",
+   "line": 7,
+   "old": "    square = square * square % m;",
+   "new": "    ",
+   "outcome": "wrong",
+   "input": "(6, 4, 9)",
+   "got": "6",
+   "want": "0"
+  },
+  {
+   "task": "16_pow_mod",
+   "line": 8,
+   "old": "    left = left / 2;",
+   "new": "    left = left * 2;",
+   "outcome": "wrong",
+   "input": "(6, 4, 9)",
+   "got": "a panic",
+   "want": "0"
+  },
+  {
+   "task": "16_pow_mod",
+   "line": 8,
+   "old": "    left = left / 2;",
+   "new": "    left = left / 1;",
+   "outcome": "wrong",
+   "input": "(4, 22, 4294967296)",
+   "got": "no answer: it never ends",
+   "want": "0"
+  },
+  {
+   "task": "16_pow_mod",
+   "line": 8,
+   "old": "    left = left / 2;",
+   "new": "    left = left / 3;",
+   "outcome": "wrong",
+   "input": "(5, 8, 9)",
+   "got": "1",
+   "want": "7"
+  },
+  {
+   "task": "16_pow_mod",
+   "line": 8,
+   "old": "    left = left / 2;",
+   "new": "    ",
+   "outcome": "wrong",
+   "input": "(4, 22, 4294967296)",
+   "got": "no answer: it never ends",
+   "want": "0"
+  },
+  {
+   "task": "17_majority",
+   "line": 0,
+   "old": "let mut candidate = 0;",
+   "new": "let mut candidate = 1;",
+   "outcome": "same",
+   "input": "",
+   "got": "",
+   "want": ""
+  },
+  {
+   "task": "17_majority",
+   "line": 1,
+   "old": "let mut lead: usize = 0;",
+   "new": "let mut lead: usize = 1;",
+   "outcome": "wrong",
+   "input": "[1]",
+   "got": "None",
+   "want": "Some(1)"
+  },
+  {
+   "task": "17_majority",
+   "line": 3,
+   "old": "    if lead == 0 {",
+   "new": "    if lead != 0 {",
+   "outcome": "wrong",
+   "input": "[1]",
+   "got": "a panic",
+   "want": "Some(1)"
+  },
+  {
+   "task": "17_majority",
+   "line": 3,
+   "old": "    if lead == 0 {",
+   "new": "    if lead == 1 {",
+   "outcome": "wrong",
+   "input": "[1]",
+   "got": "a panic",
+   "want": "Some(1)"
+  },
+  {
+   "task": "17_majority",
+   "line": 4,
+   "old": "        candidate = x;",
+   "new": "        ",
+   "outcome": "wrong",
+   "input": "[1]",
+   "got": "None",
+   "want": "Some(1)"
+  },
+  {
+   "task": "17_majority",
+   "line": 5,
+   "old": "        lead = 1;",
+   "new": "        lead = 0;",
+   "outcome": "wrong",
+   "input": "[2, 2, 0]",
+   "got": "None",
+   "want": "Some(2)"
+  },
+  {
+   "task": "17_majority",
+   "line": 5,
+   "old": "        lead = 1;",
+   "new": "        lead = 2;",
+   "outcome": "wrong",
+   "input": "[1, 0, 0]",
+   "got": "None",
+   "want": "Some(0)"
+  },
+  {
+   "task": "17_majority",
+   "line": 5,
+   "old": "        lead = 1;",
+   "new": "        ",
+   "outcome": "wrong",
+   "input": "[2, 2, 0]",
+   "got": "None",
+   "want": "Some(2)"
+  },
+  {
+   "task": "17_majority",
+   "line": 6,
+   "old": "    } else if x == candidate {",
+   "new": "    } else if x != candidate {",
+   "outcome": "wrong",
+   "input": "[1, 0, 0]",
+   "got": "None",
+   "want": "Some(0)"
+  },
+  {
+   "task": "17_majority",
+   "line": 7,
+   "old": "        lead += 1;",
+   "new": "        lead -= 1;",
+   "outcome": "wrong",
+   "input": "[2, 2, 0]",
+   "got": "None",
+   "want": "Some(2)"
+  },
+  {
+   "task": "17_majority",
+   "line": 7,
+   "old": "        lead += 1;",
+   "new": "        lead += 0;",
+   "outcome": "wrong",
+   "input": "[1, 1, 0, 0, 1]",
+   "got": "None",
+   "want": "Some(1)"
+  },
+  {
+   "task": "17_majority",
+   "line": 7,
+   "old": "        lead += 1;",
+   "new": "        lead += 2;",
+   "outcome": "wrong",
+   "input": "[1, 1, 0, 0, 0]",
+   "got": "None",
+   "want": "Some(0)"
+  },
+  {
+   "task": "17_majority",
+   "line": 7,
+   "old": "        lead += 1;",
+   "new": "        ",
+   "outcome": "wrong",
+   "input": "[1, 1, 0, 0, 1]",
+   "got": "None",
+   "want": "Some(1)"
+  },
+  {
+   "task": "17_majority",
+   "line": 9,
+   "old": "        lead -= 1;",
+   "new": "        lead += 1;",
+   "outcome": "wrong",
+   "input": "[1, 0, 0]",
+   "got": "None",
+   "want": "Some(0)"
+  },
+  {
+   "task": "17_majority",
+   "line": 9,
+   "old": "        lead -= 1;",
+   "new": "        lead -= 0;",
+   "outcome": "wrong",
+   "input": "[1, 0, 0]",
+   "got": "None",
+   "want": "Some(0)"
+  },
+  {
+   "task": "17_majority",
+   "line": 9,
+   "old": "        lead -= 1;",
+   "new": "        lead -= 2;",
+   "outcome": "wrong",
+   "input": "[1, 2]",
+   "got": "a panic",
+   "want": "None"
+  },
+  {
+   "task": "17_majority",
+   "line": 9,
+   "old": "        lead -= 1;",
+   "new": "        ",
+   "outcome": "wrong",
+   "input": "[1, 0, 0]",
+   "got": "None",
+   "want": "Some(0)"
+  },
+  {
+   "task": "17_majority",
+   "line": 12,
+   "old": "let mut votes: usize = 0;",
+   "new": "let mut votes: usize = 1;",
+   "outcome": "wrong",
+   "input": "[]",
+   "got": "Some(0)",
+   "want": "None"
+  },
+  {
+   "task": "17_majority",
+   "line": 14,
+   "old": "    if x == candidate {",
+   "new": "    if x != candidate {",
+   "outcome": "wrong",
+   "input": "[0]",
+   "got": "None",
+   "want": "Some(0)"
+  },
+  {
+   "task": "17_majority",
+   "line": 15,
+   "old": "        votes += 1;",
+   "new": "        votes -= 1;",
+   "outcome": "wrong",
+   "input": "[0]",
+   "got": "a panic",
+   "want": "Some(0)"
+  },
+  {
+   "task": "17_majority",
+   "line": 15,
+   "old": "        votes += 1;",
+   "new": "        votes += 0;",
+   "outcome": "wrong",
+   "input": "[0]",
+   "got": "None",
+   "want": "Some(0)"
+  },
+  {
+   "task": "17_majority",
+   "line": 15,
+   "old": "        votes += 1;",
+   "new": "        votes += 2;",
+   "outcome": "wrong",
+   "input": "[1, 2]",
+   "got": "Some(1)",
+   "want": "None"
+  },
+  {
+   "task": "17_majority",
+   "line": 15,
+   "old": "        votes += 1;",
+   "new": "        ",
+   "outcome": "wrong",
+   "input": "[0]",
+   "got": "None",
+   "want": "Some(0)"
+  },
+  {
+   "task": "17_majority",
+   "line": 18,
+   "old": "if xs.len() / 2 < votes {",
+   "new": "if xs.len() / 2 <= votes {",
+   "outcome": "wrong",
+   "input": "[]",
+   "got": "Some(0)",
+   "want": "None"
+  },
+  {
+   "task": "17_majority",
+   "line": 18,
+   "old": "if xs.len() / 2 < votes {",
+   "new": "if xs.len() / 2 > votes {",
+   "outcome": "wrong",
+   "input": "[0]",
+   "got": "None",
+   "want": "Some(0)"
+  },
+  {
+   "task": "17_majority",
+   "line": 18,
+   "old": "if xs.len() / 2 < votes {",
+   "new": "if xs.len() * 2 < votes {",
+   "outcome": "wrong",
+   "input": "[0]",
+   "got": "None",
+   "want": "Some(0)"
+  },
+  {
+   "task": "17_majority",
+   "line": 18,
+   "old": "if xs.len() / 2 < votes {",
+   "new": "if xs.len() / 1 < votes {",
+   "outcome": "wrong",
+   "input": "[0]",
+   "got": "None",
+   "want": "Some(0)"
+  },
+  {
+   "task": "17_majority",
+   "line": 18,
+   "old": "if xs.len() / 2 < votes {",
+   "new": "if xs.len() / 3 < votes {",
+   "outcome": "wrong",
+   "input": "[1, 2]",
+   "got": "Some(1)",
+   "want": "None"
+  },
+  {
+   "task": "17_majority",
+   "line": 21,
+   "old": "    None",
+   "new": "    Some(0)",
+   "outcome": "wrong",
+   "input": "[]",
+   "got": "Some(0)",
+   "want": "None"
+  },
+  {
+   "task": "18_max_subarray",
+   "line": 0,
+   "old": "let mut best: i64 = 0;",
+   "new": "let mut best: i64 = 1;",
+   "outcome": "wrong",
+   "input": "[]",
+   "got": "1",
+   "want": "0"
+  },
+  {
+   "task": "18_max_subarray",
+   "line": 1,
+   "old": "let mut here: i64 = 0;",
+   "new": "let mut here: i64 = 1;",
+   "outcome": "wrong",
+   "input": "[3]",
+   "got": "4",
+   "want": "3"
+  },
+  {
+   "task": "18_max_subarray",
+   "line": 3,
+   "old": "    here += x as i64;",
+   "new": "    here -= x as i64;",
+   "outcome": "wrong",
+   "input": "[3]",
+   "got": "0",
+   "want": "3"
+  },
+  {
+   "task": "18_max_subarray",
+   "line": 3,
+   "old": "    here += x as i64;",
+   "new": "    ",
+   "outcome": "wrong",
+   "input": "[3]",
+   "got": "0",
+   "want": "3"
+  },
+  {
+   "task": "18_max_subarray",
+   "line": 4,
+   "old": "    if here < 0 {",
+   "new": "    if here <= 0 {",
+   "outcome": "same",
+   "input": "",
+   "got": "",
+   "want": ""
+  },
+  {
+   "task": "18_max_subarray",
+   "line": 4,
+   "old": "    if here < 0 {",
+   "new": "    if here > 0 {",
+   "outcome": "wrong",
+   "input": "[3]",
+   "got": "0",
+   "want": "3"
+  },
+  {
+   "task": "18_max_subarray",
+   "line": 4,
+   "old": "    if here < 0 {",
+   "new": "    if here < 1 {",
+   "outcome": "same",
+   "input": "",
+   "got": "",
+   "want": ""
+  },
+  {
+   "task": "18_max_subarray",
+   "line": 5,
+   "old": "        here = 0;",
+   "new": "        here = 1;",
+   "outcome": "wrong",
+   "input": "[-2]",
+   "got": "1",
+   "want": "0"
+  },
+  {
+   "task": "18_max_subarray",
+   "line": 5,
+   "old": "        here = 0;",
+   "new": "        ",
+   "outcome": "wrong",
+   "input": "[-3, 5]",
+   "got": "2",
+   "want": "5"
+  },
+  {
+   "task": "18_max_subarray",
+   "line": 7,
+   "old": "    if best < here {",
+   "new": "    if best <= here {",
+   "outcome": "same",
+   "input": "",
+   "got": "",
+   "want": ""
+  },
+  {
+   "task": "18_max_subarray",
+   "line": 7,
+   "old": "    if best < here {",
+   "new": "    if best > here {",
+   "outcome": "wrong",
+   "input": "[3]",
+   "got": "0",
+   "want": "3"
+  },
+  {
+   "task": "18_max_subarray",
+   "line": 8,
+   "old": "        best = here;",
+   "new": "        ",
+   "outcome": "wrong",
+   "input": "[3]",
+   "got": "0",
+   "want": "3"
+  },
+  {
+   "task": "19_run_length",
+   "line": 1,
+   "old": "if xs.len() == 0 {",
+   "new": "if xs.len() != 0 {",
+   "outcome": "wrong",
+   "input": "[]",
+   "got": "a panic",
+   "want": "[]"
+  },
+  {
+   "task": "19_run_length",
+   "line": 1,
+   "old": "if xs.len() == 0 {",
+   "new": "if xs.len() == 1 {",
+   "outcome": "wrong",
+   "input": "[]",
+   "got": "a panic",
+   "want": "[]"
+  },
+  {
+   "task": "19_run_length",
+   "line": 2,
+   "old": "    return runs;",
+   "new": "    ",
+   "outcome": "wrong",
+   "input": "[]",
+   "got": "a panic",
+   "want": "[]"
+  },
+  {
+   "task": "19_run_length",
+   "line": 4,
+   "old": "let mut byte = xs[0];",
+   "new": "let mut byte = xs[1];",
+   "outcome": "wrong",
+   "input": "[0]",
+   "got": "a panic",
+   "want": "[(0, 1)]"
+  },
+  {
+   "task": "19_run_length",
+   "line": 5,
+   "old": "let mut count: u32 = 0;",
+   "new": "let mut count: u32 = 1;",
+   "outcome": "wrong",
+   "input": "[0]",
+   "got": "[(0, 2)]",
+   "want": "[(0, 1)]"
+  },
+  {
+   "task": "19_run_length",
+   "line": 7,
+   "old": "    if x == byte {",
+   "new": "    if x != byte {",
+   "outcome": "wrong",
+   "input": "[0]",
+   "got": "[(0, 0), (0, 1)]",
+   "want": "[(0, 1)]"
+  },
+  {
+   "task": "19_run_length",
+   "line": 8,
+   "old": "        count += 1;",
+   "new": "        count -= 1;",
+   "outcome": "wrong",
+   "input": "[0]",
+   "got": "a panic",
+   "want": "[(0, 1)]"
+  },
+  {
+   "task": "19_run_length",
+   "line": 8,
+   "old": "        count += 1;",
+   "new": "        count += 0;",
+   "outcome": "wrong",
+   "input": "[0]",
+   "got": "[(0, 0)]",
+   "want": "[(0, 1)]"
+  },
+  {
+   "task": "19_run_length",
+   "line": 8,
+   "old": "        count += 1;",
+   "new": "        count += 2;",
+   "outcome": "wrong",
+   "input": "[0]",
+   "got": "[(0, 2)]",
+   "want": "[(0, 1)]"
+  },
+  {
+   "task": "19_run_length",
+   "line": 8,
+   "old": "        count += 1;",
+   "new": "        ",
+   "outcome": "wrong",
+   "input": "[0]",
+   "got": "[(0, 0)]",
+   "want": "[(0, 1)]"
+  },
+  {
+   "task": "19_run_length",
+   "line": 10,
+   "old": "        runs.push((byte, count));",
+   "new": "        ",
+   "outcome": "wrong",
+   "input": "[1, 2]",
+   "got": "[(2, 1)]",
+   "want": "[(1, 1), (2, 1)]"
+  },
+  {
+   "task": "19_run_length",
+   "line": 11,
+   "old": "        byte = x;",
+   "new": "        ",
+   "outcome": "wrong",
+   "input": "[1, 2]",
+   "got": "[(1, 1), (1, 1)]",
+   "want": "[(1, 1), (2, 1)]"
+  },
+  {
+   "task": "19_run_length",
+   "line": 12,
+   "old": "        count = 1;",
+   "new": "        count = 0;",
+   "outcome": "wrong",
+   "input": "[1, 2]",
+   "got": "[(1, 1), (2, 0)]",
+   "want": "[(1, 1), (2, 1)]"
+  },
+  {
+   "task": "19_run_length",
+   "line": 12,
+   "old": "        count = 1;",
+   "new": "        count = 2;",
+   "outcome": "wrong",
+   "input": "[1, 2]",
+   "got": "[(1, 1), (2, 2)]",
+   "want": "[(1, 1), (2, 1)]"
+  },
+  {
+   "task": "19_run_length",
+   "line": 12,
+   "old": "        count = 1;",
+   "new": "        ",
+   "outcome": "wrong",
+   "input": "[2, 2, 0]",
+   "got": "[(2, 2), (0, 2)]",
+   "want": "[(2, 2), (0, 1)]"
+  },
+  {
+   "task": "19_run_length",
+   "line": 15,
+   "old": "runs.push((byte, count));",
+   "new": "",
+   "outcome": "wrong",
+   "input": "[0]",
+   "got": "[]",
+   "want": "[(0, 1)]"
+  },
+  {
+   "task": "20_varint",
+   "line": 2,
+   "old": "while 128 <= left {",
+   "new": "while 128 < left {",
+   "outcome": "wrong",
+   "input": "128",
+   "got": "[128]",
+   "want": "[128, 1]"
+  },
+  {
+   "task": "20_varint",
+   "line": 2,
+   "old": "while 128 <= left {",
+   "new": "while 128 >= left {",
+   "outcome": "wrong",
+   "input": "25",
+   "got": "no answer: it never ends",
+   "want": "[25]"
+  },
+  {
+   "task": "20_varint",
+   "line": 2,
+   "old": "while 128 <= left {",
+   "new": "while 129 <= left {",
+   "outcome": "wrong",
+   "input": "128",
+   "got": "[128]",
+   "want": "[128, 1]"
+  },
+  {
+   "task": "20_varint",
+   "line": 2,
+   "old": "while 128 <= left {",
+   "new": "while 127 <= left {",
+   "outcome": "wrong",
+   "input": "127",
+   "got": "[255, 0]",
+   "want": "[127]"
+  },
+  {
+   "task": "20_varint",
+   "line": 3,
+   "old": "    bytes.push((left % 128 + 128) as u8);",
+   "new": "    bytes.push((left % 128 - 128) as u8);",
+   "outcome": "wrong",
+   "input": "159",
+   "got": "a panic",
+   "want": "[159, 1]"
+  },
+  {
+   "task": "20_varint",
+   "line": 3,
+   "old": "    bytes.push((left % 128 + 128) as u8);",
+   "new": "    bytes.push((left / 128 + 128) as u8);",
+   "outcome": "wrong",
+   "input": "159",
+   "got": "[129, 1]",
+   "want": "[159, 1]"
+  },
+  {
+   "task": "20_varint",
+   "line": 3,
+   "old": "    bytes.push((left % 128 + 128) as u8);",
+   "new": "    bytes.push((left % 129 + 128) as u8);",
+   "outcome": "wrong",
+   "input": "159",
+   "got": "[158, 1]",
+   "want": "[159, 1]"
+  },
+  {
+   "task": "20_varint",
+   "line": 3,
+   "old": "    bytes.push((left % 128 + 128) as u8);",
+   "new": "    bytes.push((left % 127 + 128) as u8);",
+   "outcome": "wrong",
+   "input": "159",
+   "got": "[160, 1]",
+   "want": "[159, 1]"
+  },
+  {
+   "task": "20_varint",
+   "line": 3,
+   "old": "    bytes.push((left % 128 + 128) as u8);",
+   "new": "    bytes.push((left % 128 + 129) as u8);",
+   "outcome": "wrong",
+   "input": "159",
+   "got": "[160, 1]",
+   "want": "[159, 1]"
+  },
+  {
+   "task": "20_varint",
+   "line": 3,
+   "old": "    bytes.push((left % 128 + 128) as u8);",
+   "new": "    bytes.push((left % 128 + 127) as u8);",
+   "outcome": "wrong",
+   "input": "159",
+   "got": "[158, 1]",
+   "want": "[159, 1]"
+  },
+  {
+   "task": "20_varint",
+   "line": 3,
+   "old": "    bytes.push((left % 128 + 128) as u8);",
+   "new": "    ",
+   "outcome": "wrong",
+   "input": "159",
+   "got": "[1]",
+   "want": "[159, 1]"
+  },
+  {
+   "task": "20_varint",
+   "line": 4,
+   "old": "    left = left / 128;",
+   "new": "    left = left * 128;",
+   "outcome": "wrong",
+   "input": "159",
+   "got": "a panic",
+   "want": "[159, 1]"
+  },
+  {
+   "task": "20_varint",
+   "line": 4,
+   "old": "    left = left / 128;",
+   "new": "    left = left / 129;",
+   "outcome": "wrong",
+   "input": "128",
+   "got": "[128, 0]",
+   "want": "[128, 1]"
+  },
+  {
+   "task": "20_varint",
+   "line": 4,
+   "old": "    left = left / 128;",
+   "new": "    left = left / 127;",
+   "outcome": "wrong",
+   "input": "766",
+   "got": "[254, 6]",
+   "want": "[254, 5]"
+  },
+  {
+   "task": "20_varint",
+   "line": 4,
+   "old": "    left = left / 128;",
+   "new": "    ",
+   "outcome": "wrong",
+   "input": "2097153",
+   "got": "no answer: it never ends",
+   "want": "[129, 128, 128, 1]"
+  },
+  {
+   "task": "20_varint",
+   "line": 6,
+   "old": "bytes.push(left as u8);",
+   "new": "",
+   "outcome": "wrong",
+   "input": "1",
+   "got": "[]",
+   "want": "[1]"
+  }
+ ]
+}
