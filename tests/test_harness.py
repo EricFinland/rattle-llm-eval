@@ -9,7 +9,7 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
-from rattle_eval import check, contracts, grade_rattle, grade_tests, guard, models, mutate, prompts, prove, report, runner, tasks
+from rattle_eval import check, contracts, grade_rattle, grade_tests, guard, models, mutate, prompts, prove, report, rescue, runner, tasks
 from rattle_eval.tasks import Answer
 
 ALL = {t.crate: t for t in tasks.load()}
@@ -204,6 +204,28 @@ class Running(unittest.TestCase):
         low, high = report.interval(5, 10)
         self.assertAlmostEqual(low, 0.2366, 3)
         self.assertAlmostEqual(high, 0.7634, 3)
+
+
+class Rescue(unittest.TestCase):
+    def test_only_the_proofs_change(self):
+        answer = Answer("f(1)", "fn f() {}", "invariants", "proofs")
+        swaps = dict(rescue.swaps(answer))
+        self.assertEqual(len(swaps), 3)
+        self.assertEqual({(a.body, a.helpers) for a in swaps.values()}, {("f(1)", "fn f() {}")})
+        self.assertNotIn("proofs", {a.proofs for a in swaps.values()})
+        # The one line is what the easiest reference proofs consist of.
+        self.assertEqual(rescue.ONE_LINE.format("auto"), ALL["midpoint"].reference().proofs)
+
+    def test_unused_helpers(self):
+        self.assertTrue(rescue.unused_helpers(Answer("xs.len()", "fn len() {}")))
+        self.assertFalse(rescue.unused_helpers(Answer("len(xs)", "fn len() {}")))
+        self.assertFalse(rescue.unused_helpers(Answer("a")))
+        self.assertEqual([a.helpers for a in dict(rescue.swaps(Answer("a", "fn f() {}"))).values()], ["fn f() {}"] * 2 + [""] * 2)
+
+    def test_candidates_pass_tests_and_are_not_proved(self):
+        row = {"task": "t", "sample": 0, "reply": "a", "tests": "same", "passed": False}
+        rows = [row, row | {"sample": 1}, row | {"reply": "b", "tests": "wrong"}, row | {"reply": "c", "passed": True}, {k: v for k, v in row.items() if k != "tests"}]
+        self.assertEqual([(f["row"]["reply"], f["samples"]) for f in rescue.candidates(rows)], [("a", {0, 1})])
 
 
 class Benchmark(unittest.TestCase):

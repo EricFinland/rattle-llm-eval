@@ -4,7 +4,7 @@ import os
 import sys
 from pathlib import Path
 
-from . import check, contracts, grade_rattle, models, mutate, prove, report, runner, site, tasks
+from . import check, contracts, grade_rattle, models, mutate, prove, report, rescue, runner, site, tasks
 
 
 def main():
@@ -23,6 +23,7 @@ def main():
     go.add_argument("--tries", type=int, default=3)
     go.add_argument("--allow-paid", action="store_true", help="allow a command that may cost money")
     commands.add_parser("report", help="summarize a run").add_argument("name")
+    commands.add_parser("rescue", help="try other proofs on a proof run's answers that pass their tests").add_argument("name")
     commands.add_parser("site", help="rebuild docs/index.html from the results")
     args = parser.parse_args()
 
@@ -53,9 +54,12 @@ def main():
         if not args.tasks:
             print("Wrote", contracts.save(results))
         return not all(map(contracts.passed, results))
-    if args.command == "prove":
+    if args.command in ("prove", "rescue"):
         if not grade_rattle.is_ready():
             raise SystemExit("This needs Linux, Bazel, and RATTLE_DIR set to a bootstrapped clone of Rattle. The README has the commands.")
+    if args.command == "rescue":
+        rescue.run(tasks.load(), args.name)
+    if args.command == "prove":
         rows = prove.run(tasks.load(args.tasks))
         if not args.tasks:
             print("Wrote", prove.save(rows))
