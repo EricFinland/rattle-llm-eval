@@ -48,10 +48,22 @@ Rattle needs 32 GiB of memory to build, but AnTT, its proof checker, builds alon
 - **The automatic tactics did most of the work.** `omega` and `grind` settled every example of 14 tasks alone. The other six are a preview of the hard part for a model: naming the index that breaks a claim, chaining swaps for a permutation, splitting into cases for a claim about every run, opening `replicate` with an `unfolding` line, and citing a library lemma for the greatest common divisor.
 - **The harness's tests pass on Linux too,** with the nightly compiler that Rattle pins.
 
+## 2026-12-22: Rattle proves all 20
+
+Rattle builds on a laptop after all. Its documents ask for 32 GiB of memory. WSL had 15.5, and with few jobs at a time the first four of its six stages took about 6 hours. The last two, which only make the compiler faster and check that it can rebuild itself byte for byte, were skipped. So the compiler here has not passed that last check.
+
+- **Every reference solution is proved, and every broken version is refused.** No contract had to change.
+- **Eleven of the first 19 drafts passed at once.** An invariant and Rattle's default tactic were enough. The rest took a few rounds of about 7 seconds each, guided by the messages. `max_subarray` came last and took the most work.
+- **My difficulty levels are partly wrong.** `isqrt` and `majority` are marked "boss" and need no lemma, only an invariant. `is_sorted` and `prefix_sums` are "medium" and need three lemmas each. Finding an invariant is hard in another way than proving it, so the levels stay until models have tried.
+- **What needs lemmas is data, not control flow.** Appending to a list, swapping two elements and splitting a list at an index each needed an induction, which no tactic does by itself. Nonlinear arithmetic needed them only in `pow_mod`.
+- **`max_subarray` has the shortest idea and the longest proof.** The code is 11 lines, and its proof is about 140. The invariant has nine parts, since "the best run so far" needs a run that reaches it and a bound on all others, for the runs that end here and for all of them.
+- **"Refused" was not enough.** At first, three broken versions were refused only because their code had another shape, so the proofs named steps that weren't there. That says nothing about the bug. They were replaced by smaller bugs, and now each refusal has to name a fact that is missing.
+- **The messages are very good feedback.** They print the goal, all that is known there, and often numbers for which it fails. For the broken `max_subarray`, the proof stops at "the best run that ends here is at least 0", and shows a negative one.
+- **The failure categories written from the documents were mostly wrong.** 41 wrong answers were sent to the real compiler. A plain type error came out as "other", and many open goals as "type", because the word `borrow` appears in the names of the facts. The categories now come from the real messages, and those are in the tests.
+- **Rattle refuses an axiom and a hole by itself,** so for those two the guard is only a second lock.
+- **Raw build output names folders on the machine.** It would have gone into every prompt and every saved run. Now only the compiler's own words do.
+
 ## Open
 
-- Compile every contract with Rattle itself. AnTT accepts their text, but Rattle's compiler hasn't stated them yet.
-- Prove every reference body, and confirm that Rattle refuses every broken one.
-- Check the failure categories in `grade_rattle.py` against real compiler output. They come from the documentation.
 - Decide which documents a model gets. `--docs` has three choices.
 - Then run the proof track, which measures the verification gap.

@@ -40,6 +40,7 @@ select option{color:#22183a;background:#fff}
 #mutant{background:var(--pale);border-radius:12px;padding:16px 18px;margin-top:22px;min-height:150px}#mutant pre{margin-top:8px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}.chips button{padding:6px 13px;font-size:15px}.chips [aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .task{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:28px;margin-top:22px;align-items:start}.task .code{background:var(--slab);color:#f4effc}
+details{margin-top:14px}summary{cursor:pointer;font-weight:600;padding:8px 0}details pre{margin-top:8px;max-height:480px;overflow:auto}
 .pair{border-top:1px solid var(--line);padding:12px 0}.pair .raw{color:var(--soft);display:block;margin-top:3px}
 .night{background:var(--slab);color:#f4effc;--line:#4a4070;--soft:#b9b0cf}
 .cheats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:0 36px;margin-top:24px}.cheats article{border-top:1px solid var(--line);padding:18px 0}.cheats p{margin-top:5px}.cheats pre{margin-top:9px;color:#ffcb3d;font-size:13px}.cheats small{display:block;margin-top:8px;font-size:14px;color:#7fe0d3}
@@ -105,7 +106,7 @@ select option{color:#22183a;background:#fff}
 <div class="cheats" id="cheats"></div>
 </div></section>
 </main>
-<footer class="band"><div><h2>What this page does and doesn't show</h2><p>The game and the mutation study use tests against hand-written Rust copies of the contracts, which are not proofs. A program that passed 20,000 inputs could still be wrong on another. The guard blocks known tricks, and there may be others.</p></div></footer>
+<footer class="band"><div><h2>What this page does and doesn't show</h2><p>Rattle proved the reference solutions. The game, the mutation study and the models' results use tests against hand-written Rust copies of the contracts, which are not proofs. A program that passed 20,000 inputs could still be wrong on another. The guard blocks known tricks, and there may be others.</p></div></footer>
 <script>
 {
 const D=/*DATA*/null,$=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
@@ -150,7 +151,7 @@ $('level').onchange=e=>{S.level=e.target.value;deal()};
 // The runs
 const NICE=m=>m.replace(/^ollama:/,'');
 const proofs=D.runs.filter(r=>r.track==='proof'),trials=D.runs.filter(r=>r.track==='code');
-$('status').textContent=proofs.length?'':`No model has been graded by Rattle yet, and ${D.verified?`only ${D.verified} of the 20 contracts have`:'none of the contracts has'} been compiled with it. AnTT, the proof checker inside of Rattle, does accept the text of ${D.accepted} of the 20. ${trials.length?'What follows is a rehearsal of the first half: small local models wrote only the code, and tests graded it.':''}`;
+$('status').textContent=`Rattle proves a reference solution for ${D.verified} of the ${D.tasks.length} tasks, and refuses a broken version of each. `+(proofs.length?'':`No model has tried to write a proof yet, so the gap is still unmeasured. ${trials.length?'What follows is a rehearsal of the first half: small local models wrote only the code, and tests graded it.':''}`);
 const pct=(a,n)=>`${a} of ${n}`,meter=(l,a,n)=>`<div class="meter"><span>${l}</span><div class="track"><u style="width:${100*a/n}%"></u></div><span>${pct(a,n)}</span></div>`;
 $('models').innerHTML=D.runs.map(r=>`<div class="model"><h3>${esc(NICE(r.model))}</h3>${meter('Passes tests, first try',r.tested_first,r.n)}${meter('Passes tests, after retries',r.tested_final,r.n)}${r.track==='proof'?meter('Proved, first try',r.first,r.n)+meter('Proved, after retries',r.final,r.n):'<div class="meter"><span>Proved</span><u class="none"></u><span>Not run</span></div>'}</div>`).join('')
  +(D.runs.length?`<p>Each model got every task three times, with up to three tries each time. A filled dot is a run that ended with code that passes. The words say how the last try failed.</p><div class="scroll"><table><thead><tr><th>Task</th>${D.runs.map(r=>`<th>${esc(NICE(r.model))}</th>`).join('')}</tr></thead><tbody>${D.tasks.map(t=>`<tr><td><code>${t.fn}</code></td>${D.runs.map(r=>{const p=r.path[t.id]||[],ok=p.filter(x=>x[1]);return `<td class="pips">${p.map(x=>`<i class="${x[1]?'hitp':''}"></i>`).join('')} <span>${ok.length?`${ok.length} of ${p.length}`:esc([...new Set(p.map(x=>x[2]))].join(', '))}</span></td>`}).join('')}</tr>`).join('')}</tbody></table></div>`:'');
@@ -173,7 +174,7 @@ $('chips').innerHTML=D.tasks.map(t=>`<button data-t="${t.id}">${t.fn}</button>`)
 function task(id){
   const t=T[id];for(const b of $('chips').children)b.setAttribute('aria-pressed',b.dataset.t===id);
   $('task').innerHTML=`<div><h3>${rich(t.summary)}</h3><p>Level: ${t.level}. The proof needs ${esc(t.skills.join(', '))}.</p>${t.clauses.map((c,i)=>`<div class="pair">${rich(t.words[i])}<code class="raw">${esc(c)}</code></div>`).join('')}${t.gaps.map(g=>`<div class="pair"><b>Not ruled out:</b> ${rich(g)}</div>`).join('')}</div>
-  <div><pre class="code"><span class="l">${(t.types?paint(t.types)+'\n\n':'')+paint(`#[total]\n${t.signature}\n${t.clauses.map(c=>'    '+c).join('\n')}\n{\n    // your code\n}`)}</span></pre>${t.specs?`<p>Its definitions, in AnTT:</p><pre class="code" style="margin-top:8px"><span class="l">${esc(t.specs.trim())}</span></pre>`:''}</div>`;
+  <div><pre class="code"><span class="l">${(t.types?paint(t.types)+'\n\n':'')+paint(`#[total]\n${t.signature}\n${t.clauses.map(c=>'    '+c).join('\n')}\n{\n    // your code\n}`)}</span></pre>${t.specs?`<p>Its definitions, in AnTT:</p><pre class="code" style="margin-top:8px"><span class="l">${esc(t.specs.trim())}</span></pre>`:''}<details><summary>See a solution that Rattle has proved</summary><pre class="code"><span class="l">${paint(t.body)}</span></pre><p>Its ${t.proof.includes('mod invariants')?'invariants and proof':'proof'}, in AnTT:</p><pre class="code"><span class="l">${esc(t.proof.trim())}</span></pre></details></div>`;
 }
 $('chips').onclick=e=>{const b=e.target.closest('button');if(b)task(b.dataset.t)};task('17_majority');
 

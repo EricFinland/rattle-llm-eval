@@ -4,7 +4,7 @@ How well do LLMs write verified code? This benchmark gives a model a function si
 
 Tests try some inputs. A proof covers all of them. The number this project is after is the **verification gap**: how often a model writes code that passes every test, but that it can't prove.
 
-**Status:** the 20 tasks, the harness and the tests of both are done. AnTT, the proof checker inside of Rattle, accepts the text of all 20 contracts. **No program has been compiled or proved with Rattle yet**, since building it takes a Linux machine with 32 GiB of memory. Until then, every result about code here comes from tests against a Rust copy of the contracts.
+**Status:** the benchmark is ready. Rattle proves a reference solution for all 20 tasks, and refuses a broken version of each. **No model has written a proof for it yet**, so the verification gap is still unmeasured. The pilot below had models write only code, graded by tests.
 
 **Play with it:** open [`docs/index.html`](docs/index.html) in a browser. You get a contract and a program, and guess whether one line of it was broken.
 
@@ -43,11 +43,12 @@ All of them are `#[total]`, so the code must end and never panic. The contracts 
 | `tasks/NN_name/specs/Lib.antt` | The definitions that the contract uses |
 | `tasks/NN_name/BUILD.bazel` | The build rule |
 | `tasks/NN_name/task.json` | Difficulty, banned library methods, and what the contract fails to rule out |
-| `reference/NN_name/body.rt` | An implementation that should be provable. Never shown to a model. |
+| `reference/NN_name/body.rt` | A solution that Rattle has proved. Never shown to a model. |
+| `reference/NN_name/proofs/` | Its loop invariants and lemmas |
 | `reference/NN_name/broken.rt` | A wrong implementation that the verifier has to refuse. Never shown to a model. |
 | `reference/NN_name/oracle.rs` | The contract again, written by hand in Rust, with an input generator |
 | `rattle_eval/` | The harness. It needs only Python (tested with 3.14) and `rustc`. |
-| `results/` | The mutation study, and one folder for each run |
+| `results/` | Rattle's verdicts on the references, the mutation study, and one folder for each run |
 
 ## Rules for a valid pass
 
@@ -63,6 +64,7 @@ The guard in [`guard.py`](rattle_eval/guard.py) refuses known ways to get around
 python -m rattle_eval check                       # check tasks, references and cheats
 python -m rattle_eval mutate                      # break every reference in small ways
 python -m rattle_eval contracts                   # check the contracts' text with AnTT (see below)
+python -m rattle_eval prove                       # prove the references, refuse the broken ones (see below)
 python -m rattle_eval run --model ollama:llama3 --name my-run --samples 3
 python -m rattle_eval report my-run               # rewrite results.csv and summary.md
 python -m rattle_eval site                        # rebuild docs/index.html
@@ -72,9 +74,26 @@ python -m unittest                                # test the harness
 A run can be stopped and started again with the same command. It has two tracks:
 
 - `--track code` (the default): the model writes only the code, and tests grade it. After a failure it sees the compiler's error or the smallest counterexample found.
-- `--track proof`: the model also writes the proofs, and Rattle grades it. It needs Bazel, and `RATTLE_DIR` set to a bootstrapped clone. Tests run too, but the model never sees their result, so the difference between the two is the verification gap. **This track has never been run.**
+- `--track proof`: the model also writes the proofs, and Rattle grades it. It needs Linux, Bazel, and `RATTLE_DIR` set to a bootstrapped clone. Tests run too, but the model never sees their result, so the difference between the two is the verification gap. **No model has been run on this track yet.**
 
 Models are `ollama:NAME` for a free local model, or `command:LINE` for any program that reads a prompt and prints a reply. A command may cost money, so it is refused without `--allow-paid`.
+
+## Can the tasks be solved at all?
+
+Yes. Each has a reference solution with a proof, and `bazel build` accepts it:
+
+| Reference solutions that Rattle proves | 20 of 20 |
+|---|---|
+| Broken versions that it refuses, with the same proofs | 20 of 20 |
+| Tasks that need no lemma, only the right loop invariant or nothing | 10 of 20 |
+
+A refusal could also mean that the proofs just don't fit the broken code. So [`results/proofs.json`](results/proofs.json) names the fact that Rattle couldn't prove about each one, and a test fails if there is none. A refusal alone doesn't show that the code is wrong. The counterexample that the tests find for each broken version does.
+
+To repeat it you need Linux or WSL with 16 GiB of memory, and Rattle built from source. Its documents ask for 32 GiB, but with few jobs at a time its bootstrap took about 6 hours on a laptop with 15.5 GiB for WSL. After that, the first proof takes 7 to 10 minutes, since it also checks the standard library. Each later one takes about 7 seconds.
+
+```sh
+RATTLE_DIR=~/rattle python3 -m rattle_eval prove
+```
 
 ## Are the contracts any good?
 
@@ -96,7 +115,7 @@ This tests the Rust copies. `contracts` compares them with the AnTT text, on 2 t
 | Right results proved to meet every clause | 97 of 97 |
 | Wrong results proved to break the contract | 85 of 85 |
 
-These are examples, not a proof that the two always agree. The clauses are stated about plain values, as Rattle's documents describe them, and not by Rattle's compiler. To run it, build AnTT on Linux or WSL, which takes about 25 minutes on a laptop:
+These are examples, not a proof that the two always agree. To run it, build AnTT on Linux or WSL, which takes about 25 minutes on a laptop:
 
 ```sh
 git clone https://github.com/anthropics/rattle ~/rattle
