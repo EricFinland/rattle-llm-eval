@@ -26,7 +26,7 @@ def grade(task, answer, track):
     if track == "code":
         if tested.passed:
             return True, "passed", "", details
-        category = "compile" if tested.outcome == "rejected" else "panic" if tested.got == "a panic" else "never ends" if "never ends" in tested.got else "wrong result"
+        category = "compile" if tested.outcome == "rejected" else "panic" if tested.got == "a panic" else "too slow" if tested.outcome == "slow" else "wrong result"
         return False, category, tested.feedback(), details
     verified = grade_rattle.verify(task, answer)
     return verified.passed, verified.category, verified.feedback(), details | {"verifier": verified.output}

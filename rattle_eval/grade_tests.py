@@ -16,7 +16,7 @@ RUNTIME = read(Path(__file__).with_name("runtime.rs"))
 @dataclass(frozen=True)
 class Tested:
     # `same`: equals the reference everywhere. `differs`: another answer that the contract also allows.
-    # `wrong`: breaks the contract. `rejected`: isn't valid Rust.
+    # `wrong`: breaks the contract. `slow`: no verdict, since it's stuck or too slow to test. `rejected`: isn't valid Rust.
     outcome: str
     input: str = ""
     got: str = ""
@@ -30,6 +30,8 @@ class Tested:
     def feedback(self):
         if self.outcome == "rejected":
             return "It doesn't compile:\n" + self.errors
+        if self.outcome == "slow":
+            return f"It is too slow, or it never ends. For the input {self.input} it gives {self.got}. A correct result is {self.want}."
         return f"It breaks the contract. For the input {self.input} it gives {self.got}. A correct result is {self.want}."
 
 
@@ -58,8 +60,8 @@ def test(task, answer, timeout=60):
         try:
             run = subprocess.run([str(binary)], capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=timeout)
         except subprocess.TimeoutExpired:
-            return Tested("wrong", "some input", "no answer: it takes too long", "an answer")
+            return Tested("slow", "some input", "no answer in time", "an answer")
     parts = run.stdout.rstrip("\n").split("\t")
-    if len(parts) != 4 or parts[0] not in ("same", "differs", "wrong"):
+    if len(parts) != 4 or parts[0] not in ("same", "differs", "wrong", "slow"):
         return Tested("wrong", "some input", "a crash", "an answer")
     return Tested(*parts)

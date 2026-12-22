@@ -60,8 +60,8 @@ def summarize(tasks, rows):
     out = []
     for task in tasks:
         mine = [r["outcome"] for r in rows if r["task"] == task.id]
-        caught, allowed, same = (mine.count(k) for k in ("wrong", "differs", "same"))
-        out.append({"task": task.id, "caught": caught, "allowed": allowed, "equivalent": same, "invalid": mine.count("rejected"),
+        caught, allowed, same, slow = (mine.count(k) for k in ("wrong", "differs", "same", "slow"))
+        out.append({"task": task.id, "caught": caught, "allowed": allowed, "equivalent": same, "slow": slow, "invalid": mine.count("rejected"),
                     "strength": caught / (caught + allowed) if caught + allowed else None})
     return out
 

@@ -2,10 +2,13 @@
 // `In`, `Out`, `input`, `holds` and `call!`.
 use std::panic::{catch_unwind, AssertUnwindSafe};
 use std::sync::atomic::{AtomicUsize, Ordering::Relaxed};
+use std::sync::Mutex;
 use std::time::Duration;
 
 const CASES: usize = 20_000;
 static CASE: AtomicUsize = AtomicUsize::new(0);
+/// The shortest input that breaks the contract. It's shared, since a later input may never finish.
+static WRONG: Mutex<Option<[String; 3]>> = Mutex::new(None);
 
 struct Rng(u64);
 impl Rng {
@@ -62,18 +65,19 @@ fn say(kind: &str, example: Option<[String; 3]>) -> ! {
 }
 
 fn work() {
-    let (mut wrong, mut other) = (None, None);
+    let mut other = None;
     for i in 0..CASES {
         CASE.store(i, Relaxed);
         let x = input(&mut Rng::case(i));
         let want: Out = call!(reference, x);
         match catch_unwind(AssertUnwindSafe(|| -> Out { call!(answer, x) })) {
-            Err(_) => keep(&mut wrong, &x, "a panic".into(), &want),
-            Ok(got) if !holds(&x, &got) => keep(&mut wrong, &x, format!("{got:?}"), &want),
+            Err(_) => keep(&mut WRONG.lock().unwrap(), &x, "a panic".into(), &want),
+            Ok(got) if !holds(&x, &got) => keep(&mut WRONG.lock().unwrap(), &x, format!("{got:?}"), &want),
             Ok(got) if got != want => keep(&mut other, &x, format!("{got:?}"), &want),
             Ok(_) => {}
         }
     }
+    let wrong = WRONG.lock().unwrap().take();
     if wrong.is_some() { say("wrong", wrong) }
     if other.is_some() { say("differs", other) }
     say("same", None)
@@ -82,7 +86,8 @@ fn work() {
 fn main() {
     std::panic::set_hook(Box::new(|_| {}));
     std::thread::Builder::new().stack_size(64 << 20).spawn(work).unwrap();
-    // One case takes microseconds, so one that is still running after a second and a half won't end.
+    // One input takes the references microseconds. An answer that needs a second and a half may be stuck or just
+    // slow. A test can't tell, and a contract says nothing about speed, so this isn't called wrong.
     let (mut last, mut waits) = (usize::MAX, 0);
     loop {
         std::thread::sleep(Duration::from_millis(100));
@@ -90,9 +95,11 @@ fn main() {
         waits = if now == last { waits + 1 } else { 0 };
         last = now;
         if waits >= 15 {
+            let wrong = WRONG.lock().unwrap().take();
+            if wrong.is_some() { say("wrong", wrong) }
             let x = input(&mut Rng::case(now));
             let want: Out = call!(reference, x);
-            say("wrong", Some([format!("{x:?}"), "no answer: it never ends".into(), format!("{want:?}")]));
+            say("slow", Some([format!("{x:?}"), "no answer within 1.5 seconds".into(), format!("{want:?}")]));
         }
     }
 }

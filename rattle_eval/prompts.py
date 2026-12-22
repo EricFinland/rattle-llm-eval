@@ -102,7 +102,7 @@ def _split_function(code, function):
 def parse(text, function):
     """The answer in a model's reply, or None if there is none."""
     parts = {name: _unfence(m.group(1)) for name in ("helpers", "body", "invariants", "proofs")
-             if (m := re.search(rf"<{name}>(.*?)(</{name}>|\Z)", text, re.S))}
+             if (m := re.search(rf"<{name}>(.*?)(</{name}>|\Z)", text, re.S | re.I))}
     if "body" not in parts:
         if "```" not in text:
             return None

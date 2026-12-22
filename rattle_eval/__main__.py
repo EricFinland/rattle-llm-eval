@@ -36,7 +36,7 @@ def main():
         chosen = tasks.load(args.tasks)
         rows = mutate.run(chosen)
         for s in mutate.summarize(chosen, rows):
-            print(f"{s['task']:20} caught {s['caught']:3}  allowed {s['allowed']:2}  equivalent {s['equivalent']:2}")
+            print(f"{s['task']:20} caught {s['caught']:3}  allowed {s['allowed']:2}  equivalent {s['equivalent']:2}  no answer in time {s['slow']:2}")
         if not args.tasks:
             print("Wrote", mutate.save(chosen, rows))
     if args.command == "run":

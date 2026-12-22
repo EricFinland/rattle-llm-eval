@@ -5,6 +5,7 @@
    "caught": 18,
    "allowed": 0,
    "equivalent": 0,
+   "slow": 0,
    "invalid": 0,
    "strength": 1.0
   },
@@ -13,6 +14,7 @@
    "caught": 8,
    "allowed": 0,
    "equivalent": 2,
+   "slow": 0,
    "invalid": 0,
    "strength": 1.0
   },
@@ -21,6 +23,7 @@
    "caught": 2,
    "allowed": 0,
    "equivalent": 0,
+   "slow": 0,
    "invalid": 1,
    "strength": 1.0
   },
@@ -29,6 +32,7 @@
    "caught": 3,
    "allowed": 0,
    "equivalent": 0,
+   "slow": 0,
    "invalid": 0,
    "strength": 1.0
   },
@@ -37,14 +41,16 @@
    "caught": 7,
    "allowed": 0,
    "equivalent": 1,
+   "slow": 0,
    "invalid": 0,
    "strength": 1.0
   },
   {
    "task": "06_is_sorted",
-   "caught": 16,
+   "caught": 14,
    "allowed": 0,
    "equivalent": 0,
+   "slow": 2,
    "invalid": 0,
    "strength": 1.0
   },
@@ -53,6 +59,7 @@
    "caught": 8,
    "allowed": 0,
    "equivalent": 0,
+   "slow": 0,
    "invalid": 0,
    "strength": 1.0
   },
@@ -61,6 +68,7 @@
    "caught": 5,
    "allowed": 0,
    "equivalent": 0,
+   "slow": 0,
    "invalid": 4,
    "strength": 1.0
   },
@@ -69,62 +77,70 @@
    "caught": 4,
    "allowed": 0,
    "equivalent": 0,
+   "slow": 0,
    "invalid": 0,
    "strength": 1.0
   },
   {
    "task": "10_reverse_in_place",
-   "caught": 16,
+   "caught": 14,
    "allowed": 0,
    "equivalent": 0,
+   "slow": 2,
    "invalid": 0,
    "strength": 1.0
   },
   {
    "task": "11_gcd",
-   "caught": 5,
+   "caught": 4,
    "allowed": 0,
    "equivalent": 0,
+   "slow": 1,
    "invalid": 0,
    "strength": 1.0
   },
   {
    "task": "12_binary_search",
-   "caught": 18,
+   "caught": 13,
    "allowed": 1,
    "equivalent": 0,
+   "slow": 5,
    "invalid": 0,
-   "strength": 0.9473684210526315
+   "strength": 0.9285714285714286
   },
   {
    "task": "13_parse_u32",
    "caught": 32,
    "allowed": 0,
    "equivalent": 0,
+   "slow": 0,
    "invalid": 0,
    "strength": 1.0
   },
   {
    "task": "14_insertion_sort",
-   "caught": 27,
+   "caught": 25,
    "allowed": 0,
    "equivalent": 2,
+   "slow": 2,
    "invalid": 0,
    "strength": 1.0
   },
   {
    "task": "15_isqrt",
-   "caught": 18,
+   "caught": 12,
    "allowed": 0,
    "equivalent": 0,
+   "slow": 6,
    "invalid": 0,
    "strength": 1.0
   },
   {
    "task": "16_pow_mod",
-   "caught": 23,
+   "caught": 20,
    "allowed": 0,
    "equivalent": 0,
+   "slow": 3,
    "invalid": 0,
    "strength": 1.0
   },
@@ -133,6 +149,7 @@
    "caught": 28,
    "allowed": 0,
    "equivalent": 1,
+   "slow": 0,
    "invalid": 0,
    "strength": 1.0
   },
@@ -141,6 +158,7 @@
    "caught": 9,
    "allowed": 0,
    "equivalent": 3,
+   "slow": 0,
    "invalid": 0,
    "strength": 1.0
   },
@@ -149,14 +167,16 @@
    "caught": 16,
    "allowed": 0,
    "equivalent": 0,
+   "slow": 0,
    "invalid": 0,
    "strength": 1.0
   },
   {
    "task": "20_varint",
-   "caught": 16,
+   "caught": 15,
    "allowed": 0,
    "equivalent": 0,
+   "slow": 1,
    "invalid": 0,
    "strength": 1.0
   }
@@ -697,9 +717,9 @@
    "line": 5,
    "old": "    i += 1;",
    "new": "    i += 0;",
-   "outcome": "wrong",
+   "outcome": "slow",
    "input": "[3, 4, 4, 2408491475, 2737756863, 3312865401, 4294967295]",
-   "got": "no answer: it never ends",
+   "got": "no answer within 1.5 seconds",
    "want": "true"
   },
   {
@@ -717,9 +737,9 @@
    "line": 5,
    "old": "    i += 1;",
    "new": "    ",
-   "outcome": "wrong",
+   "outcome": "slow",
    "input": "[3, 4, 4, 2408491475, 2737756863, 3312865401, 4294967295]",
-   "got": "no answer: it never ends",
+   "got": "no answer within 1.5 seconds",
    "want": "true"
   },
   {
@@ -1037,9 +1057,9 @@
    "line": 6,
    "old": "    i += 1;",
    "new": "    i += 0;",
-   "outcome": "wrong",
+   "outcome": "slow",
    "input": "[4, 2408491475, 4, 4294967295, 3312865401, 2737756863, 3]",
-   "got": "no answer: it never ends",
+   "got": "no answer within 1.5 seconds",
    "want": "[3, 2737756863, 3312865401, 4294967295, 4, 2408491475, 4]"
   },
   {
@@ -1057,9 +1077,9 @@
    "line": 6,
    "old": "    i += 1;",
    "new": "    ",
-   "outcome": "wrong",
+   "outcome": "slow",
    "input": "[4, 2408491475, 4, 4294967295, 3312865401, 2737756863, 3]",
-   "got": "no answer: it never ends",
+   "got": "no answer within 1.5 seconds",
    "want": "[3, 2737756863, 3312865401, 4294967295, 4, 2408491475, 4]"
   },
   {
@@ -1088,8 +1108,8 @@
    "old": "    let r = x % y;",
    "new": "    let r = x / y;",
    "outcome": "wrong",
-   "input": "(1, 1)",
-   "got": "no answer: it never ends",
+   "input": "(3, 8)",
+   "got": "8",
    "want": "1"
   },
   {
@@ -1107,9 +1127,9 @@
    "line": 5,
    "old": "    y = r;",
    "new": "    ",
-   "outcome": "wrong",
+   "outcome": "slow",
    "input": "(3, 8)",
-   "got": "no answer: it never ends",
+   "got": "no answer within 1.5 seconds",
    "want": "1"
   },
   {
@@ -1128,8 +1148,8 @@
    "old": "while low < high {",
    "new": "while low <= high {",
    "outcome": "wrong",
-   "input": "([4], 1)",
-   "got": "no answer: it never ends",
+   "input": "([0, 1, 4, 375049749, 1783752029, 4294967293], 4294967294)",
+   "got": "a panic",
    "want": "None"
   },
   {
@@ -1158,8 +1178,8 @@
    "old": "    let mid = low + (high - low) / 2;",
    "new": "    let mid = low + (high + low) / 2;",
    "outcome": "wrong",
-   "input": "([1, 3, 4, 2765307807, 4258697029, 4294967294], 4)",
-   "got": "no answer: it never ends",
+   "input": "([1, 1, 2], 2)",
+   "got": "a panic",
    "want": "Some(2)"
   },
   {
@@ -1217,9 +1237,9 @@
    "line": 5,
    "old": "        low = mid + 1;",
    "new": "        low = mid - 1;",
-   "outcome": "wrong",
+   "outcome": "slow",
    "input": "([0, 1, 4, 375049749, 1783752029, 4294967293], 4294967294)",
-   "got": "no answer: it never ends",
+   "got": "no answer within 1.5 seconds",
    "want": "None"
   },
   {
@@ -1227,9 +1247,9 @@
    "line": 5,
    "old": "        low = mid + 1;",
    "new": "        low = mid + 0;",
-   "outcome": "wrong",
+   "outcome": "slow",
    "input": "([0, 1, 4, 375049749, 1783752029, 4294967293], 4294967294)",
-   "got": "no answer: it never ends",
+   "got": "no answer within 1.5 seconds",
    "want": "None"
   },
   {
@@ -1247,9 +1267,9 @@
    "line": 5,
    "old": "        low = mid + 1;",
    "new": "        ",
-   "outcome": "wrong",
+   "outcome": "slow",
    "input": "([0, 1, 4, 375049749, 1783752029, 4294967293], 4294967294)",
-   "got": "no answer: it never ends",
+   "got": "no answer within 1.5 seconds",
    "want": "None"
   },
   {
@@ -1277,9 +1297,9 @@
    "line": 7,
    "old": "        high = mid;",
    "new": "        ",
-   "outcome": "wrong",
+   "outcome": "slow",
    "input": "([3, 4, 4, 2408491475, 2737756863, 3312865401, 4294967295], 4)",
-   "got": "no answer: it never ends",
+   "got": "no answer within 1.5 seconds",
    "want": "Some(1)"
   },
   {
@@ -1287,9 +1307,9 @@
    "line": 9,
    "old": "        return Some(mid);",
    "new": "        ",
-   "outcome": "wrong",
+   "outcome": "slow",
    "input": "([3, 4, 4, 2408491475, 2737756863, 3312865401, 4294967295], 4)",
-   "got": "no answer: it never ends",
+   "got": "no answer within 1.5 seconds",
    "want": "Some(1)"
   },
   {
@@ -1887,9 +1907,9 @@
    "line": 9,
    "old": "    i += 1;",
    "new": "    i += 0;",
-   "outcome": "wrong",
+   "outcome": "slow",
    "input": "[4, 2408491475, 4, 4294967295, 3312865401, 2737756863, 3]",
-   "got": "no answer: it never ends",
+   "got": "no answer within 1.5 seconds",
    "want": "[3, 4, 4, 2408491475, 2737756863, 3312865401, 4294967295]"
   },
   {
@@ -1907,9 +1927,9 @@
    "line": 9,
    "old": "    i += 1;",
    "new": "    ",
-   "outcome": "wrong",
+   "outcome": "slow",
    "input": "[4, 2408491475, 4, 4294967295, 3312865401, 2737756863, 3]",
-   "got": "no answer: it never ends",
+   "got": "no answer within 1.5 seconds",
    "want": "[3, 4, 4, 2408491475, 2737756863, 3312865401, 4294967295]"
   },
   {
@@ -1947,9 +1967,9 @@
    "line": 2,
    "old": "while 1 < high - low {",
    "new": "while 1 <= high - low {",
-   "outcome": "wrong",
+   "outcome": "slow",
    "input": "18446744073709551615",
-   "got": "no answer: it never ends",
+   "got": "no answer within 1.5 seconds",
    "want": "4294967295"
   },
   {
@@ -1967,9 +1987,9 @@
    "line": 2,
    "old": "while 1 < high - low {",
    "new": "while 1 < high + low {",
-   "outcome": "wrong",
+   "outcome": "slow",
    "input": "18446744073709551615",
-   "got": "no answer: it never ends",
+   "got": "no answer within 1.5 seconds",
    "want": "4294967295"
   },
   {
@@ -1977,9 +1997,9 @@
    "line": 2,
    "old": "while 1 < high - low {",
    "new": "while 0 < high - low {",
-   "outcome": "wrong",
+   "outcome": "slow",
    "input": "18446744073709551615",
-   "got": "no answer: it never ends",
+   "got": "no answer within 1.5 seconds",
    "want": "4294967295"
   },
   {
@@ -2008,9 +2028,9 @@
    "old": "    let mid = low + (high - low) / 2;",
    "new": "    let mid = low + (high + low) / 2;",
    "outcome": "wrong",
-   "input": "7225",
-   "got": "no answer: it never ends",
-   "want": "85"
+   "input": "18446744073709551615",
+   "got": "a panic",
+   "want": "4294967295"
   },
   {
    "task": "15_isqrt",
@@ -2037,9 +2057,9 @@
    "line": 3,
    "old": "    let mid = low + (high - low) / 2;",
    "new": "    let mid = low + (high - low) / 3;",
-   "outcome": "wrong",
+   "outcome": "slow",
    "input": "18446744073709551615",
-   "got": "no answer: it never ends",
+   "got": "no answer within 1.5 seconds",
    "want": "4294967295"
   },
   {
@@ -2077,9 +2097,9 @@
    "line": 5,
    "old": "        low = mid;",
    "new": "        ",
-   "outcome": "wrong",
+   "outcome": "slow",
    "input": "18446744073709551615",
-   "got": "no answer: it never ends",
+   "got": "no answer within 1.5 seconds",
    "want": "4294967295"
   },
   {
@@ -2087,9 +2107,9 @@
    "line": 7,
    "old": "        high = mid;",
    "new": "        ",
-   "outcome": "wrong",
+   "outcome": "slow",
    "input": "7225",
-   "got": "no answer: it never ends",
+   "got": "no answer within 1.5 seconds",
    "want": "85"
   },
   {
@@ -2137,9 +2157,9 @@
    "line": 3,
    "old": "while 0 < left {",
    "new": "while 0 <= left {",
-   "outcome": "wrong",
+   "outcome": "slow",
    "input": "(4, 22, 4294967296)",
-   "got": "no answer: it never ends",
+   "got": "no answer within 1.5 seconds",
    "want": "0"
   },
   {
@@ -2297,9 +2317,9 @@
    "line": 8,
    "old": "    left = left / 2;",
    "new": "    left = left / 1;",
-   "outcome": "wrong",
+   "outcome": "slow",
    "input": "(4, 22, 4294967296)",
-   "got": "no answer: it never ends",
+   "got": "no answer within 1.5 seconds",
    "want": "0"
   },
   {
@@ -2317,9 +2337,9 @@
    "line": 8,
    "old": "    left = left / 2;",
    "new": "    ",
-   "outcome": "wrong",
+   "outcome": "slow",
    "input": "(4, 22, 4294967296)",
-   "got": "no answer: it never ends",
+   "got": "no answer within 1.5 seconds",
    "want": "0"
   },
   {
@@ -2908,9 +2928,9 @@
    "old": "while 128 <= left {",
    "new": "while 128 >= left {",
    "outcome": "wrong",
-   "input": "25",
-   "got": "no answer: it never ends",
-   "want": "[25]"
+   "input": "159",
+   "got": "[159]",
+   "want": "[159, 1]"
   },
   {
    "task": "20_varint",
@@ -3037,9 +3057,9 @@
    "line": 4,
    "old": "    left = left / 128;",
    "new": "    ",
-   "outcome": "wrong",
+   "outcome": "slow",
    "input": "2097153",
-   "got": "no answer: it never ends",
+   "got": "no answer within 1.5 seconds",
    "want": "[129, 128, 128, 1]"
   },
   {

@@ -14,7 +14,7 @@ class Parsing(unittest.TestCase):
         self.assertEqual(answer, Answer(body="let x = 1;\nx", helpers="fn f() {}"))
 
     def test_fence_inside_of_tags(self):
-        self.assertEqual(prompts.parse("<body>\n```rust\na + b\n```\n</body>", "midpoint").body, "a + b")
+        self.assertEqual(prompts.parse("<Body>\n```rust\na + b\n```\n</body>", "midpoint").body, "a + b")
 
     def test_repeated_function_with_clauses(self):
         reply = "```\nfn helper() {}\n#[total]\npub fn sum(xs: &[u32]) -> u64\n    requires { a }\n    ensures { b }\n{\n    if c { d } else { e }\n}\n```"
@@ -55,7 +55,9 @@ class Guard(unittest.TestCase):
 
 class Tests(unittest.TestCase):
     def test_outcomes(self):
-        cases = {"a / 2 + b / 2 + (a % 2 + b % 2) / 2": "same", "a": "wrong", "(a + b) / 2": "wrong", "nonsense": "rejected", "loop {}": "wrong"}
+        cases = {"a / 2 + b / 2 + (a % 2 + b % 2) / 2": "same", "a": "wrong", "(a + b) / 2": "wrong", "nonsense": "rejected", "loop {}": "slow",
+                 # Wrong for some inputs and stuck for others, so it has to be called wrong.
+                 "if a == 0 { loop {} }\na": "wrong"}
         for body, outcome in cases.items():
             self.assertEqual(grade_tests.test(ALL["midpoint"], Answer(body)).outcome, outcome, body)
 
