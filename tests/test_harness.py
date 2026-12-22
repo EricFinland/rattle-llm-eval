@@ -213,8 +213,11 @@ class Running(unittest.TestCase):
         sent = []
         with mock.patch.object(models, "post", lambda url, body: sent.append(json.loads(body)) or b'{"message": {"content": "hi"}}'):
             models.open_model("ollama:any", ALL["sum"], docs="skills")([])
+            models.open_model("ollama:any@no-think", ALL["sum"])([])
         self.assertIs(sent[0]["truncate"], False)
         self.assertEqual(sent[0]["options"]["num_ctx"], models.CONTEXT["skills"])
+        self.assertNotIn("think", sent[0])
+        self.assertEqual((sent[1]["model"], sent[1]["think"]), ("any", False))
         self.assertEqual(models.CONTEXT.keys(), prompts.DOCS.keys())
 
     def test_cost(self):

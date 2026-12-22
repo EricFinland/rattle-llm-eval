@@ -31,10 +31,14 @@ CONTEXT = {"none": 8192, "skills": 24576, "full": 40960}
 
 
 def ollama(name, seed=0, temperature=0.0, context=8192, url="http://127.0.0.1:11434"):
-    """A free model that runs on this computer."""
+    """A free model that runs on this computer. `NAME@no-think` turns off the reasoning that some models write first."""
+    name, _, mode = name.partition("@")
+    if mode not in ("", "no-think"):
+        raise ValueError(f"unknown mode {mode}. Only no-think is one.")
+    thinking = {"think": False} if mode else {}
     def ask(messages):
         # Without `truncate`, a prompt that is too long would lose its start, and nobody would know.
-        body = {"model": name, "messages": messages, "stream": False, "truncate": False,
+        body = {"model": name, "messages": messages, "stream": False, "truncate": False, **thinking,
                 "options": {"seed": seed, "temperature": temperature, "num_ctx": context, "num_predict": 1500}}
         return json.loads(post(f"{url}/api/chat", json.dumps(body).encode()))["message"]["content"]
     return ask
