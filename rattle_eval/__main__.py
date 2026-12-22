@@ -4,7 +4,7 @@ import os
 import sys
 from pathlib import Path
 
-from . import check, contracts, cost, grade_rattle, models, mutate, prompts, prove, report, rescue, runner, site, tasks
+from . import check, contracts, cost, grade_rattle, models, mutate, paid, prompts, prove, report, rescue, runner, site, tasks
 
 
 def main():
@@ -15,13 +15,17 @@ def main():
         commands.add_parser(name, help=text).add_argument("tasks", nargs="*", help="parts of task names")
     go = commands.add_parser("run", help="ask a model")
     go.add_argument("tasks", nargs="*", help="parts of task names")
-    go.add_argument("--model", required=True, help="ollama:NAME, command:LINE or scripted:broken,reference")
+    go.add_argument("--model", required=True, help="ollama:NAME, claude:MODEL:EFFORT, command:LINE or scripted:broken,reference")
     go.add_argument("--name", required=True, help="the run's folder in results/runs")
     go.add_argument("--track", choices=["code", "proof"], default="code")
     go.add_argument("--docs", choices=list(prompts.DOCS), default="none", help="which of Rattle's documents the model gets")
     go.add_argument("--samples", type=int, default=1)
     go.add_argument("--tries", type=int, default=3)
-    go.add_argument("--allow-paid", action="store_true", help="allow a command that may cost money")
+    go.add_argument("--allow-paid", action="store_true", help="allow a model that may cost money")
+    go.add_argument("--max-dollars", type=float, help="for claude: stop before a request that could pass this limit")
+    go.add_argument("--input", dest="price_in", type=float, help="for claude: dollars for a million tokens that the model reads")
+    go.add_argument("--output", dest="price_out", type=float, help="for claude: dollars for a million tokens that it writes")
+    go.add_argument("--cached", dest="price_cached", type=float, help="for claude: dollars for a million tokens that it reads again from a cache")
     price = commands.add_parser("cost", help="estimate what a run on a paid model would cost")
     price.add_argument("tasks", nargs="*", help="parts of task names")
     price.add_argument("--input", dest="price_in", type=float, required=True, help="dollars for a million tokens that the model reads")
@@ -88,11 +92,18 @@ def main():
             print("Wrote", prove.save(rows))
         return not all(map(prove.passed, rows))
     if args.command == "run":
+        limits = (args.max_dollars, args.price_in, args.price_out)
+        budget = None if None in limits else paid.Budget(*limits, args.price_cached)
         try:
-            runner.run(tasks.load(args.tasks), args.name, args.model, args.track, args.docs, args.samples, args.tries, args.allow_paid)
+            runner.run(tasks.load(args.tasks), args.name, args.model, args.track, args.docs, args.samples, args.tries, args.allow_paid, budget=budget)
         except models.NeedsConsent as problem:
             raise SystemExit(str(problem))
-        report.write(args.name)
+        except paid.LimitReached as problem:
+            print(f"Stopped. {problem} The same command goes on from here, with a new limit.")
+        if budget:
+            print(f"Spent ${budget.spent:.2f} of ${budget.limit:.2f}.")
+        if runner.read_run(args.name):
+            report.write(args.name)
     if args.command == "report":
         print(report.write(args.name))
     if args.command == "site":

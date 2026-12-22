@@ -33,8 +33,8 @@ def grade(task, answer, track):
     return verified.passed, verified.category, verified.feedback(), details | {"verifier": verified.output}
 
 
-def attempt_all(task, model, track, docs, sample, tries, allow_paid):
-    ask = models.open_model(model, task, sample, allow_paid, docs)
+def attempt_all(task, model, track, docs, sample, tries, allow_paid, budget=None):
+    ask = models.open_model(model, task, sample, allow_paid, docs, budget)
     messages = [{"role": "user", "content": prompts.first(task, track, docs)}]
     for number in range(1, tries + 1):
         start = time.monotonic()
@@ -45,6 +45,7 @@ def attempt_all(task, model, track, docs, sample, tries, allow_paid):
         yield {"model": model, "track": track, "docs": docs, "task": task.id, "difficulty": task.difficulty, "sample": sample, "attempt": number,
                "passed": passed, "category": category, "model_seconds": round(thought - start, 1), "grade_seconds": round(time.monotonic() - thought, 1),
                "body": answer.body if answer else "", "helpers": answer.helpers if answer else "", "reply": reply, "feedback": feedback, **details,
+               **({"usage": ask.usage} if hasattr(ask, "usage") else {}),
                "at": datetime.now(timezone.utc).isoformat(timespec="seconds")}
         if passed:
             return
@@ -56,7 +57,7 @@ def read_run(name):
     return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines()] if path.exists() else []
 
 
-def run(tasks, name, model, track="code", docs="none", samples=1, tries=3, allow_paid=False, say=print):
+def run(tasks, name, model, track="code", docs="none", samples=1, tries=3, allow_paid=False, say=print, budget=None):
     """Runs what is missing. A run that was stopped picks up at the first unfinished task."""
     if track == "proof" and not grade_rattle.is_ready():
         raise SystemExit("The proof track needs Linux, Bazel, and RATTLE_DIR set to a bootstrapped clone of Rattle.")
@@ -80,10 +81,10 @@ def run(tasks, name, model, track="code", docs="none", samples=1, tries=3, allow
             for sample in range(samples):
                 if done.get((task.id, sample)):
                     continue
-                for row in attempt_all(task, model, track, docs, sample, tries, allow_paid):
+                for row in attempt_all(task, model, track, docs, sample, tries, allow_paid, budget):
                     file.write(json.dumps(row, ensure_ascii=False) + "\n")
                     file.flush()
-                    say(f"{task.id:20} try {row['attempt']}: {row['category']} ({row['model_seconds']} s)")
+                    say(f"{task.id:20} try {row['attempt']}: {row['category']} ({row['model_seconds']} s{f", ${row['usage']['dollars']:.3f}" if 'usage' in row else ''})")
     return read_run(name)
 
 

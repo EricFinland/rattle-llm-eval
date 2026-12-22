@@ -1,4 +1,5 @@
 """Tests of the harness. Run `python -m unittest`. They need rustc, but no Rattle and no model. With RATTLE_DIR set, one more test runs AnTT."""
+import contextlib
 import dataclasses
 import json
 import os
@@ -7,9 +8,10 @@ import subprocess
 import tempfile
 import unittest
 from pathlib import Path
+from types import SimpleNamespace
 from unittest import mock
 
-from rattle_eval import check, contracts, cost, grade_rattle, grade_tests, guard, models, mutate, prompts, prove, report, rescue, runner, tasks
+from rattle_eval import check, contracts, cost, grade_rattle, grade_tests, guard, models, mutate, paid, prompts, prove, report, rescue, runner, tasks
 from rattle_eval.tasks import Answer
 
 ALL = {t.crate: t for t in tasks.load()}
@@ -229,6 +231,52 @@ class Running(unittest.TestCase):
         low, high = report.interval(5, 10)
         self.assertAlmostEqual(low, 0.2366, 3)
         self.assertAlmostEqual(high, 0.7634, 3)
+
+
+class Paid(unittest.TestCase):
+    """The paid model, with a stand-in for its SDK."""
+
+    class Client:
+        def __init__(self, *replies):
+            self.replies, self.asked, self.messages = list(replies), [], self
+
+        def stream(self, **request):
+            self.asked.append(request)
+            text = self.replies.pop(0)
+            content = [SimpleNamespace(type="thinking")] + ([SimpleNamespace(type="text", text=text)] if text else [])
+            usage = SimpleNamespace(input_tokens=1000, cache_creation_input_tokens=None, cache_read_input_tokens=2000, output_tokens=3000)
+            message = SimpleNamespace(content=content, usage=usage, stop_reason="end_turn" if text else "max_tokens", model="m")
+            return contextlib.nullcontext(SimpleNamespace(get_final_message=lambda: message))
+
+    def test_retry_gets_the_whole_reply_back(self):
+        client, budget = self.Client("one", "", "three"), paid.Budget(5, 4, 20, 0.2)
+        ask = paid.claude("m:high", budget, client)
+        messages = [{"role": "user", "content": "<document>x</document>\n\ntask"}]
+        for reply in ("one", "", "three"):
+            self.assertEqual(ask(messages), reply)
+            messages += [{"role": "assistant", "content": reply}, {"role": "user", "content": "again"}]
+        first, second, third = client.asked
+        self.assertEqual((first["model"], first["output_config"]), ("m", {"effort": "high"}))
+        self.assertEqual("".join(b["text"] for b in first["messages"][0]["content"]), messages[0]["content"])
+        self.assertIn("cache_control", first["messages"][0]["content"][0])
+        self.assertEqual([b.type for b in second["messages"][1]["content"]], ["thinking", "text"])
+        self.assertEqual(third["messages"][3]["content"], "(no answer)")
+        self.assertAlmostEqual(budget.spent, 3 * (1000 * 4 + 2000 * 0.2 + 3000 * 20) / 1e6)
+        self.assertAlmostEqual(ask.usage["dollars"], budget.spent / 3)
+
+    def test_the_limit_holds_before_a_request(self):
+        client = self.Client(*["x"] * 9)
+        # The most expensive reply is $0.64, so the second request could pass a limit of $0.70.
+        ask = paid.claude("m", paid.Budget(0.7, 4, 20), client)
+        ask([{"role": "user", "content": "hi"}])
+        with self.assertRaises(paid.LimitReached):
+            ask([{"role": "user", "content": "hi"}])
+        self.assertEqual(len(client.asked), 1)
+
+    def test_needs_consent_and_a_limit(self):
+        for options in ({}, {"allow_paid": True}, {"budget": paid.Budget(1, 1, 1)}):
+            with self.assertRaises(models.NeedsConsent):
+                models.open_model("claude:m", ALL["sum"], **options)
 
 
 class Rescue(unittest.TestCase):

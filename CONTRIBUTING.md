@@ -16,6 +16,12 @@ Three things help most: a run of another model, a new way to cheat, and a contra
    python -m rattle_eval run --model "command:my-program --some-flag" --name NAME-code --samples 3 --allow-paid
    ```
 
+   The Claude API is built in (`pip install anthropic`). It needs a spending limit and the prices for a million tokens, and it stops before any request that could pass the limit:
+
+   ```sh
+   python -m rattle_eval run --model claude:MODEL:EFFORT --name NAME-code --samples 3 --allow-paid --max-dollars 3 --input 4 --output 20 --cached 0.2
+   ```
+
 2. For proofs, add `--track proof` and name the run `NAME-proof`. This needs [Rattle built from source](docs/METHOD.md#can-the-tasks-be-solved-at-all).
 3. Check it, and update the page, the chart and the table:
 

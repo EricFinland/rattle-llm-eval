@@ -61,7 +61,7 @@ def scripted(task, kinds):
     return ask
 
 
-def open_model(spec, task, seed=0, allow_paid=False, docs="none"):
+def open_model(spec, task, seed=0, allow_paid=False, docs="none", budget=None):
     kind, _, rest = spec.partition(":")
     if kind == "ollama":
         # The first sample is the model's best guess, and later ones vary.
@@ -70,6 +70,11 @@ def open_model(spec, task, seed=0, allow_paid=False, docs="none"):
         if not allow_paid:
             raise NeedsConsent(f"`{rest}` may cost money. Add --allow-paid if that is fine.")
         return command(rest)
+    if kind == "claude":
+        if not allow_paid:
+            raise NeedsConsent(f"`{rest}` costs money. Add --allow-paid if that is fine.")
+        from . import paid
+        return paid.claude(rest, budget)
     if kind == "scripted":
         return scripted(task, rest.split(","))
-    raise ValueError(f"unknown model {spec}. Use ollama:NAME, command:LINE or scripted:broken,reference")
+    raise ValueError(f"unknown model {spec}. Use ollama:NAME, claude:MODEL:EFFORT, command:LINE or scripted:broken,reference")
