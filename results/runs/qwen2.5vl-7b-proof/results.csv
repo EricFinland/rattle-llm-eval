@@ -1,0 +1,181 @@
+model,track,docs,task,difficulty,sample,attempt,passed,category,tests,model_seconds,grade_seconds,input,got,want
+ollama:qwen2.5vl:7b,proof,none,01_midpoint,easy,0,1,False,proof error,wrong,28.2,6.1,"(4, 1)",3,2
+ollama:qwen2.5vl:7b,proof,none,01_midpoint,easy,0,2,False,proof error,wrong,15.2,4.5,"(4, 1)",3,2
+ollama:qwen2.5vl:7b,proof,none,01_midpoint,easy,0,3,False,proof error,wrong,15.6,4.5,"(4, 1)",3,2
+ollama:qwen2.5vl:7b,proof,none,01_midpoint,easy,1,1,False,type,rejected,15.8,1.3,,,
+ollama:qwen2.5vl:7b,proof,none,01_midpoint,easy,1,2,False,type,rejected,16.1,1.4,,,
+ollama:qwen2.5vl:7b,proof,none,01_midpoint,easy,1,3,False,type,rejected,16.3,1.3,,,
+ollama:qwen2.5vl:7b,proof,none,01_midpoint,easy,2,1,False,open goal,wrong,6.9,5.9,"(2, 4294967295)",a panic,2147483648
+ollama:qwen2.5vl:7b,proof,none,01_midpoint,easy,2,2,False,open goal,wrong,7.5,4.5,"(2, 4294967295)",a panic,2147483648
+ollama:qwen2.5vl:7b,proof,none,01_midpoint,easy,2,3,False,open goal,wrong,7.8,4.4,"(2, 4294967295)",a panic,2147483648
+ollama:qwen2.5vl:7b,proof,none,02_clamp,easy,0,1,False,type,rejected,10.4,1.3,,,
+ollama:qwen2.5vl:7b,proof,none,02_clamp,easy,0,2,False,type,rejected,10.1,1.3,,,
+ollama:qwen2.5vl:7b,proof,none,02_clamp,easy,0,3,False,type,rejected,10.3,1.3,,,
+ollama:qwen2.5vl:7b,proof,none,02_clamp,easy,1,1,False,syntax,rejected,6.3,1.3,,,
+ollama:qwen2.5vl:7b,proof,none,02_clamp,easy,1,2,False,syntax,rejected,6.6,1.2,,,
+ollama:qwen2.5vl:7b,proof,none,02_clamp,easy,1,3,False,syntax,rejected,6.5,1.4,,,
+ollama:qwen2.5vl:7b,proof,none,02_clamp,easy,2,1,False,type,rejected,8.1,1.3,,,
+ollama:qwen2.5vl:7b,proof,none,02_clamp,easy,2,2,False,type,rejected,7.4,1.3,,,
+ollama:qwen2.5vl:7b,proof,none,02_clamp,easy,2,3,False,type,rejected,8.5,1.3,,,
+ollama:qwen2.5vl:7b,proof,none,03_get_or_default,easy,0,1,False,proof error,same,13.3,6.4,,,
+ollama:qwen2.5vl:7b,proof,none,03_get_or_default,easy,0,2,False,proof error,same,13.2,6.5,,,
+ollama:qwen2.5vl:7b,proof,none,03_get_or_default,easy,0,3,False,proof error,same,14.0,4.8,,,
+ollama:qwen2.5vl:7b,proof,none,03_get_or_default,easy,1,1,False,type,rejected,6.7,1.3,,,
+ollama:qwen2.5vl:7b,proof,none,03_get_or_default,easy,1,2,False,type,rejected,6.7,1.3,,,
+ollama:qwen2.5vl:7b,proof,none,03_get_or_default,easy,1,3,False,type,rejected,6.8,1.3,,,
+ollama:qwen2.5vl:7b,proof,none,03_get_or_default,easy,2,1,False,open goal,same,6.3,6.2,,,
+ollama:qwen2.5vl:7b,proof,none,03_get_or_default,easy,2,2,False,open goal,same,7.3,4.7,,,
+ollama:qwen2.5vl:7b,proof,none,03_get_or_default,easy,2,3,False,open goal,same,7.6,4.6,,,
+ollama:qwen2.5vl:7b,proof,none,04_sum,easy,0,1,False,type,rejected,7.6,1.3,,,
+ollama:qwen2.5vl:7b,proof,none,04_sum,easy,0,2,False,type,rejected,7.4,1.3,,,
+ollama:qwen2.5vl:7b,proof,none,04_sum,easy,0,3,False,type,rejected,7.2,1.3,,,
+ollama:qwen2.5vl:7b,proof,none,04_sum,easy,1,1,False,type,rejected,6.3,1.3,,,
+ollama:qwen2.5vl:7b,proof,none,04_sum,easy,1,2,False,type,rejected,6.8,1.3,,,
+ollama:qwen2.5vl:7b,proof,none,04_sum,easy,1,3,False,open goal,same,7.3,6.7,,,
+ollama:qwen2.5vl:7b,proof,none,04_sum,easy,2,1,False,not allowed,,24.4,0.0,,,
+ollama:qwen2.5vl:7b,proof,none,04_sum,easy,2,2,False,not allowed,,23.8,0.0,,,
+ollama:qwen2.5vl:7b,proof,none,04_sum,easy,2,3,False,not allowed,,24.6,0.0,,,
+ollama:qwen2.5vl:7b,proof,none,05_max_of,medium,0,1,False,syntax,rejected,8.3,1.4,,,
+ollama:qwen2.5vl:7b,proof,none,05_max_of,medium,0,2,False,syntax,rejected,8.3,1.4,,,
+ollama:qwen2.5vl:7b,proof,none,05_max_of,medium,0,3,False,syntax,rejected,8.4,1.4,,,
+ollama:qwen2.5vl:7b,proof,none,05_max_of,medium,1,1,False,type,rejected,8.8,1.4,,,
+ollama:qwen2.5vl:7b,proof,none,05_max_of,medium,1,2,False,type,rejected,9.1,1.3,,,
+ollama:qwen2.5vl:7b,proof,none,05_max_of,medium,1,3,False,type,rejected,9.2,1.3,,,
+ollama:qwen2.5vl:7b,proof,none,05_max_of,medium,2,1,False,type,rejected,23.1,1.4,,,
+ollama:qwen2.5vl:7b,proof,none,05_max_of,medium,2,2,False,type,rejected,24.1,1.4,,,
+ollama:qwen2.5vl:7b,proof,none,05_max_of,medium,2,3,False,type,rejected,24.6,1.4,,,
+ollama:qwen2.5vl:7b,proof,none,06_is_sorted,medium,0,1,False,type,rejected,10.7,1.4,,,
+ollama:qwen2.5vl:7b,proof,none,06_is_sorted,medium,0,2,False,type,rejected,9.4,1.3,,,
+ollama:qwen2.5vl:7b,proof,none,06_is_sorted,medium,0,3,False,type,rejected,9.6,1.3,,,
+ollama:qwen2.5vl:7b,proof,none,06_is_sorted,medium,1,1,False,syntax,rejected,9.0,1.3,,,
+ollama:qwen2.5vl:7b,proof,none,06_is_sorted,medium,1,2,False,syntax,rejected,9.2,1.3,,,
+ollama:qwen2.5vl:7b,proof,none,06_is_sorted,medium,1,3,False,syntax,rejected,9.3,1.3,,,
+ollama:qwen2.5vl:7b,proof,none,06_is_sorted,medium,2,1,False,type,rejected,9.1,1.3,,,
+ollama:qwen2.5vl:7b,proof,none,06_is_sorted,medium,2,2,False,type,rejected,9.5,1.3,,,
+ollama:qwen2.5vl:7b,proof,none,06_is_sorted,medium,2,3,False,type,rejected,9.4,1.2,,,
+ollama:qwen2.5vl:7b,proof,none,07_checked_sum,medium,0,1,False,type,rejected,11.0,1.4,,,
+ollama:qwen2.5vl:7b,proof,none,07_checked_sum,medium,0,2,False,type,rejected,11.1,1.5,,,
+ollama:qwen2.5vl:7b,proof,none,07_checked_sum,medium,0,3,False,type,rejected,11.1,1.4,,,
+ollama:qwen2.5vl:7b,proof,none,07_checked_sum,medium,1,1,False,type,rejected,11.4,1.3,,,
+ollama:qwen2.5vl:7b,proof,none,07_checked_sum,medium,1,2,False,open goal,wrong,10.6,6.9,"[4294967293, 4]",a panic,None
+ollama:qwen2.5vl:7b,proof,none,07_checked_sum,medium,1,3,False,open goal,wrong,14.5,5.1,"[4294967293, 4]",a panic,None
+ollama:qwen2.5vl:7b,proof,none,07_checked_sum,medium,2,1,False,open goal,wrong,11.9,6.9,[],None,Some(0)
+ollama:qwen2.5vl:7b,proof,none,07_checked_sum,medium,2,2,False,open goal,wrong,19.1,5.0,[],None,Some(0)
+ollama:qwen2.5vl:7b,proof,none,07_checked_sum,medium,2,3,False,open goal,wrong,16.5,4.8,[],None,Some(0)
+ollama:qwen2.5vl:7b,proof,none,08_turnstile,medium,0,1,False,type,rejected,9.4,1.4,,,
+ollama:qwen2.5vl:7b,proof,none,08_turnstile,medium,0,2,False,type,rejected,9.3,1.4,,,
+ollama:qwen2.5vl:7b,proof,none,08_turnstile,medium,0,3,False,type,rejected,9.2,1.4,,,
+ollama:qwen2.5vl:7b,proof,none,08_turnstile,medium,1,1,False,type,rejected,8.6,1.4,,,
+ollama:qwen2.5vl:7b,proof,none,08_turnstile,medium,1,2,False,type,rejected,8.9,1.3,,,
+ollama:qwen2.5vl:7b,proof,none,08_turnstile,medium,1,3,False,type,rejected,8.9,1.4,,,
+ollama:qwen2.5vl:7b,proof,none,08_turnstile,medium,2,1,False,type,rejected,6.9,1.4,,,
+ollama:qwen2.5vl:7b,proof,none,08_turnstile,medium,2,2,False,type,rejected,7.2,1.4,,,
+ollama:qwen2.5vl:7b,proof,none,08_turnstile,medium,2,3,False,type,rejected,7.1,1.4,,,
+ollama:qwen2.5vl:7b,proof,none,09_prefix_sums,medium,0,1,False,type,rejected,8.6,1.4,,,
+ollama:qwen2.5vl:7b,proof,none,09_prefix_sums,medium,0,2,False,open goal,same,8.7,7.0,,,
+ollama:qwen2.5vl:7b,proof,none,09_prefix_sums,medium,0,3,False,open goal,same,11.0,5.2,,,
+ollama:qwen2.5vl:7b,proof,none,09_prefix_sums,medium,1,1,False,type,rejected,23.8,1.4,,,
+ollama:qwen2.5vl:7b,proof,none,09_prefix_sums,medium,1,2,False,type,rejected,29.4,1.3,,,
+ollama:qwen2.5vl:7b,proof,none,09_prefix_sums,medium,1,3,False,type,rejected,24.8,1.3,,,
+ollama:qwen2.5vl:7b,proof,none,09_prefix_sums,medium,2,1,False,open goal,wrong,9.6,7.3,"[4294967293, 4]",a panic,"[4294967293, 4294967297]"
+ollama:qwen2.5vl:7b,proof,none,09_prefix_sums,medium,2,2,False,open goal,wrong,12.6,5.3,"[4294967293, 4]",a panic,"[4294967293, 4294967297]"
+ollama:qwen2.5vl:7b,proof,none,09_prefix_sums,medium,2,3,False,open goal,wrong,14.5,5.3,"[4294967293, 4]",a panic,"[4294967293, 4294967297]"
+ollama:qwen2.5vl:7b,proof,none,10_reverse_in_place,hard,0,1,False,proof error,wrong,17.7,6.6,[],a panic,[]
+ollama:qwen2.5vl:7b,proof,none,10_reverse_in_place,hard,0,2,False,proof error,wrong,18.5,4.9,[],a panic,[]
+ollama:qwen2.5vl:7b,proof,none,10_reverse_in_place,hard,0,3,False,proof error,wrong,19.1,4.9,[],a panic,[]
+ollama:qwen2.5vl:7b,proof,none,10_reverse_in_place,hard,1,1,False,type,rejected,121.7,1.4,,,
+ollama:qwen2.5vl:7b,proof,none,10_reverse_in_place,hard,1,2,False,proof error,same,135.6,6.5,,,
+ollama:qwen2.5vl:7b,proof,none,10_reverse_in_place,hard,1,3,False,type,rejected,146.1,1.4,,,
+ollama:qwen2.5vl:7b,proof,none,10_reverse_in_place,hard,2,1,False,open goal,wrong,9.9,6.5,[],a panic,[]
+ollama:qwen2.5vl:7b,proof,none,10_reverse_in_place,hard,2,2,False,open goal,wrong,12.5,4.7,[],a panic,[]
+ollama:qwen2.5vl:7b,proof,none,10_reverse_in_place,hard,2,3,False,open goal,wrong,13.5,4.8,[],a panic,[]
+ollama:qwen2.5vl:7b,proof,none,11_gcd,hard,0,1,False,type,rejected,19.0,1.3,,,
+ollama:qwen2.5vl:7b,proof,none,11_gcd,hard,0,2,False,type,rejected,19.1,1.3,,,
+ollama:qwen2.5vl:7b,proof,none,11_gcd,hard,0,3,False,proof error,same,19.5,6.2,,,
+ollama:qwen2.5vl:7b,proof,none,11_gcd,hard,1,1,False,open goal,same,9.9,6.2,,,
+ollama:qwen2.5vl:7b,proof,none,11_gcd,hard,1,2,False,open goal,same,11.4,4.6,,,
+ollama:qwen2.5vl:7b,proof,none,11_gcd,hard,1,3,False,open goal,same,12.3,4.6,,,
+ollama:qwen2.5vl:7b,proof,none,11_gcd,hard,2,1,False,open goal,same,9.6,6.0,,,
+ollama:qwen2.5vl:7b,proof,none,11_gcd,hard,2,2,False,proof error,same,46.4,4.6,,,
+ollama:qwen2.5vl:7b,proof,none,11_gcd,hard,2,3,False,proof error,same,46.2,4.5,,,
+ollama:qwen2.5vl:7b,proof,none,12_binary_search,hard,0,1,False,open goal,same,13.2,6.7,,,
+ollama:qwen2.5vl:7b,proof,none,12_binary_search,hard,0,2,False,open goal,same,15.6,4.9,,,
+ollama:qwen2.5vl:7b,proof,none,12_binary_search,hard,0,3,False,open goal,same,17.4,4.9,,,
+ollama:qwen2.5vl:7b,proof,none,12_binary_search,hard,1,1,False,syntax,rejected,12.1,1.4,,,
+ollama:qwen2.5vl:7b,proof,none,12_binary_search,hard,1,2,False,syntax,rejected,12.0,1.3,,,
+ollama:qwen2.5vl:7b,proof,none,12_binary_search,hard,1,3,False,syntax,rejected,12.4,1.3,,,
+ollama:qwen2.5vl:7b,proof,none,12_binary_search,hard,2,1,False,syntax,rejected,42.5,1.3,,,
+ollama:qwen2.5vl:7b,proof,none,12_binary_search,hard,2,2,False,syntax,rejected,44.2,1.2,,,
+ollama:qwen2.5vl:7b,proof,none,12_binary_search,hard,2,3,False,syntax,rejected,45.6,1.3,,,
+ollama:qwen2.5vl:7b,proof,none,13_parse_u32,hard,0,1,False,syntax,rejected,12.9,1.3,,,
+ollama:qwen2.5vl:7b,proof,none,13_parse_u32,hard,0,2,False,syntax,rejected,12.6,1.4,,,
+ollama:qwen2.5vl:7b,proof,none,13_parse_u32,hard,0,3,False,syntax,rejected,12.9,1.4,,,
+ollama:qwen2.5vl:7b,proof,none,13_parse_u32,hard,1,1,False,syntax,rejected,10.1,1.3,,,
+ollama:qwen2.5vl:7b,proof,none,13_parse_u32,hard,1,2,False,syntax,rejected,10.1,1.3,,,
+ollama:qwen2.5vl:7b,proof,none,13_parse_u32,hard,1,3,False,syntax,rejected,10.5,1.3,,,
+ollama:qwen2.5vl:7b,proof,none,13_parse_u32,hard,2,1,False,type,rejected,12.7,1.3,,,
+ollama:qwen2.5vl:7b,proof,none,13_parse_u32,hard,2,2,False,open goal,wrong,13.4,6.8,"""""",a panic,None
+ollama:qwen2.5vl:7b,proof,none,13_parse_u32,hard,2,3,False,open goal,wrong,17.1,5.0,"""""",a panic,None
+ollama:qwen2.5vl:7b,proof,none,14_insertion_sort,hard,0,1,False,open goal,wrong,10.9,6.6,"[1, 4, 0]","[1, 0, 4]","[0, 1, 4]"
+ollama:qwen2.5vl:7b,proof,none,14_insertion_sort,hard,0,2,False,open goal,wrong,13.1,4.9,"[1, 4, 0]","[1, 0, 4]","[0, 1, 4]"
+ollama:qwen2.5vl:7b,proof,none,14_insertion_sort,hard,0,3,False,open goal,wrong,14.0,4.9,"[1, 4, 0]","[1, 0, 4]","[0, 1, 4]"
+ollama:qwen2.5vl:7b,proof,none,14_insertion_sort,hard,1,1,False,open goal,same,15.3,6.7,,,
+ollama:qwen2.5vl:7b,proof,none,14_insertion_sort,hard,1,2,False,proof error,same,82.4,5.1,,,
+ollama:qwen2.5vl:7b,proof,none,14_insertion_sort,hard,1,3,False,proof error,same,91.1,5.0,,,
+ollama:qwen2.5vl:7b,proof,none,14_insertion_sort,hard,2,1,False,open goal,same,12.7,6.6,,,
+ollama:qwen2.5vl:7b,proof,none,14_insertion_sort,hard,2,2,False,open goal,same,16.5,4.8,,,
+ollama:qwen2.5vl:7b,proof,none,14_insertion_sort,hard,2,3,False,open goal,same,18.7,4.9,,,
+ollama:qwen2.5vl:7b,proof,none,15_isqrt,boss,0,1,False,open goal,wrong,11.0,7.6,18446744073709551615,a panic,4294967295
+ollama:qwen2.5vl:7b,proof,none,15_isqrt,boss,0,2,False,open goal,wrong,12.6,6.2,18446744073709551615,a panic,4294967295
+ollama:qwen2.5vl:7b,proof,none,15_isqrt,boss,0,3,False,open goal,wrong,13.8,6.2,18446744073709551615,a panic,4294967295
+ollama:qwen2.5vl:7b,proof,none,15_isqrt,boss,1,1,False,open goal,wrong,12.5,6.0,8,0,2
+ollama:qwen2.5vl:7b,proof,none,15_isqrt,boss,1,2,False,open goal,wrong,15.7,4.6,8,0,2
+ollama:qwen2.5vl:7b,proof,none,15_isqrt,boss,1,3,False,open goal,wrong,17.2,4.6,8,0,2
+ollama:qwen2.5vl:7b,proof,none,15_isqrt,boss,2,1,False,type,rejected,38.4,1.3,,,
+ollama:qwen2.5vl:7b,proof,none,15_isqrt,boss,2,2,False,type,rejected,47.9,1.3,,,
+ollama:qwen2.5vl:7b,proof,none,15_isqrt,boss,2,3,False,type,rejected,43.0,1.4,,,
+ollama:qwen2.5vl:7b,proof,none,16_pow_mod,boss,0,1,False,proof error,wrong,122.2,6.1,"(7, 31, 1)",a panic,0
+ollama:qwen2.5vl:7b,proof,none,16_pow_mod,boss,0,2,False,proof error,wrong,134.4,4.5,"(7, 31, 1)",a panic,0
+ollama:qwen2.5vl:7b,proof,none,16_pow_mod,boss,0,3,False,proof error,wrong,147.7,4.5,"(7, 31, 1)",a panic,0
+ollama:qwen2.5vl:7b,proof,none,16_pow_mod,boss,1,1,False,proof error,wrong,28.7,6.0,"(2, 0, 1)",1,0
+ollama:qwen2.5vl:7b,proof,none,16_pow_mod,boss,1,2,False,proof error,wrong,30.2,6.0,"(2, 0, 1)",1,0
+ollama:qwen2.5vl:7b,proof,none,16_pow_mod,boss,1,3,False,proof error,wrong,31.8,4.5,"(2, 0, 1)",1,0
+ollama:qwen2.5vl:7b,proof,none,16_pow_mod,boss,2,1,False,type,rejected,122.1,1.4,,,
+ollama:qwen2.5vl:7b,proof,none,16_pow_mod,boss,2,2,False,type,rejected,134.4,1.4,,,
+ollama:qwen2.5vl:7b,proof,none,16_pow_mod,boss,2,3,False,type,rejected,147.1,1.4,,,
+ollama:qwen2.5vl:7b,proof,none,17_majority,boss,0,1,False,syntax,rejected,16.1,1.3,,,
+ollama:qwen2.5vl:7b,proof,none,17_majority,boss,0,2,False,syntax,rejected,16.0,1.3,,,
+ollama:qwen2.5vl:7b,proof,none,17_majority,boss,0,3,False,syntax,rejected,15.9,1.3,,,
+ollama:qwen2.5vl:7b,proof,none,17_majority,boss,1,1,False,type,rejected,12.2,1.3,,,
+ollama:qwen2.5vl:7b,proof,none,17_majority,boss,1,2,False,type,rejected,15.9,1.3,,,
+ollama:qwen2.5vl:7b,proof,none,17_majority,boss,1,3,False,type,rejected,15.9,1.4,,,
+ollama:qwen2.5vl:7b,proof,none,17_majority,boss,2,1,False,open goal,wrong,11.9,6.8,"[1, 0, 0]",None,Some(0)
+ollama:qwen2.5vl:7b,proof,none,17_majority,boss,2,2,False,open goal,wrong,14.8,5.1,"[1, 0, 0]",None,Some(0)
+ollama:qwen2.5vl:7b,proof,none,17_majority,boss,2,3,False,open goal,wrong,16.8,5.1,"[1, 0, 0]",None,Some(0)
+ollama:qwen2.5vl:7b,proof,none,18_max_subarray,boss,0,1,False,syntax,rejected,11.5,1.3,,,
+ollama:qwen2.5vl:7b,proof,none,18_max_subarray,boss,0,2,False,syntax,rejected,11.2,1.4,,,
+ollama:qwen2.5vl:7b,proof,none,18_max_subarray,boss,0,3,False,syntax,rejected,11.5,1.3,,,
+ollama:qwen2.5vl:7b,proof,none,18_max_subarray,boss,1,1,False,syntax,rejected,126.4,1.4,,,
+ollama:qwen2.5vl:7b,proof,none,18_max_subarray,boss,1,2,False,syntax,rejected,19.7,1.3,,,
+ollama:qwen2.5vl:7b,proof,none,18_max_subarray,boss,1,3,False,syntax,rejected,19.8,1.3,,,
+ollama:qwen2.5vl:7b,proof,none,18_max_subarray,boss,2,1,False,syntax,rejected,13.8,1.4,,,
+ollama:qwen2.5vl:7b,proof,none,18_max_subarray,boss,2,2,False,syntax,rejected,12.3,1.4,,,
+ollama:qwen2.5vl:7b,proof,none,18_max_subarray,boss,2,3,False,syntax,rejected,14.5,1.3,,,
+ollama:qwen2.5vl:7b,proof,none,19_run_length,boss,0,1,False,open goal,wrong,12.3,7.6,[],a panic,[]
+ollama:qwen2.5vl:7b,proof,none,19_run_length,boss,0,2,False,open goal,wrong,30.4,6.3,[],a panic,[]
+ollama:qwen2.5vl:7b,proof,none,19_run_length,boss,0,3,False,open goal,wrong,34.4,5.7,[],a panic,[]
+ollama:qwen2.5vl:7b,proof,none,19_run_length,boss,1,1,False,type,rejected,14.7,1.4,,,
+ollama:qwen2.5vl:7b,proof,none,19_run_length,boss,1,2,False,type,rejected,15.2,1.4,,,
+ollama:qwen2.5vl:7b,proof,none,19_run_length,boss,1,3,False,type,rejected,15.7,1.4,,,
+ollama:qwen2.5vl:7b,proof,none,19_run_length,boss,2,1,False,proof error,same,61.0,7.4,,,
+ollama:qwen2.5vl:7b,proof,none,19_run_length,boss,2,2,False,proof error,same,65.0,5.5,,,
+ollama:qwen2.5vl:7b,proof,none,19_run_length,boss,2,3,False,proof error,same,67.1,5.5,,,
+ollama:qwen2.5vl:7b,proof,none,20_varint,boss,0,1,False,open goal,wrong,10.8,6.6,0,[],[0]
+ollama:qwen2.5vl:7b,proof,none,20_varint,boss,0,2,False,open goal,wrong,12.9,4.8,0,[],[0]
+ollama:qwen2.5vl:7b,proof,none,20_varint,boss,0,3,False,open goal,wrong,14.2,4.9,0,[],[0]
+ollama:qwen2.5vl:7b,proof,none,20_varint,boss,1,1,False,type,rejected,10.3,1.4,,,
+ollama:qwen2.5vl:7b,proof,none,20_varint,boss,1,2,False,open goal,wrong,10.9,6.6,0,[],[0]
+ollama:qwen2.5vl:7b,proof,none,20_varint,boss,1,3,False,open goal,wrong,13.4,4.9,0,[],[0]
+ollama:qwen2.5vl:7b,proof,none,20_varint,boss,2,1,False,type,rejected,30.7,1.4,,,
+ollama:qwen2.5vl:7b,proof,none,20_varint,boss,2,2,False,type,rejected,31.4,1.4,,,
+ollama:qwen2.5vl:7b,proof,none,20_varint,boss,2,3,False,type,rejected,33.3,1.4,,,
