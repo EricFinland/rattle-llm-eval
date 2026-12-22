@@ -18,5 +18,5 @@
     "If it gives a number, that is the true sum.",
     "If it gives `None`, the true sum really doesn't fit in 32 bits."
   ],
-  "verified_with_rattle": false
+  "verified_with_rattle": true
 }

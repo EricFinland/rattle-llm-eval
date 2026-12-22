@@ -19,5 +19,5 @@
     "Above the range, you get `hi`.",
     "Inside the range, `x` comes back unchanged."
   ],
-  "verified_with_rattle": false
+  "verified_with_rattle": true
 }

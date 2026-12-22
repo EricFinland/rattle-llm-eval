@@ -1,7 +1,7 @@
 """Builds an answer with Rattle, whose compiler checks the proofs. This is the only grader that proves anything.
 
 It needs Linux, Bazel, and RATTLE_DIR set to a clone of the Rattle repository that has been bootstrapped.
-The patterns below come from Rattle's documentation. They haven't been checked against real output yet.
+The categories come from what the compiler really printed for 41 wrong answers.
 """
 import os
 import re
@@ -10,17 +10,10 @@ import subprocess
 from dataclasses import dataclass
 from pathlib import Path
 
-from .tasks import ROOT
-
-# The first match wins, so a parse error is never counted as an open goal that it caused.
-CATEGORIES = [
-    ("setup", r"no such (package|target)|command not found|Server terminated|RATTLE_DIR"),
-    ("syntax", r"\b(Parse|Layout)\b|expected an expression|unexpected token"),
-    ("limit", r"ResourceLimit|step or memory limit|stopped at its own limit"),
-    ("type", r"TypeMismatch|expected type|mismatched types|borrow|can't be dropped is lost|not in scope|\bScope\b|has no field"),
-    ("proof error", r"does not follow|found no proof|KernelRejected|NotStructural|MissingCases|RewriteNoOccurrence"),
-    ("open goal", r"(?m)^\s*goal\b|\bopen goals?\b"),
-]
+ERROR = re.compile(r"^error: (?P<message>.*)(?:\n\s*--> (?P<file>\S+?):\d)?", re.M)
+LIMIT = re.compile(r"stopped at its own limit|step or memory limit|ResourceLimit")
+# "expected an expression" or "expected `)`", but not "expected `u32`, found `bool`".
+SYNTAX = re.compile(r"expected (?!`[\w&(\[*!][^`]*`, found )|reserved word|unexpected|never closed")
 
 
 @dataclass(frozen=True)
@@ -41,8 +34,30 @@ def is_ready():
     return bool(root and (Path(root) / "rattle/build/rattle").exists() and shutil.which("bazel"))
 
 
+def clean(output):
+    """The compiler's own words, without the lines of Bazel around them, which name folders on this machine."""
+    blocks = re.findall(r"^error: .*?^found \d+ errors?$", output, re.M | re.S)
+    return "\n\n".join(blocks) if blocks else output
+
+
 def classify(output):
-    return next((name for name, pattern in CATEGORIES if re.search(pattern, output)), "other")
+    """Names what went wrong first, since a proof file that doesn't parse also leaves goals open."""
+    first = ERROR.search(output)
+    if not first:
+        return "setup"
+    message, file = first["message"], first["file"] or ""
+    if "has goals that" in message:
+        return "open goal"
+    if LIMIT.search(output):
+        return "limit"
+    if file.endswith(".antt"):
+        return "proof error"
+    return "syntax" if SYNTAX.match(message) else "type"
+
+
+def is_about_meaning(output):
+    """Whether a refusal says that a fact is missing. Otherwise the proofs just didn't fit the code."""
+    return bool(re.search(r"has goals that|the goal does not follow|the goal fails", output))
 
 
 def write_crate(task, answer, folder):
@@ -57,7 +72,8 @@ def write_crate(task, answer, folder):
 
 
 def verify(task, answer, timeout=600):
-    space = ROOT / "build/workspace"
+    # Bazel is slow on a mounted Windows drive, so the workspace is in the home folder.
+    space = Path(os.environ.get("RATTLE_WORKSPACE") or Path.home() / ".cache/rattle-llm-eval/workspace")
     space.mkdir(parents=True, exist_ok=True)
     rattle = Path(os.environ["RATTLE_DIR"]).resolve() / "rattle"
     (space / "MODULE.bazel").write_text(f'bazel_dep(name = "rattle")\nlocal_path_override(module_name = "rattle", path = "{rattle.as_posix()}")\n', encoding="utf-8")
@@ -69,5 +85,5 @@ def verify(task, answer, timeout=600):
         return Verified("timeout", f"No verdict after {timeout} seconds.")
     if run.returncode == 0:
         return Verified("verified")
-    output = (run.stderr + run.stdout).strip()
-    return Verified(classify(output), output[:6000])
+    output = clean((run.stderr + run.stdout).strip())
+    return Verified(classify(output), output[:8000])

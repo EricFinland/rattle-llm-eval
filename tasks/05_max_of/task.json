@@ -16,5 +16,5 @@
   "contract_in_words": [
     "The result is the largest element, or `None` if there are none."
   ],
-  "verified_with_rattle": false
+  "verified_with_rattle": true
 }

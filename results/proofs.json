@@ -1,0 +1,162 @@
+[
+ {
+  "task": "01_midpoint",
+  "reference": "verified",
+  "seconds": 4.9,
+  "broken": "open goal",
+  "open": "returns",
+  "proof_lines": 4
+ },
+ {
+  "task": "02_clamp",
+  "reference": "verified",
+  "seconds": 5.0,
+  "broken": "open goal",
+  "open": "returns-clause-above",
+  "proof_lines": 4
+ },
+ {
+  "task": "03_get_or_default",
+  "reference": "verified",
+  "seconds": 5.4,
+  "broken": "open goal",
+  "open": "overflow_add-i, returns",
+  "proof_lines": 4
+ },
+ {
+  "task": "04_sum",
+  "reference": "verified",
+  "seconds": 3.8,
+  "broken": "open goal",
+  "open": "loop-x-preserved",
+  "proof_lines": 15
+ },
+ {
+  "task": "05_max_of",
+  "reference": "verified",
+  "seconds": 5.4,
+  "broken": "open goal",
+  "open": "loop-x-init",
+  "proof_lines": 24
+ },
+ {
+  "task": "06_is_sorted",
+  "reference": "verified",
+  "seconds": 5.6,
+  "broken": "open goal",
+  "open": "returns-then-xs-xs",
+  "proof_lines": 39
+ },
+ {
+  "task": "07_checked_sum",
+  "reference": "verified",
+  "seconds": 5.5,
+  "broken": "open goal",
+  "open": "loop-x-preserved",
+  "proof_lines": 13
+ },
+ {
+  "task": "08_turnstile",
+  "reference": "verified",
+  "seconds": 5.6,
+  "broken": "open goal",
+  "open": "loop-event-preserved",
+  "proof_lines": 13
+ },
+ {
+  "task": "09_prefix_sums",
+  "reference": "verified",
+  "seconds": 5.7,
+  "broken": "open goal",
+  "open": "loop-x-preserved",
+  "proof_lines": 44
+ },
+ {
+  "task": "10_reverse_in_place",
+  "reference": "verified",
+  "seconds": 5.7,
+  "broken": "open goal",
+  "open": "loop-i-preserved",
+  "proof_lines": 43
+ },
+ {
+  "task": "11_gcd",
+  "reference": "verified",
+  "seconds": 5.0,
+  "broken": "proof error",
+  "open": "returns",
+  "proof_lines": 15
+ },
+ {
+  "task": "12_binary_search",
+  "reference": "verified",
+  "seconds": 5.5,
+  "broken": "open goal",
+  "open": "loop-low-init",
+  "proof_lines": 18
+ },
+ {
+  "task": "13_parse_u32",
+  "reference": "verified",
+  "seconds": 5.6,
+  "broken": "open goal",
+  "open": "loop-c-init",
+  "proof_lines": 28
+ },
+ {
+  "task": "14_insertion_sort",
+  "reference": "verified",
+  "seconds": 5.7,
+  "broken": "open goal",
+  "open": "loop-i-init",
+  "proof_lines": 61
+ },
+ {
+  "task": "15_isqrt",
+  "reference": "verified",
+  "seconds": 5.1,
+  "broken": "open goal",
+  "open": "loop-high-init",
+  "proof_lines": 14
+ },
+ {
+  "task": "16_pow_mod",
+  "reference": "verified",
+  "seconds": 5.2,
+  "broken": "open goal",
+  "open": "loop-left-init",
+  "proof_lines": 50
+ },
+ {
+  "task": "17_majority",
+  "reference": "verified",
+  "seconds": 5.8,
+  "broken": "open goal",
+  "open": "returns-clause-found",
+  "proof_lines": 19
+ },
+ {
+  "task": "18_max_subarray",
+  "reference": "verified",
+  "seconds": 5.8,
+  "broken": "proof error",
+  "open": "grown, zero-less",
+  "proof_lines": 138
+ },
+ {
+  "task": "19_run_length",
+  "reference": "verified",
+  "seconds": 6.5,
+  "broken": "open goal",
+  "open": "returns-clause-round_trip, returns-clause-tight",
+  "proof_lines": 37
+ },
+ {
+  "task": "20_varint",
+  "reference": "verified",
+  "seconds": 5.8,
+  "broken": "open goal",
+  "open": "returns-clause-round_trip, returns-clause-framed",
+  "proof_lines": 28
+ }
+]

@@ -7,7 +7,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from rattle_eval import check, contracts, grade_rattle, grade_tests, guard, models, mutate, prompts, report, runner, tasks
+from rattle_eval import check, contracts, grade_rattle, grade_tests, guard, models, mutate, prompts, prove, report, runner, tasks
 from rattle_eval.tasks import Answer
 
 ALL = {t.crate: t for t in tasks.load()}
@@ -93,10 +93,28 @@ class Mutants(unittest.TestCase):
 
 class Rattle(unittest.TestCase):
     def test_categories(self):
-        for text, category in {"error: Parse: expected an expression, found )": "syntax", "error: loop-i-preserved is open\n    goal length xs ≡ 3": "open goal",
-                               "omega: the goal does not follow from what it read": "proof error", "expected type ℕ, but this has type ℤ": "type",
-                               "exceeds antt's step or memory limit": "limit", "hm": "other"}.items():
+        # All of these are real messages.
+        for text, category in {
+            "error: expected an expression\n  --> midpoint/src/lib.rt:11:13": "syntax", "error: expected `)`\n  --> midpoint/src/lib.rt:11:15": "syntax",
+            "error: expected `u32`, found `bool`\n  --> midpoint/src/lib.rt:11:5": "type", "error: nothing named `aa` is in scope\n  --> midpoint/src/lib.rt:11:5": "type",
+            "error: this value may have been moved\n  --> prefix_sums/src/lib.rt:13:5": "type",
+            "error: `nothing_here` is not in scope\n --> sum/proofs/Lib.antt:6:37": "proof error", "error: this hole needs `n + 1 ≡ n`\n  --> sum/proofs/Lib.antt:10:7": "proof error",
+            "error: expected an expression, found `=`\n --> sum/proofs/Lib.antt:8:9\nerror: `sum` has goals that proofs/ doesn't answer\n --> sum/src/lib.rt:7:1": "proof error",
+            "error: `clamp` has goals that its tactic doesn't prove\n --> clamp/src/lib.rt:8:1": "open goal",
+            "error: prove a part of the goal as a lemma\n  --> max_subarray/proofs/Lib.antt:13:37\n      `grind` stopped at its own limit of comparisons": "limit",
+            "ERROR: no such package 'sum'": "setup",
+        }.items():
             self.assertEqual(grade_rattle.classify(text), category, text)
+
+    def test_output_names_no_folder(self):
+        output = "ERROR: /home/me/ws/sum/BUILD.bazel:3:15: failed\nerror: no\n --> sum/src/lib.rt:7:1\nfound 1 error\nTarget //sum:sum failed to build"
+        self.assertEqual(grade_rattle.clean(output), "error: no\n --> sum/src/lib.rt:7:1\nfound 1 error")
+
+    def test_every_reference_is_proved(self):
+        rows = {row["task"]: row for row in json.loads(tasks.read(prove.PATH))}
+        for task in ALL.values():
+            self.assertTrue(prove.passed(rows[task.id]), task.id)
+            self.assertTrue(task.verified_with_rattle, task.id)
 
     def test_crate_is_locked(self):
         folder = tasks.ROOT / "build/test_crate"

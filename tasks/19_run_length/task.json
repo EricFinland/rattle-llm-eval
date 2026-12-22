@@ -18,5 +18,5 @@
     "Decoding the result gives back the input.",
     "No run is empty, and neighbors always differ."
   ],
-  "verified_with_rattle": false
+  "verified_with_rattle": true
 }

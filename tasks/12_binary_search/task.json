@@ -22,5 +22,5 @@
     "If it gives an index, `key` is there.",
     "If it gives `None`, `key` is nowhere in the slice."
   ],
-  "verified_with_rattle": false
+  "verified_with_rattle": true
 }

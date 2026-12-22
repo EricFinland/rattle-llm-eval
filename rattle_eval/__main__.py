@@ -4,14 +4,14 @@ import os
 import sys
 from pathlib import Path
 
-from . import check, contracts, models, mutate, report, runner, site, tasks
+from . import check, contracts, grade_rattle, models, mutate, prove, report, runner, site, tasks
 
 
 def main():
     sys.stdout.reconfigure(encoding="utf-8")
     parser = argparse.ArgumentParser(prog="python -m rattle_eval", description=__doc__.split(".")[0] + ".")
     commands = parser.add_subparsers(dest="command", required=True)
-    for name, text in (("check", "check the tasks, references and cheats"), ("mutate", "break every reference in small ways, and see what the contracts catch"), ("contracts", "check the contracts' text with AnTT, on right and wrong results")):
+    for name, text in (("check", "check the tasks, references and cheats"), ("mutate", "break every reference in small ways, and see what the contracts catch"), ("contracts", "check the contracts' text with AnTT, on right and wrong results"), ("prove", "prove every reference with Rattle, and check that it refuses the broken ones")):
         commands.add_parser(name, help=text).add_argument("tasks", nargs="*", help="parts of task names")
     go = commands.add_parser("run", help="ask a model")
     go.add_argument("tasks", nargs="*", help="parts of task names")
@@ -53,6 +53,13 @@ def main():
         if not args.tasks:
             print("Wrote", contracts.save(results))
         return not all(map(contracts.passed, results))
+    if args.command == "prove":
+        if not grade_rattle.is_ready():
+            raise SystemExit("This needs Linux, Bazel, and RATTLE_DIR set to a bootstrapped clone of Rattle. The README has the commands.")
+        rows = prove.run(tasks.load(args.tasks))
+        if not args.tasks:
+            print("Wrote", prove.save(rows))
+        return not all(map(prove.passed, rows))
     if args.command == "run":
         try:
             runner.run(tasks.load(args.tasks), args.name, args.model, args.track, args.docs, args.samples, args.tries, args.allow_paid)

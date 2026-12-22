@@ -19,5 +19,5 @@
     "No run of neighbors has a larger sum.",
     "Some run has exactly this sum."
   ],
-  "verified_with_rattle": false
+  "verified_with_rattle": true
 }

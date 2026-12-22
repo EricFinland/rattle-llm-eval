@@ -17,5 +17,5 @@
   "contract_in_words": [
     "It says `true` exactly when the slice is sorted."
   ],
-  "verified_with_rattle": false
+  "verified_with_rattle": true
 }

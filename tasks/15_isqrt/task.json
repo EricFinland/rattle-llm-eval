@@ -19,5 +19,5 @@
     "The result squared is at most `n`.",
     "One more, squared, would be too big."
   ],
-  "verified_with_rattle": false
+  "verified_with_rattle": true
 }

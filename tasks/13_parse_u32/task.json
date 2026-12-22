@@ -18,5 +18,5 @@
   "contract_in_words": [
     "The result is the number that the digits spell, or `None` for anything else."
   ],
-  "verified_with_rattle": false
+  "verified_with_rattle": true
 }

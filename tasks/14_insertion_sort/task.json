@@ -24,5 +24,5 @@
     "Afterward, the slice is sorted.",
     "It holds the same elements as before, with none lost or added."
   ],
-  "verified_with_rattle": false
+  "verified_with_rattle": true
 }

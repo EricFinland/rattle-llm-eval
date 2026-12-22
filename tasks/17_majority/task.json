@@ -15,5 +15,5 @@
     "If it names a value, that value fills more than half of the slice.",
     "If it gives `None`, no value does."
   ],
-  "verified_with_rattle": false
+  "verified_with_rattle": true
 }
