@@ -4,7 +4,7 @@ How well do LLMs write verified code? This benchmark gives a model a function si
 
 Tests try some inputs. A proof covers all of them. The number this project is after is the **verification gap**: how often a model writes code that passes every test, but that it can't prove.
 
-**Status:** the 20 tasks, the harness and the tests of both are done. **Nothing has been compiled or proved with Rattle yet**, since building it takes a Linux machine with 32 GiB of memory. Until then, every result here comes from tests against a Rust copy of the contracts.
+**Status:** the 20 tasks, the harness and the tests of both are done. AnTT, the proof checker inside of Rattle, accepts the text of all 20 contracts. **No program has been compiled or proved with Rattle yet**, since building it takes a Linux machine with 32 GiB of memory. Until then, every result about code here comes from tests against a Rust copy of the contracts.
 
 **Play with it:** open [`docs/index.html`](docs/index.html) in a browser. You get a contract and a program, and guess whether one line of it was broken.
 
@@ -62,6 +62,7 @@ The guard in [`guard.py`](rattle_eval/guard.py) refuses known ways to get around
 ```sh
 python -m rattle_eval check                       # check tasks, references and cheats
 python -m rattle_eval mutate                      # break every reference in small ways
+python -m rattle_eval contracts                   # check the contracts' text with AnTT (see below)
 python -m rattle_eval run --model ollama:llama3 --name my-run --samples 3
 python -m rattle_eval report my-run               # rewrite results.csv and summary.md
 python -m rattle_eval site                        # rebuild docs/index.html
@@ -88,7 +89,21 @@ A proof is only as strong as the contract it proves. `mutate` changes one line o
 
 The one in the last row is a `binary_search` that finds a different copy of a repeated key, which is fine.
 
-This tests the Rust copies. Whether the AnTT text says the same thing is still to be checked with Rattle.
+This tests the Rust copies. `contracts` compares them with the AnTT text, on 2 to 8 inputs for each task. AnTT has to prove that the contract holds for the right result, and that it fails for a wrong one:
+
+| Tasks whose text AnTT accepts | 20 of 20 |
+|---|---|
+| Right results proved to meet every clause | 97 of 97 |
+| Wrong results proved to break the contract | 85 of 85 |
+
+These are examples, not a proof that the two always agree. The clauses are stated about plain values, as Rattle's documents describe them, and not by Rattle's compiler. To run it, build AnTT on Linux or WSL, which takes about 25 minutes on a laptop:
+
+```sh
+git clone https://github.com/anthropics/rattle ~/rattle
+git -C ~/rattle checkout $(cat RATTLE_COMMIT)
+(cd ~/rattle/antt && cargo build --release -p antt)
+RATTLE_DIR=~/rattle python3 -m rattle_eval contracts
+```
 
 ## Pilot
 

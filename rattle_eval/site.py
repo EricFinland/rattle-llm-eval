@@ -1,7 +1,7 @@
 """Builds docs/index.html, one page that holds the tasks, the mutation study, the cheats and every run."""
 import json
 
-from . import check, cheats, report, runner
+from . import check, cheats, contracts, report, runner
 from .tasks import ROOT, load, read
 
 
@@ -9,6 +9,7 @@ def collect():
     tasks = load()
     by_id = {t.id: t for t in tasks}
     study = json.loads(read(ROOT / "results/mutants.json"))
+    antt = [contracts.passed(r) for r in json.loads(read(ROOT / "results/contracts.json"))["tasks"]]
     runs = []
     for folder in sorted(runner.RUNS.glob("*")) if runner.RUNS.exists() else []:
         rows = runner.read_run(folder.name)
@@ -26,6 +27,7 @@ def collect():
         "cheats": [{"name": name, "task": by_id[task].function, "how": how, "by": by, "why": why, "code": "\n".join(x for x in (a.helpers, a.body, a.proofs) if x)}
                    for name, task, how, a in cheats.CHEATS for by, why in [check.stopped_by(by_id[task], a)]],
         "runs": runs,
+        "accepted": sum(antt),
         "verified": sum(t.verified_with_rattle for t in tasks),
     }
 

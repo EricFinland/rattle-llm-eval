@@ -38,9 +38,19 @@ Two free models ran on a laptop: llama3 (8B) and qwen2.5vl (7B, made for images)
 - **Models mix up the two languages.** Of qwen's 80 answers that didn't compile, 24 used the notation of the contract as code, such as `x ∷ rest => Some(larger x (maximum rest))`. Rattle's contracts and code look different on purpose, but the prompt shows both.
 - **The guard was once too strict.** `(0..n).rev()` on a range is refused in `reverse_in_place`, though it doesn't reverse the slice. The prompt does list `rev` as banned, so the refusal counts.
 
+### The contracts meet AnTT
+
+Rattle needs 32 GiB of memory to build, but AnTT, its proof checker, builds alone on a laptop in 25 minutes. It can't verify a program. It can say whether a contract's text makes sense, and whether it holds for given values.
+
+- **AnTT accepted all 20 contracts as they were written.** Nothing in the tasks had to change. All the refusals came from the examples around them, such as a missing import.
+- **Then each contract was tried on right and wrong results.** AnTT proved that 97 right results meet every clause, and that 85 wrong ones don't. So on these inputs the AnTT text agrees with the Rust copy that the tests use.
+- **A checker that always says yes looks the same as a good one.** So 14 definitions were broken on purpose. The first try missed the `gcd` one that no longer had to divide `a`, and a later one missed `prefix_sums` without its rule about the length. The contracts were fine, but no example would have noticed. Nine wrong results were added by hand, and now all 14 are caught.
+- **The automatic tactics did most of the work.** `omega` and `grind` settled every example of 14 tasks alone. The other six are a preview of the hard part for a model: naming the index that breaks a claim, chaining swaps for a permutation, splitting into cases for a claim about every run, opening `replicate` with an `unfolding` line, and citing a library lemma for the greatest common divisor.
+- **The harness's tests pass on Linux too,** with the nightly compiler that Rattle pins.
+
 ## Open
 
-- Compile every contract with Rattle. The Rust copies can't show whether the AnTT text says the same thing.
+- Compile every contract with Rattle itself. AnTT accepts their text, but Rattle's compiler hasn't stated them yet.
 - Prove every reference body, and confirm that Rattle refuses every broken one.
 - Check the failure categories in `grade_rattle.py` against real compiler output. They come from the documentation.
 - Decide which documents a model gets. `--docs` has three choices.
