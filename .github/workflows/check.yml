@@ -1,0 +1,13 @@
+name: check
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: rustc --version
+      # Tests the harness, the tasks, the reference bodies and the cheats. It doesn't run Rattle.
+      - run: python3 -m unittest -v
