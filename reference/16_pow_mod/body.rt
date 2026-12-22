@@ -1,0 +1,11 @@
+let mut power = 1 % m;
+let mut square = base % m;
+let mut left = exp;
+while 0 < left {
+    if left % 2 == 1 {
+        power = power * square % m;
+    }
+    square = square * square % m;
+    left = left / 2;
+}
+power

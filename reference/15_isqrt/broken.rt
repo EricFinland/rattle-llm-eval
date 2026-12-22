@@ -1,0 +1,12 @@
+// Starts too low, so it is wrong for huge numbers.
+let mut low: u64 = 0;
+let mut high: u64 = 4294967295;
+while 1 < high - low {
+    let mid = low + (high - low) / 2;
+    if mid * mid <= n {
+        low = mid;
+    } else {
+        high = mid;
+    }
+}
+low

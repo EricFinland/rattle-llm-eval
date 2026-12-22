@@ -1,0 +1,13 @@
+#![targets("x86_64-linux")]
+
+// {{HELPERS}}
+
+/// The largest sum of any run of neighboring elements. An empty run counts, and its sum is 0.
+#[total]
+pub fn max_subarray(xs: &[i32]) -> i64
+    requires { length xs.now < 2 ^ 31 }
+    ensures bound { (start count : ℕ) → specs.run_sum xs.now start count ≤ℤ result }
+    ensures reached { (start : ℕ) × (count : ℕ) × (specs.run_sum xs.now start count ≡ result) }
+{
+    // {{BODY}}
+}

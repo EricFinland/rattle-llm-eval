@@ -1,0 +1,13 @@
+#![targets("x86_64-linux")]
+
+// {{HELPERS}}
+
+/// The value that fills more than half of the slice, if there is one.
+#[total]
+pub fn majority(xs: &[u32]) -> Option<u32>
+    requires { length xs.now < 2 ^ 32 }
+    ensures found { (v : ℕ) → result ≡ Some v → length xs.now < 2 * specs.count v xs.now }
+    ensures absent { result ≡ None → (v : ℕ) → 2 * specs.count v xs.now ≤ length xs.now }
+{
+    // {{BODY}}
+}

@@ -10,5 +10,8 @@
     "midpoint"
   ],
   "contract_gaps": [],
+  "contract_in_words": [
+    "The result is the exact average, rounded down."
+  ],
   "verified_with_rattle": false
 }

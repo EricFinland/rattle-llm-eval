@@ -9,5 +9,8 @@
   ],
   "banned_methods": [],
   "contract_gaps": [],
+  "contract_in_words": [
+    "The result divides both numbers, and every common divisor divides it."
+  ],
   "verified_with_rattle": false
 }

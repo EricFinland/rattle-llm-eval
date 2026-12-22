@@ -1,0 +1,8 @@
+let mut bytes = Vec::new();
+let mut left = n;
+while 128 <= left {
+    bytes.push((left % 128 + 128) as u8);
+    left = left / 128;
+}
+bytes.push(left as u8);
+bytes

@@ -11,5 +11,8 @@
     "get"
   ],
   "contract_gaps": [],
+  "contract_in_words": [
+    "The result is element `i`, or `fallback` past the end."
+  ],
   "verified_with_rattle": false
 }

@@ -1,0 +1,19 @@
+{
+  "id": "17_majority",
+  "crate": "majority",
+  "function": "majority",
+  "difficulty": "boss",
+  "proof_skills": [
+    "clever invariant",
+    "counting",
+    "quantified result"
+  ],
+  "banned_methods": [],
+  "contract_gaps": [],
+  "contract_in_words": [
+    "The slice has fewer than 2^32 elements.",
+    "If it names a value, that value fills more than half of the slice.",
+    "If it gives `None`, no value does."
+  ],
+  "verified_with_rattle": false
+}

@@ -1,0 +1,5 @@
+from RattleGenerated.Prelude use List, [], cond, eqb, ℕ, ◌+◌, ◌∷◌
+
+abbrev pub count : ℕ → List ℕ → ℕ
+count v [] = 0
+count v (x ∷ rest) = cond (eqb v x) 1 0 + count v rest

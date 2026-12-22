@@ -1,0 +1,17 @@
+// Forgets the last run.
+let mut runs = Vec::new();
+if xs.len() == 0 {
+    return runs;
+}
+let mut byte = xs[0];
+let mut count: u32 = 0;
+for &x in xs {
+    if x == byte {
+        count += 1;
+    } else {
+        runs.push((byte, count));
+        byte = x;
+        count = 1;
+    }
+}
+runs

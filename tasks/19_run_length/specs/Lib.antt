@@ -1,0 +1,12 @@
+from RattleGenerated.Prelude use List, [], ℕ, ⊤, ◌++◌, ◌<◌, ◌∷◌, ◌≢◌
+from native.List use replicate
+
+abbrev pub decode : List (ℕ × ℕ) → List ℕ
+decode [] = []
+decode (run ∷ rest) = replicate run.1 run.0 ++ decode rest
+
+-- No run is empty, and no two neighbors could be joined.
+abbrev pub Tight : List (ℕ × ℕ) → Type 0
+Tight [] = ⊤
+Tight (run ∷ []) = 0 < run.1
+Tight (run ∷ next ∷ rest) = (0 < run.1) × (run.0 ≢ next.0) × Tight (next ∷ rest)

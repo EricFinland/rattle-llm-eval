@@ -1,0 +1,11 @@
+from RattleGenerated.Prelude use List, [], ℕ, ◌%◌, ◌*◌, ◌+◌, ◌<◌, ◌∷◌, ◌≤◌
+
+abbrev pub decode : List ℕ → ℕ
+decode [] = 0
+decode (byte ∷ rest) = byte % 128 + 128 * decode rest
+
+-- A reader can tell where the number ends: at the first byte below 128.
+abbrev pub Framed : List ℕ → Type 0
+Framed [] = ⊥
+Framed (byte ∷ []) = byte < 128
+Framed (byte ∷ next ∷ rest) = (128 ≤ byte) × Framed (next ∷ rest)

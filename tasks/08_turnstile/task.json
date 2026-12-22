@@ -11,5 +11,8 @@
     "fold"
   ],
   "contract_gaps": [],
+  "contract_in_words": [
+    "The result is the state you reach by applying the rules one event at a time."
+  ],
   "verified_with_rattle": false
 }

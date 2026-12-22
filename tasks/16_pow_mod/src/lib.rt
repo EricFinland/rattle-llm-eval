@@ -1,0 +1,14 @@
+#![targets("x86_64-linux")]
+
+// {{HELPERS}}
+
+/// The power `base ^ exp`, modulo `m`.
+/// The power itself can have billions of digits, so the code can never hold it.
+#[total]
+pub fn pow_mod(base: u64, exp: u64, m: u64) -> u64
+    requires positive { 0 < m }
+    requires small { m ≤ 2 ^ 32 }
+    ensures { result ≡ (base ^ exp) % m }
+{
+    // {{BODY}}
+}

@@ -1,0 +1,12 @@
+let mut best: i64 = 0;
+let mut here: i64 = 0;
+for &x in xs {
+    here += x as i64;
+    if here < 0 {
+        here = 0;
+    }
+    if best < here {
+        best = here;
+    }
+}
+best

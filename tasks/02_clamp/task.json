@@ -13,5 +13,11 @@
     "max"
   ],
   "contract_gaps": [],
+  "contract_in_words": [
+    "You may only call it with `lo` at most `hi`.",
+    "Below the range, you get `lo`.",
+    "Above the range, you get `hi`.",
+    "Inside the range, `x` comes back unchanged."
+  ],
   "verified_with_rattle": false
 }

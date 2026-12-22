@@ -1,0 +1,14 @@
+#![targets("x86_64-linux")]
+
+// {{HELPERS}}
+
+/// Writes a number as a varint, as Protocol Buffers and WebAssembly do.
+/// Each byte holds 7 bits, lowest first. Every byte but the last has 128 added.
+#[total]
+pub fn varint(n: u64) -> Vec<u8>
+    ensures round_trip { specs.decode result ≡ n }
+    ensures framed { specs.Framed result }
+    ensures shortest { 1 < length result → 128 ^ (length result - 1) ≤ n }
+{
+    // {{BODY}}
+}

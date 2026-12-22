@@ -1,0 +1,13 @@
+#![targets("x86_64-linux")]
+
+// {{HELPERS}}
+
+/// Squeezes each run of equal bytes into the byte and how often it repeats.
+#[total]
+pub fn run_length(xs: &[u8]) -> Vec<(u8, u32)>
+    requires { length xs.now < 2 ^ 32 }
+    ensures round_trip { specs.decode result ≡ xs.now }
+    ensures tight { specs.Tight result }
+{
+    // {{BODY}}
+}

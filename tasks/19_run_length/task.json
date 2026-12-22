@@ -1,0 +1,22 @@
+{
+  "id": "19_run_length",
+  "crate": "run_length",
+  "function": "run_length",
+  "difficulty": "boss",
+  "proof_skills": [
+    "round trip",
+    "induction",
+    "building a Vec"
+  ],
+  "banned_methods": [
+    "dedup",
+    "chunk_by"
+  ],
+  "contract_gaps": [],
+  "contract_in_words": [
+    "The slice has fewer than 2^32 elements.",
+    "Decoding the result gives back the input.",
+    "No run is empty, and neighbors always differ."
+  ],
+  "verified_with_rattle": false
+}

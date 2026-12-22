@@ -1,0 +1,11 @@
+let mut low: u64 = 0;
+let mut high: u64 = 4294967296;
+while 1 < high - low {
+    let mid = low + (high - low) / 2;
+    if mid * mid <= n {
+        low = mid;
+    } else {
+        high = mid;
+    }
+}
+low

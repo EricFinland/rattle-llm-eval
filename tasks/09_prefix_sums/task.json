@@ -13,5 +13,9 @@
     "sum"
   ],
   "contract_gaps": [],
+  "contract_in_words": [
+    "The slice has fewer than 2^32 elements.",
+    "There is one sum for each element, and each is the total so far."
+  ],
   "verified_with_rattle": false
 }

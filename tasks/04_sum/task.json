@@ -12,5 +12,9 @@
     "fold"
   ],
   "contract_gaps": [],
+  "contract_in_words": [
+    "The slice has fewer than 2^32 elements.",
+    "The result is the true sum, with no wrapping."
+  ],
   "verified_with_rattle": false
 }

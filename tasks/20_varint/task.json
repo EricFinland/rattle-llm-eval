@@ -1,0 +1,19 @@
+{
+  "id": "20_varint",
+  "crate": "varint",
+  "function": "varint",
+  "difficulty": "boss",
+  "proof_skills": [
+    "round trip",
+    "termination measure",
+    "bytes"
+  ],
+  "banned_methods": [],
+  "contract_gaps": [],
+  "contract_in_words": [
+    "Decoding the bytes gives back `n`.",
+    "A reader can tell where the number ends.",
+    "No shorter encoding exists."
+  ],
+  "verified_with_rattle": false
+}

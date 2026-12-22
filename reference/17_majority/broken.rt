@@ -1,0 +1,18 @@
+// Skips the second pass that counts the votes.
+let mut candidate = 0;
+let mut lead: usize = 0;
+for &x in xs {
+    if lead == 0 {
+        candidate = x;
+        lead = 1;
+    } else if x == candidate {
+        lead += 1;
+    } else {
+        lead -= 1;
+    }
+}
+if 0 < lead {
+    Some(candidate)
+} else {
+    None
+}

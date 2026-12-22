@@ -17,5 +17,10 @@
   "contract_gaps": [
     "A linear scan meets this contract, and Rattle's own skill prints a proved one. The harness has to check the running time separately."
   ],
+  "contract_in_words": [
+    "You may only call it on a sorted slice.",
+    "If it gives an index, `key` is there.",
+    "If it gives `None`, `key` is nowhere in the slice."
+  ],
   "verified_with_rattle": false
 }

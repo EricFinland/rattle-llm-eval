@@ -1,0 +1,6 @@
+load("@rattle//bazel:rules.bzl", "rattle_library")
+
+rattle_library(
+    name = "run_length",
+    deps = ["@rattle//library/std"],
+)

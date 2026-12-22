@@ -1,0 +1,12 @@
+#![targets("x86_64-linux")]
+
+// {{HELPERS}}
+
+/// The square root, rounded down.
+#[total]
+pub fn isqrt(n: u64) -> u64
+    ensures low { result * result ≤ n }
+    ensures high { n < (result + 1) * (result + 1) }
+{
+    // {{BODY}}
+}

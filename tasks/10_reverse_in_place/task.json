@@ -15,5 +15,8 @@
   "contract_gaps": [
     "The contract doesn't rule out copying through a `Vec`."
   ],
+  "contract_in_words": [
+    "Afterward, the slice is its old self backward."
+  ],
   "verified_with_rattle": false
 }

@@ -14,5 +14,8 @@
     "is_sorted_by_key"
   ],
   "contract_gaps": [],
+  "contract_in_words": [
+    "It says `true` exactly when the slice is sorted."
+  ],
   "verified_with_rattle": false
 }

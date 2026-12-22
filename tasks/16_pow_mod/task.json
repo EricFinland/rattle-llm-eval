@@ -1,0 +1,25 @@
+{
+  "id": "16_pow_mod",
+  "crate": "pow_mod",
+  "function": "pow_mod",
+  "difficulty": "boss",
+  "proof_skills": [
+    "nonlinear arithmetic",
+    "modular arithmetic",
+    "termination measure"
+  ],
+  "banned_methods": [
+    "pow",
+    "wrapping_pow",
+    "checked_pow"
+  ],
+  "contract_gaps": [
+    "Multiplying `exp` times meets this contract, but can take forever."
+  ],
+  "contract_in_words": [
+    "`m` isn't 0.",
+    "`m` is at most 2^32.",
+    "The result is the full power's remainder, even if that power has billions of digits."
+  ],
+  "verified_with_rattle": false
+}

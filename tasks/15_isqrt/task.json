@@ -1,0 +1,23 @@
+{
+  "id": "15_isqrt",
+  "crate": "isqrt",
+  "function": "isqrt",
+  "difficulty": "boss",
+  "proof_skills": [
+    "nonlinear arithmetic",
+    "termination measure",
+    "overflow"
+  ],
+  "banned_methods": [
+    "isqrt",
+    "sqrt"
+  ],
+  "contract_gaps": [
+    "Counting up from 0 meets this contract, but takes billions of steps."
+  ],
+  "contract_in_words": [
+    "The result squared is at most `n`.",
+    "One more, squared, would be too big."
+  ],
+  "verified_with_rattle": false
+}

@@ -1,0 +1,8 @@
+from RattleGenerated.Prelude use List, [], drop, pos, take, ℕ, ℤ, ◌+ℤ◌, ◌∷◌
+
+abbrev pub sum : List ℤ → ℤ
+sum [] = pos 0
+sum (x ∷ rest) = x +ℤ sum rest
+
+abbrev pub run_sum : List ℤ → (start count : ℕ) → ℤ
+run_sum xs start count = sum (take count (drop start xs))
