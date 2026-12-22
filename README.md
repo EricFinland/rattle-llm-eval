@@ -68,7 +68,7 @@ Your model isn't here? [Add it](CONTRIBUTING.md). Local models are free to run, 
 | **Hard** | [`reverse_in_place`](tasks/10_reverse_in_place/src/lib.rt), [`gcd`](tasks/11_gcd/src/lib.rt), [`binary_search`](tasks/12_binary_search/src/lib.rt), [`parse_u32`](tasks/13_parse_u32/src/lib.rt), [`insertion_sort`](tasks/14_insertion_sort/src/lib.rt) |
 | **Boss** | [`isqrt`](tasks/15_isqrt/src/lib.rt), [`pow_mod`](tasks/16_pow_mod/src/lib.rt), [`majority`](tasks/17_majority/src/lib.rt), [`max_subarray`](tasks/18_max_subarray/src/lib.rt), [`run_length`](tasks/19_run_length/src/lib.rt), [`varint`](tasks/20_varint/src/lib.rt) |
 
-The contracts are short, and some hide a hard proof. `max_subarray` is 12 lines of code, and its proof is about 150.
+The contracts are short, and some hide a hard proof. `max_subarray` is 12 lines of code, and its proof is about 140.
 
 ## Why trust the benchmark?
 
