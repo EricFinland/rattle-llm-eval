@@ -1,15 +1,17 @@
 """The command line. Run `python -m rattle_eval --help`."""
 import argparse
+import os
 import sys
+from pathlib import Path
 
-from . import check, models, mutate, report, runner, site, tasks
+from . import check, contracts, models, mutate, report, runner, site, tasks
 
 
 def main():
     sys.stdout.reconfigure(encoding="utf-8")
     parser = argparse.ArgumentParser(prog="python -m rattle_eval", description=__doc__.split(".")[0] + ".")
     commands = parser.add_subparsers(dest="command", required=True)
-    for name, text in (("check", "check the tasks, references and cheats"), ("mutate", "break every reference in small ways, and see what the contracts catch")):
+    for name, text in (("check", "check the tasks, references and cheats"), ("mutate", "break every reference in small ways, and see what the contracts catch"), ("contracts", "check the contracts' text with AnTT, on right and wrong results")):
         commands.add_parser(name, help=text).add_argument("tasks", nargs="*", help="parts of task names")
     go = commands.add_parser("run", help="ask a model")
     go.add_argument("tasks", nargs="*", help="parts of task names")
@@ -39,6 +41,18 @@ def main():
             print(f"{s['task']:20} caught {s['caught']:3}  allowed {s['allowed']:2}  equivalent {s['equivalent']:2}  no answer in time {s['slow']:2}")
         if not args.tasks:
             print("Wrote", mutate.save(chosen, rows))
+    if args.command == "contracts":
+        if not (Path(os.environ.get("RATTLE_DIR", "/nowhere")) / "antt/target/release/antt").exists():
+            raise SystemExit("Set RATTLE_DIR to a clone of Rattle where AnTT is built. The README has the commands.")
+        results = contracts.run(tasks.load(args.tasks), os.environ["RATTLE_DIR"])
+        for r in results:
+            wrong = sum(name.startswith("wrong") for name in r["proved"])
+            print(f"{r['task']:20} {'ok  ' if contracts.passed(r) else 'FAIL'} proved {len(r['proved']):3}, of which {wrong} refute a wrong result")
+            for name, text in r["refused"] + r["unproved"] + [(name, "no verdict") for name in r["missing"]]:
+                print(f"    {name}: {text}")
+        if not args.tasks:
+            print("Wrote", contracts.save(results))
+        return not all(map(contracts.passed, results))
     if args.command == "run":
         try:
             runner.run(tasks.load(args.tasks), args.name, args.model, args.track, args.docs, args.samples, args.tries, args.allow_paid)

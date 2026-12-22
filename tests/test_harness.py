@@ -1,8 +1,13 @@
-"""Tests of the harness. Run `python -m unittest`. They need rustc, but no Rattle and no model."""
+"""Tests of the harness. Run `python -m unittest`. They need rustc, but no Rattle and no model. With RATTLE_DIR set, one more test runs AnTT."""
+import dataclasses
+import json
+import os
 import shutil
+import tempfile
 import unittest
+from pathlib import Path
 
-from rattle_eval import check, grade_rattle, grade_tests, guard, models, mutate, prompts, report, runner, tasks
+from rattle_eval import check, contracts, grade_rattle, grade_tests, guard, models, mutate, prompts, report, runner, tasks
 from rattle_eval.tasks import Answer
 
 ALL = {t.crate: t for t in tasks.load()}
@@ -103,6 +108,40 @@ class Rattle(unittest.TestCase):
         self.assertEqual(sorted(p.relative_to(folder).as_posix() for p in folder.rglob("*") if p.is_file()),
                          ["BUILD.bazel", "proofs/Lib.antt", "specs/Lib.antt", "src/lib.rt"])
         self.assertTrue(all(clause in tasks.read(folder / "src/lib.rt") for clause in task.clauses))
+
+
+class Contracts(unittest.TestCase):
+    # Each of these changes what a contract says. All of them are still valid AnTT, but for the last.
+    BREAKS = [
+        ("sum", "sum [] = 0", "sum [] = 1"), ("max_of", "max x best", "x"), ("is_sorted", "x ≤ y", "y ≤ x"),
+        ("turnstile", "step Locked Push = Alarm", "step Locked Push = Locked"), ("prefix_sums", "suc i", "i"),
+        ("prefix_sums", "(length sums ≡ length xs)\n    × ", ""), ("gcd", "(g ∣ a) × ", ""), ("gcd", "(g ∣ b) × ", ""),
+        ("binary_search", "x ≤ y", "y ≤ x"), ("parse_u32", "seen * 10", "seen * 9"), ("majority", "1 0", "0 1"),
+        ("run_length", "0 < run.1", "1 < run.1"), ("varint", "byte < 128", "byte < 1"), ("sum", "ℕ, ◌+◌", "ℕ"),
+    ]
+
+    def test_values(self):
+        self.assertEqual(contracts.antt_type("&[(u32, u32)]"), "List (ℕ × ℕ)")
+        self.assertEqual(contracts.value(contracts.parse_debug("[-3, 0]"), "List ℤ"), "[ (negsuc 2), (pos 0) ]")
+        self.assertEqual(contracts.value(contracts.parse_debug("[(2, 1)]"), "List (ℕ × ℕ)"), "[ (2, 1) ]")
+        self.assertEqual(contracts.value(contracts.parse_debug("Some(3)"), "Option ℕ"), "(Some 3)")
+
+    def test_saved_results_cover_every_task(self):
+        saved = json.loads((tasks.ROOT / "results/contracts.json").read_text(encoding="utf-8"))["tasks"]
+        self.assertEqual([r["task"] for r in saved], [t.id for t in ALL.values()])
+        for r in saved:
+            self.assertTrue(contracts.passed(r), r["task"])
+            self.assertTrue(any(name.startswith("wrong") for name in r["proved"]), r["task"])
+
+    @unittest.skipUnless(os.environ.get("RATTLE_DIR"), "needs RATTLE_DIR and AnTT")
+    def test_a_changed_contract_is_noticed(self):
+        mutants = json.loads((tasks.ROOT / "results/mutants.json").read_text(encoding="utf-8"))["mutants"]
+        with tempfile.TemporaryDirectory() as folder:
+            for n, (crate, old, new) in enumerate(self.BREAKS):
+                with self.subTest(crate=crate, new=new):
+                    self.assertIn(old, ALL[crate].specs)
+                    task = dataclasses.replace(ALL[crate], specs=ALL[crate].specs.replace(old, new))
+                    self.assertFalse(contracts.passed(contracts.examine(task, Path(folder).resolve() / "tasks" / f"{crate}{n}", mutants, Path(os.environ["RATTLE_DIR"]).resolve())))
 
 
 class Running(unittest.TestCase):
