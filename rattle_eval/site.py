@@ -1,8 +1,22 @@
 """Builds docs/index.html, one page that holds the tasks, the mutation study, the cheats and every run."""
 import json
 
-from . import check, cheats, prove, report, rescue, runner
+from . import art, check, cheats, prove, report, rescue, runner
 from .tasks import ROOT, load, read
+
+
+# Real answers that the page shows. Each is a run, a task, a sample, and the first try to show.
+EXHIBITS = [
+    ("llama3-code", "01_midpoint", 1, 1, "The bug that moves", "The task: the number halfway between `a` and `b`, rounded down, with no overflow. llama3 got three tries, and each time it was told which input failed. It fixed the overflow and broke the rounding, then swapped the two sides and subtracted the wrong way around."),
+    ("llama3-proof", "02_clamp", 0, 3, "The right answer, next to a false promise", "The last line is a correct `clamp`. Above it is a helper that nobody calls, which promises that every `x` is in range. Rattle refuses the whole file, and it's right to. Without the helper, it proves the `clamp`."),
+    ("qwen2.5vl-7b-proof", "12_binary_search", 0, 3, "A binary search that nobody can vouch for", "It passed 20,000 inputs. But a proof needs an invariant: what is true each time the loop starts. Here, that the key can't be outside of `low..high`. The model never wrote it down, so Rattle can't accept the code, and can't say that it's wrong either."),
+]
+
+
+def exhibit(run, task, sample, start, title, text):
+    rows = [r for r in runner.read_run(run) if (r["task"], r["sample"]) == (task, sample) and r["attempt"] >= start]
+    return {"task": task, "track": rows[0]["track"], "title": title, "text": text,
+            "tries": [{k: r[k] for k in ("body", "helpers", "tests", "input", "got", "want")} for r in rows]}
 
 
 def collect():
@@ -26,6 +40,7 @@ def collect():
         "cheats": [{"name": name, "task": by_id[task].function, "how": how, "by": by, "why": why, "code": "\n".join(x for x in (a.helpers, a.body, a.proofs) if x)}
                    for name, task, how, a in cheats.CHEATS for by, why in [check.stopped_by(by_id[task], a)]],
         "runs": runs,
+        "exhibits": [exhibit(*it) for it in EXHIBITS],
         "verified": sum(map(prove.passed, json.loads(read(prove.PATH)))),
     }
 
@@ -36,4 +51,5 @@ def build():
     path = ROOT / "docs/index.html"
     path.parent.mkdir(exist_ok=True)
     path.write_text(page, encoding="utf-8", newline="\n")
+    art.build()
     return path
