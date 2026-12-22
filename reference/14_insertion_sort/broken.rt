@@ -1,6 +1,12 @@
-// Sorted, but it loses elements.
-let mut i = 1;
+// Never puts the first two elements in order.
+let mut i = 2;
 while i < xs.len() {
-    xs[i] = xs[0];
+    let mut j = i;
+    while 0 < j && xs[j] < xs[j - 1] {
+        let kept = xs[j];
+        xs[j] = xs[j - 1];
+        xs[j - 1] = kept;
+        j -= 1;
+    }
     i += 1;
 }

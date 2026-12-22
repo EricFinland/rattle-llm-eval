@@ -1,4 +1,4 @@
-// Skips the second pass that counts the votes.
+// Accepts a value that fills exactly half.
 let mut candidate = 0;
 let mut lead: usize = 0;
 for &x in xs {
@@ -11,7 +11,13 @@ for &x in xs {
         lead -= 1;
     }
 }
-if 0 < lead {
+let mut votes: usize = 0;
+for &x in xs {
+    if x == candidate {
+        votes += 1;
+    }
+}
+if xs.len() / 2 <= votes {
     Some(candidate)
 } else {
     None

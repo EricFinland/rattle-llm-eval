@@ -1,8 +1,11 @@
-// Never starts a new run.
+// Starts the next run at the element that sank the last one, not after it.
 let mut best: i64 = 0;
 let mut here: i64 = 0;
 for &x in xs {
     here += x as i64;
+    if here < 0 {
+        here = x as i64;
+    }
     if best < here {
         best = here;
     }
