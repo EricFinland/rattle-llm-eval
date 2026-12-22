@@ -83,7 +83,7 @@ llama3 (8B) and qwen2.5vl (7B) ran on the proof track, each with every task thre
 - **A local model can lose the start of a long prompt without a word.** Ollama cuts a conversation that doesn't fit, by default. I found this while testing `--docs`. No saved run was affected: the longest conversation was about 6,500 tokens, and the limit was 8,192. Now a prompt that doesn't fit is an error.
 - **Rattle's documents don't fit small local models on my laptop.** All five are about 75,000 characters. llama3 can read 8,192 tokens at most, qwen2.5vl ran out of graphics memory with a longer limit, and a 30B model took about 4 minutes for each try. The runs with documents need a better machine or a paid model.
 - **Reasoning decides the bill, and nobody knows it in advance.** `cost` gives a range for a run on a paid model, and its two ends are about 17 times apart. Almost all of that is how much the model writes. One easy and one hard task would settle most of it.
-- **Saved runs can be checked without the model.** `regrade` grades every reply again. On both code runs, 305 tries, no verdict changed.
+- **Saved runs can be checked without the model.** `regrade` grades every reply again. On all four runs, 665 tries, no verdict changed, and the 360 proof tries went through Rattle again.
 
 ## Open
 
