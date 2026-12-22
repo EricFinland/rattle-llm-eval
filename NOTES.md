@@ -15,8 +15,33 @@ Surprises and failure examples, for the writeup. Newest last.
 - **The `turnstile` task needed a third state.** With only locked and unlocked, the last event alone decides the result, and the loop needs almost no invariant. An alarm that stays on makes the history matter.
 - **Tests as Rust:** the 14 reference bodies pass a hand-written Rust copy of their contracts on 20,000 inputs each, and the 14 broken ones fail. This supports the reference code, but it doesn't check the AnTT text of the contracts.
 
+## 2026-12-21: harder tasks, the harness, and attacking my own benchmark
+
+Still no Rattle. Everything here comes from tests against the Rust copies of the contracts.
+
+- **Six harder tasks, where a one or two line contract hides a hard proof.** The best example is `majority`. The code is eight lines, but the reason it works (each vote against a candidate cancels one vote for it) appears nowhere in the code or the contract, so a model has to come up with it.
+- **Breaking the references showed that the contracts are tight.** Of 289 one-line changes, 257 broke the contract, 22 gave no answer in time, 9 changed no result, and one gave a different result that the contract allows. That one is a `binary_search` that splits at a third instead of a half, and finds another copy of a repeated key.
+- **The first version of that study missed things.** `clamp` got 2 changes, neither of which mattered, because flipping `<` to `<=` can't be seen when the two sides are equal. Swapping `<` with `>` and returning the wrong parameter gave 8 changes that matter. A clean result from a weak test says little.
+- **My own guard had holes.** `let f = <[u32]>::sort; f(xs)` never writes a call to `sort`, so the guard let it through and it passed every test. An axiom inside of a `prove!` block and one behind a block comment got through too. All three are fixed, and the first two are now in the list of cheats.
+- **A function that never ends meets any contract about its result.** That's why every task is `#[total]`. The 22 changes that gave no answer, such as a deleted `i += 1`, are ruled out by nothing else in the contracts.
+- **My tester made a false claim, and a model's answer exposed it.** It called anything slower than 1.5 seconds wrong, and said that it never ends. One such answer was an `isqrt` that counts up from zero, which takes 4 billion steps but does get somewhere. A contract says nothing about speed, and a test can't tell slow from stuck. A proof can. The tester now says "too slow, or it never ends" and counts it apart. The mutation study and the pilot were run again after that.
+- **Counterexamples should be small.** The tester reports the shortest failing input, since that text goes back to the model. `[4294967293, 4]` teaches more than a random list of eight numbers.
+
+### The pilot
+
+Two free models ran on a laptop: llama3 (8B) and qwen2.5vl (7B, made for images). Each got every task three times with up to three tries, wrote only code, and was graded by tests. They are far weaker than the models this benchmark is for. The point was to test the harness, and it did.
+
+- **My parser failed a model for its formatting.** In the first run, 61 of qwen's 112 compile errors came from a first line that just said `body`, which went to the compiler as code. That run was thrown away and repeated, and its score on the first try went from 4 to 11 of 60. That is a tie with llama3, where it had looked almost three times worse. Read the failures of a surprising result before believing it.
+- **The first answer to the first task overflowed.** llama3 wrote `(a + b) / 2` for `midpoint`. Told that `(2, 4294967295)` panics, it came up with `b - (b - a) / 2` in one run. That can't overflow, but it rounds up: for `(3, 4)` it gives 4, and the contract says 3. Few people would write a test for that.
+- **Being told isn't being fixed.** llama3 never got `checked_sum` right in three runs of three tries. It kept checking for an overflow after the addition that overflows.
+- **The two models tie on the first try, and differ in what they do with feedback.** Both start at 11 of 60. llama3 gets to 26 and qwen2.5vl to 16, which sent back the same code in 56 of its 95 retries.
+- **Models mix up the two languages.** Of qwen's 80 answers that didn't compile, 24 used the notation of the contract as code, such as `x ∷ rest => Some(larger x (maximum rest))`. Rattle's contracts and code look different on purpose, but the prompt shows both.
+- **The guard was once too strict.** `(0..n).rev()` on a range is refused in `reverse_in_place`, though it doesn't reverse the slice. The prompt does list `rev` as banned, so the refusal counts.
+
 ## Open
 
-- Compile every task's contract with Rattle.
+- Compile every contract with Rattle. The Rust copies can't show whether the AnTT text says the same thing.
 - Prove every reference body, and confirm that Rattle refuses every broken one.
-- Decide which documents a model gets.
+- Check the failure categories in `grade_rattle.py` against real compiler output. They come from the documentation.
+- Decide which documents a model gets. `--docs` has three choices.
+- Then run the proof track, which measures the verification gap.
