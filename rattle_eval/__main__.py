@@ -4,7 +4,7 @@ import os
 import sys
 from pathlib import Path
 
-from . import check, contracts, grade_rattle, models, mutate, prove, report, rescue, runner, site, tasks
+from . import check, contracts, cost, grade_rattle, models, mutate, prompts, prove, report, rescue, runner, site, tasks
 
 
 def main():
@@ -18,10 +18,20 @@ def main():
     go.add_argument("--model", required=True, help="ollama:NAME, command:LINE or scripted:broken,reference")
     go.add_argument("--name", required=True, help="the run's folder in results/runs")
     go.add_argument("--track", choices=["code", "proof"], default="code")
-    go.add_argument("--docs", choices=["none", "skills", "full"], default="none", help="which of Rattle's documents the model gets")
+    go.add_argument("--docs", choices=list(prompts.DOCS), default="none", help="which of Rattle's documents the model gets")
     go.add_argument("--samples", type=int, default=1)
     go.add_argument("--tries", type=int, default=3)
     go.add_argument("--allow-paid", action="store_true", help="allow a command that may cost money")
+    price = commands.add_parser("cost", help="estimate what a run on a paid model would cost")
+    price.add_argument("tasks", nargs="*", help="parts of task names")
+    price.add_argument("--input", dest="price_in", type=float, required=True, help="dollars for a million tokens that the model reads")
+    price.add_argument("--output", dest="price_out", type=float, required=True, help="dollars for a million tokens that it writes")
+    price.add_argument("--cached", dest="price_cached", type=float, help="dollars for a million tokens that it reads again from a cache")
+    price.add_argument("--track", choices=["code", "proof"], default="proof")
+    price.add_argument("--docs", choices=list(prompts.DOCS), default="full")
+    price.add_argument("--samples", type=int, default=3)
+    price.add_argument("--tries", type=int, default=3)
+    commands.add_parser("regrade", help="grade a run's saved replies again, without its model").add_argument("name", nargs="*", help="every run, if none is given")
     commands.add_parser("report", help="summarize a run").add_argument("name")
     commands.add_parser("rescue", help="try other proofs on a proof run's answers that pass their tests").add_argument("name")
     commands.add_parser("site", help="rebuild docs/index.html from the results")
@@ -57,6 +67,19 @@ def main():
     if args.command in ("prove", "rescue"):
         if not grade_rattle.is_ready():
             raise SystemExit("This needs Linux, Bazel, and RATTLE_DIR set to a bootstrapped clone of Rattle. The README has the commands.")
+    if args.command == "cost":
+        options = {k: v for k, v in vars(args).items() if k not in ("command", "tasks")}
+        print(cost.show(args.tasks, **options))
+    if args.command == "regrade":
+        failed = 0
+        for name in args.name or sorted(p.name for p in runner.RUNS.iterdir() if not p.name.startswith("_")):
+            changed = runner.regrade(tasks.load(), name)
+            graded = "by tests and Rattle" if grade_rattle.is_ready() and "proof" in {r["track"] for r in runner.read_run(name)} else "by tests"
+            print(f"{name:24} {len(runner.read_run(name))} tries graded again {graded}, {len(changed)} with another verdict")
+            for row in changed:
+                print("   ", row)
+            failed += len(changed)
+        return bool(failed)
     if args.command == "rescue":
         rescue.run(tasks.load(), args.name)
     if args.command == "prove":

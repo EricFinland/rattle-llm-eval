@@ -9,7 +9,7 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
-from rattle_eval import check, contracts, grade_rattle, grade_tests, guard, models, mutate, prompts, prove, report, rescue, runner, tasks
+from rattle_eval import check, contracts, cost, grade_rattle, grade_tests, guard, models, mutate, prompts, prove, report, rescue, runner, tasks
 from rattle_eval.tasks import Answer
 
 ALL = {t.crate: t for t in tasks.load()}
@@ -199,6 +199,31 @@ class Running(unittest.TestCase):
     def test_paid_needs_consent(self):
         with self.assertRaises(models.NeedsConsent):
             self.go("command:anything")
+
+    def test_regrade_notices_a_changed_verdict(self):
+        self.go("scripted:broken,reference")
+        self.assertEqual(runner.regrade(ALL.values(), "_test"), [])
+        path = runner.RUNS / "_test/attempts.jsonl"
+        path.write_text(path.read_text(encoding="utf-8").replace('"category": "panic"', '"category": "passed"').replace('"category": "wrong result"', '"category": "passed"'), encoding="utf-8")
+        self.assertEqual([(c["attempt"], c["saved"]["category"]) for c in runner.regrade(ALL.values(), "_test")], [(1, "passed")])
+
+    def test_a_long_prompt_is_refused_and_not_cut(self):
+        sent = []
+        with mock.patch.object(models, "post", lambda url, body: sent.append(json.loads(body)) or b'{"message": {"content": "hi"}}'):
+            models.open_model("ollama:any", ALL["sum"], docs="skills")([])
+        self.assertIs(sent[0]["truncate"], False)
+        self.assertEqual(sent[0]["options"]["num_ctx"], models.CONTEXT["skills"])
+        self.assertEqual(models.CONTEXT.keys(), prompts.DOCS.keys())
+
+    def test_cost(self):
+        chosen = list(ALL.values())
+        costs = cost.estimate(chosen, 0, 10, docs="none", samples=1)
+        self.assertAlmostEqual(costs["middle"]["dollars"], 20 * 2 * 10_000 * 10 / 1e6)
+        self.assertLess(costs["low"]["dollars"], costs["high"]["dollars"])
+        self.assertLess(cost.estimate(chosen, 4, 20, 0.2)["middle"]["dollars"], cost.estimate(chosen, 4, 20)["middle"]["dollars"])
+        self.assertEqual(cost.DOCS.keys(), prompts.DOCS.keys())
+        if os.environ.get("RATTLE_DIR"):
+            self.assertEqual(cost.DOCS, {name: len(prompts.documents(name)) for name in prompts.DOCS})
 
     def test_interval(self):
         low, high = report.interval(5, 10)

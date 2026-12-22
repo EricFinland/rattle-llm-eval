@@ -26,11 +26,16 @@ def post(url, body):
                               input=body, capture_output=True, check=True).stdout
 
 
-def ollama(name, seed=0, temperature=0.0, url="http://127.0.0.1:11434"):
+# How much text a local model gets to see, in tokens. Rattle's documents take most of it.
+CONTEXT = {"none": 8192, "skills": 24576, "full": 40960}
+
+
+def ollama(name, seed=0, temperature=0.0, context=8192, url="http://127.0.0.1:11434"):
     """A free model that runs on this computer."""
     def ask(messages):
-        body = {"model": name, "messages": messages, "stream": False,
-                "options": {"seed": seed, "temperature": temperature, "num_ctx": 8192, "num_predict": 1500}}
+        # Without `truncate`, a prompt that is too long would lose its start, and nobody would know.
+        body = {"model": name, "messages": messages, "stream": False, "truncate": False,
+                "options": {"seed": seed, "temperature": temperature, "num_ctx": context, "num_predict": 1500}}
         return json.loads(post(f"{url}/api/chat", json.dumps(body).encode()))["message"]["content"]
     return ask
 
@@ -56,11 +61,11 @@ def scripted(task, kinds):
     return ask
 
 
-def open_model(spec, task, seed=0, allow_paid=False):
+def open_model(spec, task, seed=0, allow_paid=False, docs="none"):
     kind, _, rest = spec.partition(":")
     if kind == "ollama":
         # The first sample is the model's best guess, and later ones vary.
-        return ollama(rest, seed, 0.0 if seed == 0 else 0.7)
+        return ollama(rest, seed, 0.0 if seed == 0 else 0.7, CONTEXT[docs])
     if kind == "command":
         if not allow_paid:
             raise NeedsConsent(f"`{rest}` may cost money. Add --allow-paid if that is fine.")

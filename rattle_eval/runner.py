@@ -7,6 +7,7 @@ There are two tracks:
 """
 import json
 import time
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 
 from . import grade_rattle, grade_tests, guard, models, prompts
@@ -33,7 +34,7 @@ def grade(task, answer, track):
 
 
 def attempt_all(task, model, track, docs, sample, tries, allow_paid):
-    ask = models.open_model(model, task, sample, allow_paid)
+    ask = models.open_model(model, task, sample, allow_paid, docs)
     messages = [{"role": "user", "content": prompts.first(task, track, docs)}]
     for number in range(1, tries + 1):
         start = time.monotonic()
@@ -84,3 +85,33 @@ def run(tasks, name, model, track="code", docs="none", samples=1, tries=3, allow
                     file.flush()
                     say(f"{task.id:20} try {row['attempt']}: {row['category']} ({row['model_seconds']} s)")
     return read_run(name)
+
+
+def regrade(tasks, name, workers=4):
+    """Grades a run's saved replies again, without asking any model. Gives the tries whose verdict is another one now.
+
+    Without Rattle, a proof run gets only its tests again. An answer that is too slow depends on the machine, so it's not compared.
+    """
+    tasks = {task.id: task for task in tasks}
+    rows = read_run(name)
+    with_rattle = bool(rows) and rows[0]["track"] == "proof" and grade_rattle.is_ready()
+
+    def verdict(key):
+        task, reply = tasks[key[0]], key[1]
+        if rows[0]["track"] == "code" or with_rattle:
+            _, category, _, details = grade(task, prompts.parse(reply, task.function), rows[0]["track"])
+            return {"category": category, "tests": details.get("tests")}
+        answer = prompts.parse(reply, task.function)
+        return {"tests": None if answer is None or guard.problems(task, answer) else grade_tests.test(task, answer).outcome}
+
+    keys = list(dict.fromkeys((row["task"], row["reply"]) for row in rows))
+    # Rattle builds in one workspace, so its answers wait for each other.
+    with ThreadPoolExecutor(1 if with_rattle else workers) as pool:
+        verdicts = dict(zip(keys, pool.map(verdict, keys)))
+    changed = []
+    for row in rows:
+        now = verdicts[row["task"], row["reply"]]
+        saved = {k: row.get(k) for k in now}
+        if now != saved and "slow" not in (now["tests"], saved["tests"]):
+            changed.append({"task": row["task"], "sample": row["sample"], "attempt": row["attempt"], "saved": saved, "now": now})
+    return changed
