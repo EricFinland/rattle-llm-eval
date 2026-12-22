@@ -1,7 +1,9 @@
 """Ways to ask a model. Each is a function from a list of messages to a reply."""
 import json
 import shlex
+import shutil
 import subprocess
+import urllib.error
 import urllib.request
 
 
@@ -9,14 +11,27 @@ class NeedsConsent(Exception):
     """Asking this model may cost money, and nobody said that it may."""
 
 
+def post(url, body):
+    request = urllib.request.Request(url, body, {"Content-Type": "application/json"})
+    try:
+        with urllib.request.urlopen(request, timeout=900) as reply:
+            return reply.read()
+    except urllib.error.HTTPError:
+        raise
+    except urllib.error.URLError:
+        # WSL can't reach a server that listens only on Windows' own address, but a Windows program can.
+        if not shutil.which("curl.exe"):
+            raise
+        return subprocess.run(["curl.exe", "-sS", "--fail", "-m", "900", "-H", "Content-Type: application/json", "--data-binary", "@-", url],
+                              input=body, capture_output=True, check=True).stdout
+
+
 def ollama(name, seed=0, temperature=0.0, url="http://127.0.0.1:11434"):
     """A free model that runs on this computer."""
     def ask(messages):
         body = {"model": name, "messages": messages, "stream": False,
                 "options": {"seed": seed, "temperature": temperature, "num_ctx": 8192, "num_predict": 1500}}
-        request = urllib.request.Request(f"{url}/api/chat", json.dumps(body).encode(), {"Content-Type": "application/json"})
-        with urllib.request.urlopen(request, timeout=900) as reply:
-            return json.load(reply)["message"]["content"]
+        return json.loads(post(f"{url}/api/chat", json.dumps(body).encode()))["message"]["content"]
     return ask
 
 
