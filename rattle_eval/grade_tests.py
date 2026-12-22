@@ -56,7 +56,7 @@ def test(task, answer, timeout=60):
                                capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=timeout)
         if built.returncode:
             shown = [e for e in re.split(r"\n\n", built.stderr) if e.startswith("error")]
-            return Tested("rejected", errors="\n\n".join(shown)[:1500].replace(str(source), "lib.rt") or "unknown error")
+            return Tested("rejected", errors="\n\n".join(shown).replace(str(source), "lib.rt")[:1500] or "unknown error")
         try:
             run = subprocess.run([str(binary)], capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=timeout)
         except subprocess.TimeoutExpired:
