@@ -12,8 +12,8 @@ from pathlib import Path
 
 ERROR = re.compile(r"^error: (?P<message>.*)(?:\n\s*--> (?P<file>\S+?):\d)?", re.M)
 LIMIT = re.compile(r"stopped at its own limit|step or memory limit|ResourceLimit")
-# "expected an expression" or "expected `)`", but not "expected `u32`, found `bool`".
-SYNTAX = re.compile(r"expected (?!`[\w&(\[*!][^`]*`, found )|reserved word|unexpected|never closed")
+# "expected an expression" or "expected `)`", but not "expected `u32`, found `bool`" or "expected type `A`, but this has type `B`".
+SYNTAX = re.compile(r"expected (?!`[\w&(\[*!][^`]*`, found |type `|a type, but )|no token starts|antt text of several lines|reserved word|unexpected|never closed")
 
 
 @dataclass(frozen=True)
@@ -37,7 +37,7 @@ def is_ready():
 def clean(output):
     """The compiler's own words, without the lines of Bazel around them, which name folders on this machine."""
     blocks = re.findall(r"^error: .*?^found \d+ errors?$", output, re.M | re.S)
-    return "\n\n".join(blocks) if blocks else output
+    return "\n\n".join(dict.fromkeys(blocks)) if blocks else output
 
 
 def classify(output):

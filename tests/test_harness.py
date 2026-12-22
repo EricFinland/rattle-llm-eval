@@ -27,6 +27,11 @@ class Parsing(unittest.TestCase):
         reply = "```\nfn helper() {}\n#[total]\npub fn sum(xs: &[u32]) -> u64\n    requires { a }\n    ensures { b }\n{\n    if c { d } else { e }\n}\n```"
         self.assertEqual(prompts.parse(reply, "sum"), Answer(body="if c { d } else { e }", helpers="fn helper() {}"))
 
+    def test_copied_filler_is_no_answer(self):
+        self.assertEqual(len(prompts.FILLER), 4)
+        self.assertEqual(prompts.parse(prompts.PROOF_FORMAT.replace("the code between the function's braces, without the signature", "a"), "sum"), Answer(body="a"))
+        self.assertIsNone(prompts.parse(prompts.PROOF_FORMAT, "sum"))
+
     def test_labels_in_place_of_tags(self):
         self.assertEqual(prompts.parse("```rust\nbody\nlet x = 1;\nx\n```", "sum"), Answer("let x = 1;\nx"))
         self.assertEqual(prompts.parse("```rust\nbody\nf()\n```\n```rust\nhelpers\nfn f() {}\n```", "sum"), Answer("f()", "fn f() {}"))
@@ -110,6 +115,7 @@ class Rattle(unittest.TestCase):
         for text, category in {
             "error: expected an expression\n  --> midpoint/src/lib.rt:11:13": "syntax", "error: expected `)`\n  --> midpoint/src/lib.rt:11:15": "syntax",
             "error: expected `u32`, found `bool`\n  --> midpoint/src/lib.rt:11:5": "type", "error: nothing named `aa` is in scope\n  --> midpoint/src/lib.rt:11:5": "type",
+            "error: expected a type, but `result` has type `Bool`\n --> clamp/src/lib.rt:7:15": "type", "error: no token starts with this character\n --> sum/src/lib.rt:3:21": "syntax",
             "error: this value may have been moved\n  --> prefix_sums/src/lib.rt:13:5": "type",
             "error: `nothing_here` is not in scope\n --> sum/proofs/Lib.antt:6:37": "proof error", "error: this hole needs `n + 1 ≡ n`\n  --> sum/proofs/Lib.antt:10:7": "proof error",
             "error: expected an expression, found `=`\n --> sum/proofs/Lib.antt:8:9\nerror: `sum` has goals that proofs/ doesn't answer\n --> sum/src/lib.rt:7:1": "proof error",

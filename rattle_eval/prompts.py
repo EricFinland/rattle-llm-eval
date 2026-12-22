@@ -71,8 +71,13 @@ def retry(feedback, track):
     return f"That answer was refused.\n\n{feedback}\n\nFix it. {CODE_FORMAT if track == 'code' else PROOF_FORMAT}"
 
 
+# What the answer's form says in place of each part. Some models copy it, and it isn't an answer.
+FILLER = {line for line in PROOF_FORMAT.split("\n") if re.match(r"(helper functions|the code|the whole file)\b", line)}
+
+
 def _unfence(text):
-    """Drops a code fence around the text, if there is one."""
+    """Drops a code fence around the text, if there is one, and copied filler."""
+    text = "\n".join(line for line in text.split("\n") if re.sub(r"^(//|--)\s*", "", line.strip()) not in FILLER)
     fenced = re.search(r"```[^\n]*\n(.*?)(```|\Z)", text, re.S)
     return (fenced.group(1) if fenced else text).strip("\n")
 
