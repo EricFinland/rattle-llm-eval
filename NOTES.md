@@ -64,7 +64,21 @@ Rattle builds on a laptop after all. Its documents ask for 32 GiB of memory. WSL
 - **Raw build output names folders on the machine.** It would have gone into every prompt and every saved run. Now only the compiler's own words do.
 - **A dry run of the proof track found two bugs before any model could.** A scripted model that replays the references could never pass, since it left out their proofs. And where `rustc` had no default toolchain, every answer counted as code that doesn't compile. Proved programs that failed all of their tests gave it away. Now a run stops unless the references pass their own tests first.
 
+### The first models write proofs
+
+llama3 (8B) and qwen2.5vl (7B) ran on the proof track, each with every task three times, up to three tries, and none of Rattle's documents.
+
+- **Nothing was proved: 0 of 60 for both.** 10 and 11 of their final answers pass every test. So for these two, on this language, the verification gap is everything they got right.
+- **The first round was thrown away, because the benchmark compiled its own words.** The answer form says "helper functions, with contracts of their own" where the helpers go. qwen copied that line in 127 of 180 tries, and it went to the compiler as code. A score of 0 looked just as expected, so only reading the failures showed it. Copied filler now counts as an empty part. The score is still 0, but qwen's answers that pass the tests went from 3 to 11 of 60. The code-only pilot was checked again, and none of its answers read differently.
+- **Prose is not an empty file.** Many proof files held a sentence such as "This file is empty, as there are no proofs to write." Rattle tries to parse that, and refuses. The models say the right thing in the wrong place.
+- **Five answers were a few lines away from a proof.** With Rattle's one default line in place of the model's proof files, it accepts 3 of the 21 final answers that pass the tests, and 2 more once unused helpers are removed.
+- **Extra helpers sank good code.** Those two had a helper function that the code never calls, with a contract that Rattle refuses. llama3 wrote a correct `clamp`, and next to it an unused `within_range`. In three tries it fixed the grammar of that function's contract, which then promised that every number is in range. The compiler was right to refuse that. llama3 never deleted the function.
+- **Nobody wrote a loop invariant.** Only 7 of 360 tries have an invariant file of about the right shape. All seven are the template that the compiler prints, with its blanks still in it or with the names of the invariants where their text should be. 15 of the 16 answers that stay unproved are for tasks whose code loops.
+- **Asking for more got less.** On the first try, before any feedback, the code passes the tests in 7 and 8 of 60 runs, against 11 and 11 when only code was asked for. That is a hint, not a result, with so few runs.
+- **qwen repeats itself here too.** 73 of its 120 retries are the same reply as before, word for word. For llama3 it is 1 of 120.
+- **My reference proofs fit no other code.** They were tried on the models' answers first, and failed on every one that the default line hadn't settled. They name the reference's variables, so a loop over `sum` in place of `total` is enough. That swap said nothing about the models, and was dropped.
+
 ## Open
 
-- Decide which documents a model gets. `--docs` has three choices.
-- Then run the proof track, which measures the verification gap.
+- Give the models Rattle's documents. `--docs` has three choices, and all runs so far used `none`.
+- Run strong models on both tracks. That is where the verification gap gets interesting.

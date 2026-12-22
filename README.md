@@ -4,7 +4,7 @@ How well do LLMs write verified code? This benchmark gives a model a function si
 
 Tests try some inputs. A proof covers all of them. The number this project is after is the **verification gap**: how often a model writes code that passes every test, but that it can't prove.
 
-**Status:** the benchmark is ready. Rattle proves a reference solution for all 20 tasks, and refuses a broken version of each. **No model has written a proof for it yet**, so the verification gap is still unmeasured. The pilot below had models write only code, graded by tests.
+**Status:** the benchmark is ready. Rattle proves a reference solution for all 20 tasks, and refuses a broken version of each. Two small local models have tried it without any of Rattle's documents. **21 of their 120 final answers pass every test, and Rattle accepted none.** Strong models, and models that get to read the documents, are still to come.
 
 **Play with it:** open [`docs/index.html`](docs/index.html) in a browser. You get a contract and a program, and guess whether one line of it was broken.
 
@@ -66,6 +66,7 @@ python -m rattle_eval mutate                      # break every reference in sma
 python -m rattle_eval contracts                   # check the contracts' text with AnTT (see below)
 python -m rattle_eval prove                       # prove the references, refuse the broken ones (see below)
 python -m rattle_eval run --model ollama:llama3 --name my-run --samples 3
+python -m rattle_eval rescue my-run               # retry a proof run's answers with other proofs (see below)
 python -m rattle_eval report my-run               # rewrite results.csv and summary.md
 python -m rattle_eval site                        # rebuild docs/index.html
 python -m unittest                                # test the harness
@@ -74,7 +75,7 @@ python -m unittest                                # test the harness
 A run can be stopped and started again with the same command. It has two tracks:
 
 - `--track code` (the default): the model writes only the code, and tests grade it. After a failure it sees the compiler's error or the smallest counterexample found.
-- `--track proof`: the model also writes the proofs, and Rattle grades it. It needs Linux, Bazel, and `RATTLE_DIR` set to a bootstrapped clone. Tests run too, but the model never sees their result, so the difference between the two is the verification gap. **No model has been run on this track yet.**
+- `--track proof`: the model also writes the proofs, and Rattle grades it. It needs Linux, Bazel, and `RATTLE_DIR` set to a bootstrapped clone. Tests run too, but the model never sees their result, so the difference between the two is the verification gap.
 
 Models are `ollama:NAME` for a free local model, or `command:LINE` for any program that reads a prompt and prints a reply. A command may cost money, so it is refused without `--allow-paid`.
 
@@ -126,11 +127,24 @@ RATTLE_DIR=~/rattle python3 -m rattle_eval contracts
 
 ## Pilot
 
-Two small free models, on a laptop. Each got every task three times, with up to three tries each time, in the code track. **Tests graded this, and nothing in it was proved.**
+Two small free models, on a laptop. Each got every task three times on each track, with up to three tries each time and none of Rattle's documents. They are far weaker than the models this benchmark is for, and Rattle was released after they were trained.
 
-| Model | First try | After retries |
+| Final answers, of 60 | llama3 8B | qwen2.5vl 7B |
 |---|---|---|
-| [llama3 8B](results/runs/llama3-code/summary.md) | 11 of 60 | 26 of 60 |
-| [qwen2.5vl 7B](results/runs/qwen2.5vl-7b-code/summary.md) | 11 of 60 | 16 of 60 |
+| Asked for code only: pass the tests | [26](results/runs/llama3-code/summary.md) | [16](results/runs/qwen2.5vl-7b-code/summary.md) |
+| Asked for code and proof: pass the tests | [10](results/runs/llama3-proof/summary.md) | [11](results/runs/qwen2.5vl-7b-proof/summary.md) |
+| Asked for code and proof: **proved by Rattle** | **0** | **0** |
 
-The two tie on the first try. The difference is what they do with feedback: qwen2.5vl sent back the same code in 56 of its 95 retries. With 60 runs over only 20 tasks, small differences mean little.
+On the first try, both got 11 of 60 with code only. Asked for a proof as well, they got 7 and 8. The final numbers of the two tracks can't be compared directly: with code only, a model is told which input fails, and with proofs it sees only what Rattle says.
+
+**Was the code unprovable, or did the proof files get in the way?** `rescue` keeps a model's code and puts Rattle's one-line default in place of its proof files. This changes no score.
+
+| The 21 final answers that pass the tests | Answers |
+|---|---|
+| Proved with the default line | 3 |
+| Proved with it, once helper functions that the code never calls are removed | 2 |
+| Still not proved | 16 |
+
+All five are `clamp` or `get_or_default`, the tasks with neither a loop nor arithmetic. Of the other 16, 15 are for tasks whose code loops, which need an invariant that no default can supply. No model wrote one.
+
+With 60 runs over only 20 tasks, small differences mean little.
