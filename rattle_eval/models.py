@@ -30,11 +30,14 @@ def command(line):
 
 def scripted(task, kinds):
     """Replays stored answers, to test the harness itself."""
-    replies = [getattr(task, kind)().body for kind in kinds]
+    def reply(answer):
+        parts = {"body": answer.body, "invariants": answer.invariants, "proofs": answer.proofs}
+        return "\n".join(f"<{name}>\n{text}\n</{name}>" for name, text in parts.items() if text)
+
+    replies = [reply(getattr(task, kind)()) for kind in kinds]
 
     def ask(messages):
-        turn = min(len(messages) // 2, len(replies) - 1)
-        return f"<body>\n{replies[turn]}\n</body>"
+        return replies[min(len(messages) // 2, len(replies) - 1)]
     return ask
 
 

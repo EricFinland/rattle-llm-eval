@@ -56,7 +56,9 @@ def test(task, answer, timeout=60):
                                capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=timeout)
         if built.returncode:
             shown = [e for e in re.split(r"\n\n", built.stderr) if e.startswith("error")]
-            return Tested("rejected", errors="\n\n".join(shown).replace(str(source), "lib.rt")[:1500] or "unknown error")
+            if not shown or "toolchain" in shown[0]:
+                raise RuntimeError(f"rustc itself doesn't work here, which says nothing about the answer:\n{built.stderr}")
+            return Tested("rejected", errors="\n\n".join(shown).replace(str(source), "lib.rt")[:1500])
         try:
             run = subprocess.run([str(binary)], capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=timeout)
         except subprocess.TimeoutExpired:

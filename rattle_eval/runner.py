@@ -59,6 +59,10 @@ def run(tasks, name, model, track="code", docs="none", samples=1, tries=3, allow
     """Runs what is missing. A run that was stopped picks up at the first unfinished task."""
     if track == "proof" and not grade_rattle.is_ready():
         raise SystemExit("The proof track needs Linux, Bazel, and RATTLE_DIR set to a bootstrapped clone of Rattle.")
+    for task in tasks:
+        # A broken setup would otherwise count as the model's failure.
+        if not grade_tests.test(task, task.reference()).passed:
+            raise SystemExit(f"The reference for {task.id} fails its own tests here, so no result would mean anything.")
     done = {}
     for row in read_run(name):
         if (row["model"], row["track"], row["docs"]) != (model, track, docs):

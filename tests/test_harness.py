@@ -3,9 +3,11 @@ import dataclasses
 import json
 import os
 import shutil
+import subprocess
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 from rattle_eval import check, contracts, grade_rattle, grade_tests, guard, models, mutate, prompts, prove, report, runner, tasks
 from rattle_eval.tasks import Answer
@@ -40,6 +42,12 @@ class Parsing(unittest.TestCase):
             shown = prompts.first(task, "proof")
             self.assertNotIn(task.reference().body.strip(), shown)
             self.assertNotIn("{{", shown)
+
+    def test_proofs_survive_a_reply(self):
+        for task in ALL.values():
+            sent = task.reference()
+            got = prompts.parse(models.open_model("scripted:reference", task)([]), task.function)
+            self.assertEqual([x.strip() for x in (got.body, got.invariants, got.proofs)], [x.strip() for x in (sent.body, sent.invariants, sent.proofs)], task.id)
 
 
 class Guard(unittest.TestCase):
@@ -80,6 +88,11 @@ class Tests(unittest.TestCase):
     def test_counterexample_is_small(self):
         tested = grade_tests.test(ALL["max_of"], ALL["max_of"].broken())
         self.assertEqual((tested.input, tested.got, tested.want), ("[]", "Some(0)", "None"))
+
+    def test_a_broken_compiler_is_not_the_models_fault(self):
+        failed = subprocess.CompletedProcess([], 1, "", "error: rustup could not choose a version of rustc to run, because no default toolchain is configured")
+        with mock.patch.object(grade_tests.subprocess, "run", return_value=failed), self.assertRaises(RuntimeError):
+            grade_tests.test(ALL["sum"], ALL["sum"].reference())
 
 
 class Mutants(unittest.TestCase):

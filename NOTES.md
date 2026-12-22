@@ -62,6 +62,7 @@ Rattle builds on a laptop after all. Its documents ask for 32 GiB of memory. WSL
 - **The failure categories written from the documents were mostly wrong.** 41 wrong answers were sent to the real compiler. A plain type error came out as "other", and many open goals as "type", because the word `borrow` appears in the names of the facts. The categories now come from the real messages, and those are in the tests.
 - **Rattle refuses an axiom and a hole by itself,** so for those two the guard is only a second lock.
 - **Raw build output names folders on the machine.** It would have gone into every prompt and every saved run. Now only the compiler's own words do.
+- **A dry run of the proof track found two bugs before any model could.** A scripted model that replays the references could never pass, since it left out their proofs. And where `rustc` had no default toolchain, every answer counted as code that doesn't compile. Proved programs that failed all of their tests gave it away. Now a run stops unless the references pass their own tests first.
 
 ## Open
 
