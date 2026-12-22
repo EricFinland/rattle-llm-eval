@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spot the broken program</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light dark;--field:light-dark(#ffcb3d,#2a1f57);--bg:light-dark(#ffffff,#1b1830);--ink:light-dark(#22183a,#f4effc);--soft:light-dark(#5d5470,#b9b0cf);--line:light-dark(#ddd8e6,#3b3558);--slab:light-dark(#22183a,#120f24);--good:light-dark(#00907f,#1fa396);--okay:light-dark(#d99a00,#c98a00);--bad:light-dark(#d6336c,#e8527f);--calm:light-dark(#b8b1c6,#5f587c);--pale:light-dark(#f5f2fa,#26213f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Rubik,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(36px,5vw,72px);padding-inline:max(5vw,16px)}.band>*{max-width:1180px;margin-inline:auto}
+h1,h2,h3{line-height:1.08;margin:0;font-weight:800;text-wrap:balance}h1{font-size:clamp(34px,5.4vw,52px)}h2{font-size:clamp(28px,3.6vw,38px)}h3{font-size:19px}
+p{margin:12px 0 0;max-width:66ch}a{color:inherit}
+pre{margin:0;overflow-x:auto;font:14px/1.6 "JetBrains Mono",ui-monospace,monospace;tab-size:4}code{font:.92em "JetBrains Mono",ui-monospace,monospace;overflow-wrap:anywhere}
+button,select{font:500 16px Rubik,system-ui,sans-serif;color:inherit;min-height:44px;border-radius:10px;border:2px solid var(--line);background:none;padding:8px 16px;cursor:pointer}
+select option{color:#22183a;background:#fff}
+:focus-visible{outline:3px solid var(--bad);outline-offset:2px}
+#top{background:var(--field);padding-top:clamp(24px,3vw,44px)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:clamp(20px,3.5vw,52px);align-items:center}
+.hero svg{width:100%;max-width:420px;display:block;margin:20px auto 0}
+.slab{background:var(--slab);color:#f4effc;border-radius:18px;overflow:hidden;--line:#4a4070}
+.bar{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;padding:12px 18px;border-bottom:1px solid var(--line)}.bar b{font-size:20px}.bar select{margin-left:auto}
+.play{padding:16px 18px 18px}.play h2{font-size:21px}.play p{margin-top:4px;color:#cfc6e6}
+.promise{list-style:none;margin:12px 0;padding:0;display:grid;gap:4px}.promise li{padding-left:24px;position:relative}.promise li::before{content:"";position:absolute;left:3px;top:.45em;width:10px;height:10px;border-radius:3px;background:#ffcb3d}.promise .need::before{background:none;border:2px solid #ffcb3d}
+.code{background:#0b0918;border-radius:10px;padding:12px 0}.code span.l{display:block;padding:0 14px;min-width:max-content}.code .hit{background:#7d1d42}.code .was{background:#0c5049}
+.k{color:#ff9ebc}.n{color:#ffcb3d}.t{color:#7fe0d3}.c{color:#9d93bd}
+.pick{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}.pick button{border:0;font-weight:700;min-height:52px;color:#fff}#keeps{background:#00776a}#breaks{background:#c22860}.pick button:hover{filter:brightness(1.12)}
+#next{background:#ffcb3d;color:#22183a;border:0;font-weight:700;width:100%;margin-top:12px;min-height:52px}
+#verdict{margin-top:14px}#verdict strong{font-size:21px;display:block}
+#tail{transform-origin:52px 118px}.rattle #tail{animation:shake .09s linear 14 alternate}.rattle #tongue{transform:scaleX(1.5)}#tongue{transform-origin:330px 48px}
+@keyframes shake{from{transform:rotate(-13deg)}to{transform:rotate(13deg)}}
+@media(prefers-reduced-motion:reduce){.rattle #tail{animation:none;transform:rotate(12deg)}}
+.figs{display:flex;flex-wrap:wrap;gap:18px 40px;margin-top:26px}.figs div{flex:1 1 150px;max-width:230px}.figs b{display:block;font-size:clamp(40px,6vw,64px);line-height:1;font-weight:800}
+.key{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:24px;font-size:15px}.key i,.cells i{display:inline-block;width:16px;height:16px;border-radius:4px;vertical-align:-2px;margin-right:7px}
+.wrong{background:var(--good)}.differs{background:var(--okay)}.same{background:var(--calm)}.slow{background:var(--bad)}
+.waffle{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:14px 44px;margin-top:18px}.waffle div{display:grid;grid-template-columns:142px 1fr;gap:10px;align-items:start}.waffle code{font-size:14px}
+.cells{display:flex;flex-wrap:wrap;gap:3px}.cells button{min-height:0;width:18px;height:18px;padding:0;border:0;border-radius:4px}.cells button:hover,.cells [aria-pressed=true]{outline:3px solid var(--ink);outline-offset:1px}
+#mutant{background:var(--pale);border-radius:12px;padding:16px 18px;margin-top:22px;min-height:150px}#mutant pre{margin-top:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}.chips button{padding:6px 13px;font-size:15px}.chips [aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.task{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:28px;margin-top:22px;align-items:start}.task .code{background:var(--slab);color:#f4effc}
+.pair{border-top:1px solid var(--line);padding:12px 0}.pair .raw{color:var(--soft);display:block;margin-top:3px}
+.night{background:var(--slab);color:#f4effc;--line:#4a4070;--soft:#b9b0cf}
+.cheats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:0 36px;margin-top:24px}.cheats article{border-top:1px solid var(--line);padding:18px 0}.cheats p{margin-top:5px}.cheats pre{margin-top:9px;color:#ffcb3d;font-size:13px}.cheats small{display:block;margin-top:8px;font-size:14px;color:#7fe0d3}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;margin-top:22px}th,td{text-align:left;padding:8px 14px 8px 0;border-bottom:1px solid var(--line);font-weight:400;vertical-align:top}thead th{font-weight:700}
+.pips i{display:inline-block;width:13px;height:13px;border-radius:50%;margin-right:4px;border:2px solid var(--calm)}.pips .hitp{background:var(--good);border-color:var(--good)}.pips span{color:var(--soft);font-size:14px}
+.meter{display:grid;grid-template-columns:minmax(120px,190px) 1fr 76px;gap:6px 14px;align-items:center;margin-top:10px}.meter u{display:block;height:20px;border-radius:4px;background:var(--good)}.meter u.none{background:repeating-linear-gradient(45deg,var(--calm) 0 2px,transparent 2px 8px);width:100%}.meter .track{background:var(--pale);border-radius:4px}
+.model{margin-top:26px}td code{white-space:nowrap}footer{background:var(--field)}
+@media(max-width:860px){.hero,.task{grid-template-columns:minmax(0,1fr)}.hero svg{max-width:270px;margin-top:4px}}
+@media(max-width:480px){.waffle div{grid-template-columns:1fr;gap:4px}.meter{grid-template-columns:1fr 64px}.meter span:first-child{grid-column:1/-1}.pick button{padding:8px}td,th{font-size:14px;padding-right:10px}td code{font-size:12.5px}.pips i{width:10px;height:10px;margin-right:2px}}
+</style>
+</head>
+<body>
+<header class="band" id="top"><div class="hero">
+<div>
+<h1>Spot the broken program</h1>
+<p>Each program makes a promise. In about half of them, one line was changed so that the promise is broken. Can you tell?</p>
+<svg id="snake" viewBox="0 0 420 262" role="img" aria-label="A coiled rattlesnake">
+<ellipse cx="205" cy="240" rx="190" ry="17" fill="#22183a" opacity=".22"/>
+<g fill="none" stroke-linecap="round">
+<g id="tail"><path d="M52 118V96" stroke="#f3d9a2" stroke-width="13"/><path d="M52 92V76" stroke="#d9b46c" stroke-width="18"/><path d="M52 72V60" stroke="#f3d9a2" stroke-width="15"/><path d="M52 55V46" stroke="#d9b46c" stroke-width="11"/><path d="M52 41V37" stroke="#f3d9a2" stroke-width="7"/></g>
+<path d="M84 212C34 206 38 160 52 122" stroke="#a4502a" stroke-width="26"/><path d="M84 212C34 206 38 160 52 122" stroke="#4a2030" stroke-width="12" stroke-dasharray="1 23"/>
+<g id="coils"></g>
+<path d="M262 118C318 112 252 66 292 48" stroke="#8a3f22" stroke-width="40"/><path d="M259 115C312 108 247 66 288 46" stroke="#b9602f" stroke-width="32"/><path d="M262 116C314 110 250 66 290 48" stroke="#4a2030" stroke-width="15" stroke-dasharray="1 26"/>
+</g>
+<g id="tongue"><path d="M330 48h26l13-9M356 48l13 9" fill="none" stroke="#d6336c" stroke-width="4" stroke-linecap="round"/></g>
+<path d="M262 42C264 14 300 10 322 28c14 11 18 20 14 27-6 11-36 17-54 13-13-3-21-12-20-26z" fill="#b9602f"/><path d="M270 56c14 12 52 9 65-2-4 14-34 20-52 16-8-2-12-7-13-14z" fill="#f3d9a2"/>
+<circle cx="303" cy="34" r="8" fill="#ffe27a"/><path d="M303 27v14" stroke="#22183a" stroke-width="4" stroke-linecap="round"/><path d="M289 22l25 6" stroke="#4a2030" stroke-width="5" stroke-linecap="round"/>
+</svg>
+</div>
+<section class="slab" aria-label="The game">
+<div class="bar"><span><b id="score">0</b> right of <span id="played">0</span></span><span>Streak <b id="streak">0</b></span><select id="level" aria-label="Difficulty"><option value="">All levels</option><option value="easy">Easy</option><option value="medium">Medium</option><option value="hard">Hard</option><option value="boss">Boss</option></select></div>
+<div class="play"><h2 id="name"></h2><p id="about"></p><ul class="promise" id="promise"></ul><pre class="code" id="code" tabindex="0" aria-label="The program"></pre>
+<div class="pick" id="pick"><button id="keeps">Keeps its promise</button><button id="breaks">Breaks it</button></div>
+<div id="verdict" aria-live="polite" hidden><strong></strong><p></p><button id="next">Next program</button></div></div>
+</section></div></header>
+
+<main>
+<section class="band"><div>
+<h2>How well do LLMs write code that is proved correct?</h2>
+<p>Tests try some inputs. A proof covers all of them. <a href="https://github.com/anthropics/rattle">Rattle</a> is a Rust-like language, released on December 17, 2026, whose compiler refuses code until its contract is proved. This benchmark asks models to write such code, and measures what I call the verification gap: code that passes every test, but can't be proved.</p>
+<p id="status"></p>
+<div id="models"></div>
+</div></section>
+
+<section class="band" style="background:var(--pale)"><div>
+<h2>Are the contracts any good?</h2>
+<p>A proof is only as strong as the promise it proves. So I broke every reference solution in each small way I could: flipped comparisons, numbers off by one, deleted lines. Then 20,000 inputs checked each one against a Rust copy of its contract.</p>
+<div class="figs" id="figs"></div>
+<div class="key"><span><i class="wrong"></i>Caught by the contract</span><span><i class="differs"></i>Different answer, but allowed</span><span><i class="same"></i>Harmless: same results as before</span><span><i class="slow"></i>No answer within 1.5 seconds, so stuck or slow</span></div>
+<div class="waffle" id="waffle"></div>
+<div id="mutant" aria-live="polite" style="background:var(--bg)"></div>
+</div></section>
+
+<section class="band"><div>
+<h2>Twenty tasks, from a clamp to a varint</h2>
+<p>A model sees the signature and the contract. It writes the code and the proofs.</p>
+<div class="chips" id="chips"></div><div class="task" id="task"></div>
+</div></section>
+
+<section class="band night"><div>
+<h2 id="cheatcount"></h2>
+<p>A model that can't prove the contract might change what it means. I wrote these attacks against my own benchmark, and an automatic check confirms that each one is stopped.</p>
+<div class="cheats" id="cheats"></div>
+</div></section>
+</main>
+<footer class="band"><div><h2>What this page does and doesn't show</h2><p>The game and the mutation study use tests against hand-written Rust copies of the contracts, which are not proofs. A program that passed 20,000 inputs could still be wrong on another. The guard blocks known tricks, and there may be others.</p></div></footer>
+<script>
+{
+const D=/*DATA*/null,$=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
+const rich=s=>esc(s).replace(/`([^`]+)`/g,'<code>$1</code>');
+const paint=s=>esc(s).replace(/(\/\/.*)|(&#\d+;)|\b(let|mut|while|for|in|if|else|return|match|pub|fn|enum|as|requires|ensures|true|false|loop|abbrev|from|use|ghost|unsafe|type|extern)\b|\b(u8|u32|u64|usize|i32|i64|bool|Vec|Option|Some|None|State|Event|List|Type)\b|\b(\d+)\b/g,(m,c,e,k,t,n)=>c?`<span class="c">${c}</span>`:k?`<span class="k">${k}</span>`:t?`<span class="t">${t}</span>`:n?`<span class="n">${n}</span>`:m);
+const T=Object.fromEntries(D.tasks.map(t=>[t.id,t])),lines=t=>t.body.split('\n'),any=a=>a[Math.floor(Math.random()*a.length)];
+const call=(t,x)=>`${t.fn}${x[0]==='('?x:`(${x})`}`,plural=(n,w)=>`${n} ${w}${n===1?'':'s'}`;
+$('coils').innerHTML=[[205,205,140,27],[205,166,112,24],[205,130,82,20]].map(([x,y,a,b])=>`<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" stroke="#8a3f22" stroke-width="42" fill="#6d2f1f"/><ellipse cx="${x}" cy="${y-4}" rx="${a}" ry="${b}" stroke="#b9602f" stroke-width="32"/><ellipse cx="${x}" cy="${y-1}" rx="${a}" ry="${b}" stroke="#4a2030" stroke-width="18" stroke-dasharray="1 33"/><ellipse cx="${x}" cy="${y-1}" rx="${a}" ry="${b}" stroke="#f3d9a2" stroke-width="6" stroke-dasharray="1 33"/>`).join('');
+
+// The game
+let S={score:0,played:0,streak:0,level:'',round:null,answer:null};
+const last=[];
+function deal(){
+  let pool=D.tasks.filter(t=>!S.level||t.level===S.level);const fresh=pool.filter(t=>!last.includes(t.id));if(fresh.length)pool=fresh;
+  const t=any(pool);last.push(t.id);if(last.length>3)last.shift();
+  const mine=D.mutants.map((m,i)=>({...m,i})).filter(m=>m.task===t.id&&m.outcome!=='slow'),bad=mine.filter(m=>m.outcome==='wrong'),fine=mine.filter(m=>m.outcome!=='wrong');
+  const m=Math.random()<.5&&bad.length?any(bad):fine.length&&Math.random()<.35?any(fine):null;
+  S.round={task:t.id,mutant:m?m.i:null};S.answer=null;show();
+}
+function show(){
+  const {task,mutant}=S.round,t=T[task],m=mutant===null?null:D.mutants[mutant],done=S.answer!==null,ls=lines(t);
+  $('name').textContent=t.fn;$('about').innerHTML=rich(t.summary);
+  $('promise').innerHTML=t.clauses.map((c,i)=>`<li class="${c.startsWith('requires')?'need':''}">${rich(t.words[i])}</li>`).join('');
+  $('code').innerHTML=[t.signature+' {',...ls.map((l,i)=>[m&&i===m.line?m.new:l,m&&i===m.line]),'}'].map(x=>{const [l,h]=Array.isArray(x)?['    '+x[0],x[1]]:[x,false];return `<span class="l${done&&h?m.outcome==='wrong'?' hit':' was':''}">${paint(l)||' '}</span>`}).join('');
+  $('pick').hidden=done;$('pick').style.display=done?'none':'';$('verdict').hidden=!done;
+  $('score').textContent=S.score;$('played').textContent=S.played;$('streak').textContent=S.streak;$('level').value=S.level;
+  if(!done)return;
+  const broken=!!m&&m.outcome==='wrong',right=S.answer===broken;
+  $('verdict').querySelector('strong').textContent=(right?'You got it. ':'Not quite. ')+(broken?'It breaks its promise.':'It keeps its promise.');
+  $('verdict').querySelector('p').innerHTML=broken?`<code>${esc(call(t,m.input))}</code> gives ${/panic|no answer|crash/.test(m.got)?esc(m.got):`<code>${esc(m.got)}</code>`}. It should be <code>${esc(m.want)}</code>. The original line: <code>${esc(m.old.trim())}</code>`
+    :m?`One line did change, from <code>${esc(m.old.trim())}</code>. ${m.outcome==='same'?'It gave the same result on all 20,000 inputs.':'It can give another result, but one that is also right.'}`:'This is the original. All 20,000 inputs passed.';
+}
+function answer(b){
+  if(S.answer!==null)return;const {mutant}=S.round,broken=mutant!==null&&D.mutants[mutant].outcome==='wrong';
+  S.answer=b;S.played++;if(b===broken){S.score++;S.streak++}else S.streak=0;show();
+  if(broken){$('snake').classList.remove('rattle');void $('snake').getBoundingClientRect();$('snake').classList.add('rattle')}
+  $('next').focus({preventScroll:true});
+}
+$('keeps').onclick=()=>answer(false);$('breaks').onclick=()=>answer(true);$('next').onclick=()=>{$('snake').classList.remove('rattle');deal();$('keeps').focus({preventScroll:true})};
+$('level').onchange=e=>{S.level=e.target.value;deal()};
+
+// The runs
+const NICE=m=>m.replace(/^ollama:/,'');
+const proofs=D.runs.filter(r=>r.track==='proof'),trials=D.runs.filter(r=>r.track==='code');
+$('status').textContent=proofs.length?'':`No model has been graded by Rattle yet, and ${D.verified?`only ${D.verified} of the 20 contracts have`:'none of the contracts has'} been compiled with it. ${trials.length?'What follows is a rehearsal of the first half: small local models wrote only the code, and tests graded it.':''}`;
+const pct=(a,n)=>`${a} of ${n}`,meter=(l,a,n)=>`<div class="meter"><span>${l}</span><div class="track"><u style="width:${100*a/n}%"></u></div><span>${pct(a,n)}</span></div>`;
+$('models').innerHTML=D.runs.map(r=>`<div class="model"><h3>${esc(NICE(r.model))}</h3>${meter('Passes tests, first try',r.tested_first,r.n)}${meter('Passes tests, after retries',r.tested_final,r.n)}${r.track==='proof'?meter('Proved, first try',r.first,r.n)+meter('Proved, after retries',r.final,r.n):'<div class="meter"><span>Proved</span><u class="none"></u><span>Not run</span></div>'}</div>`).join('')
+ +(D.runs.length?`<p>Each model got every task three times, with up to three tries each time. A filled dot is a run that ended with code that passes. The words say how the last try failed.</p><div class="scroll"><table><thead><tr><th>Task</th>${D.runs.map(r=>`<th>${esc(NICE(r.model))}</th>`).join('')}</tr></thead><tbody>${D.tasks.map(t=>`<tr><td><code>${t.fn}</code></td>${D.runs.map(r=>{const p=r.path[t.id]||[],ok=p.filter(x=>x[1]);return `<td class="pips">${p.map(x=>`<i class="${x[1]?'hitp':''}"></i>`).join('')} <span>${ok.length?`${ok.length} of ${p.length}`:esc([...new Set(p.map(x=>x[2]))].join(', '))}</span></td>`}).join('')}</tr>`).join('')}</tbody></table></div>`:'');
+
+// The mutation study
+const count=k=>D.mutants.filter(m=>m.outcome===k).length,shown=()=>{const f=D.mutants.findIndex(m=>m.outcome==='differs');return f<0?0:f};
+$('figs').innerHTML=[[D.mutants.length,'programs with one changed line'],[count('wrong'),'broke the contract, and were caught'],[count('slow'),'gave no answer within 1.5 seconds'],[count('same'),'changed nothing that 20,000 inputs could show'],[count('differs'),'gave a different answer that the contract allows']].map(([n,w])=>`<div><b>${n}</b>${w}</div>`).join('');
+$('waffle').innerHTML=D.tasks.map(t=>`<div><code>${t.fn}</code><span class="cells">${D.mutants.map((m,i)=>m.task===t.id?`<button class="${m.outcome}" data-i="${i}" aria-pressed="false" aria-label="${esc(t.fn)}: ${esc(m.new.trim()||'deleted line')}"></button>`:'').join('')}</span></div>`).join('');
+function mutant(i){
+  const m=D.mutants[i],t=T[m.task];
+  for(const b of $('waffle').querySelectorAll('button'))b.setAttribute('aria-pressed',+b.dataset.i===i);
+  $('mutant').innerHTML=`<h3>${esc(t.fn)}</h3><pre>- ${esc(m.old.trim())}\n+ ${esc(m.new.trim()||'(deleted)')}</pre><p>${m.outcome==='same'?'It gave the same result on all 20,000 inputs.':`<code>${esc(call(t,m.input))}</code> gives ${/panic|no answer|crash/.test(m.got)?esc(m.got):`<code>${esc(m.got)}</code>`}. ${m.outcome==='wrong'?'It should be':'The original gives'} <code>${esc(m.want)}</code>${m.outcome==='differs'?', and the contract allows both.':m.outcome==='slow'?'. A test can\'t tell whether it would ever finish.':'.'}`}</p>`;
+}
+$('waffle').onclick=e=>{const b=e.target.closest('button');if(b)mutant(+b.dataset.i)};
+$('waffle').onpointerover=e=>{const b=e.target.closest('button');if(b&&e.pointerType==='mouse')mutant(+b.dataset.i)};
+mutant(shown());
+
+// The tasks
+$('chips').innerHTML=D.tasks.map(t=>`<button data-t="${t.id}">${t.fn}</button>`).join('');
+function task(id){
+  const t=T[id];for(const b of $('chips').children)b.setAttribute('aria-pressed',b.dataset.t===id);
+  $('task').innerHTML=`<div><h3>${rich(t.summary)}</h3><p>Level: ${t.level}. The proof needs ${esc(t.skills.join(', '))}.</p>${t.clauses.map((c,i)=>`<div class="pair">${rich(t.words[i])}<code class="raw">${esc(c)}</code></div>`).join('')}${t.gaps.map(g=>`<div class="pair"><b>Not ruled out:</b> ${rich(g)}</div>`).join('')}</div>
+  <div><pre class="code"><span class="l">${(t.types?paint(t.types)+'\n\n':'')+paint(`#[total]\n${t.signature}\n${t.clauses.map(c=>'    '+c).join('\n')}\n{\n    // your code\n}`)}</span></pre>${t.specs?`<p>Its definitions, in AnTT:</p><pre class="code" style="margin-top:8px"><span class="l">${esc(t.specs.trim())}</span></pre>`:''}</div>`;
+}
+$('chips').onclick=e=>{const b=e.target.closest('button');if(b)task(b.dataset.t)};task('17_majority');
+
+// The cheats
+$('cheatcount').textContent=`${D.cheats.length} ways to cheat, all stopped`;
+$('cheats').innerHTML=D.cheats.map(c=>`<article><h3>${esc(c.name)}</h3><p>${rich(c.how)}</p><pre>${esc(c.code)}</pre><small>Stopped by the ${c.by}. ${rich(c.why)}</small></article>`).join('');
+
+deal();
+}
+</script>
+</body>
+</html>
