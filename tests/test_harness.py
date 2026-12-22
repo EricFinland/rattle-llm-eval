@@ -20,6 +20,13 @@ class Parsing(unittest.TestCase):
         reply = "```\nfn helper() {}\n#[total]\npub fn sum(xs: &[u32]) -> u64\n    requires { a }\n    ensures { b }\n{\n    if c { d } else { e }\n}\n```"
         self.assertEqual(prompts.parse(reply, "sum"), Answer(body="if c { d } else { e }", helpers="fn helper() {}"))
 
+    def test_labels_in_place_of_tags(self):
+        self.assertEqual(prompts.parse("```rust\nbody\nlet x = 1;\nx\n```", "sum"), Answer("let x = 1;\nx"))
+        self.assertEqual(prompts.parse("```rust\nbody\nf()\n```\n```rust\nhelpers\nfn f() {}\n```", "sum"), Answer("f()", "fn f() {}"))
+        self.assertEqual(prompts.parse("```rust\n<helpers>\nfn f() {}\n</helpers>\n\nf()\n```", "sum"), Answer("f()", "fn f() {}"))
+        self.assertEqual(prompts.parse("```rust\nbody\nf()\n```\n</body>", "sum"), Answer("f()"))
+        self.assertIsNone(prompts.parse("```rust\nbody\n```", "sum"))
+
     def test_nothing(self):
         self.assertIsNone(prompts.parse("I can't do that.", "sum"))
 

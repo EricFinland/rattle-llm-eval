@@ -104,9 +104,14 @@ def parse(text, function):
     parts = {name: _unfence(m.group(1)) for name in ("helpers", "body", "invariants", "proofs")
              if (m := re.search(rf"<{name}>(.*?)(</{name}>|\Z)", text, re.S | re.I))}
     if "body" not in parts:
-        if "```" not in text:
-            return None
-        parts["body"] = _unfence(text)
+        # Some models use code fences in place of the tags, and write the part's name on the first line.
+        rest = re.sub(r"<(helpers|invariants|proofs)>.*?</\1>", "", text, flags=re.S | re.I)
+        for code in re.findall(r"```[^\n]*\n(.*?)(?:```|\Z)", rest, re.S):
+            code = re.sub(r"^\s*</?\w+>\s*$", "", code, flags=re.M).strip("\n")
+            label = re.match(r"\s*(helpers|body)[ \t]*(\n|\Z)", code)
+            parts.setdefault(label.group(1) if label else "body", code[label.end():] if label else code)
+    if not parts.get("body", "").strip():
+        return None
     before, parts["body"] = _split_function(parts["body"], function)
     if before and not parts.get("helpers"):
         parts["helpers"] = before
