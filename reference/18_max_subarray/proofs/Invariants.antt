@@ -1,0 +1,20 @@
+from RattleGenerated.Prelude use ThisTarget
+mod invariants ⦃this_target : ThisTarget⦄ where
+
+from Rattle.max_subarray.crate.given use max_subarray-given
+from Rattle.max_subarray.specs use run_sum
+from RattleGenerated.Prelude use drop, length, pos, ℕ, ℤ, ◌*◌, ◌+◌, ◌-◌, ◌^◌, ◌≡◌, ◌≤◌, ◌≤ℤ◌
+
+-- A run is known once it ends before what is left to read.
+abbrev pub max_subarray {𝓁} : max_subarray-given {𝓁, _}
+max_subarray = record {
+  loop-x = λ now.
+    (length now.x-iterator ≤ length now.xs.now)
+    × (drop (length now.xs.now - length now.x-iterator) now.xs.now ≡ now.x-iterator)
+    × (pos 0 ≤ℤ now.here) × (now.here ≤ℤ now.best)
+    × (now.best ≤ℤ pos ((length now.xs.now - length now.x-iterator) * 2 ^ 31))
+    × ((s c : ℕ) → s + c + length now.x-iterator ≡ length now.xs.now → run_sum now.xs.now s c ≤ℤ now.here)
+    × ((s : ℕ) × (c : ℕ) × (s + c + length now.x-iterator ≡ length now.xs.now) × (run_sum now.xs.now s c ≡ now.here))
+    × ((s c : ℕ) → s + c + length now.x-iterator ≤ length now.xs.now → run_sum now.xs.now s c ≤ℤ now.best)
+    × ((s : ℕ) × (c : ℕ) × (run_sum now.xs.now s c ≡ now.best));
+}

@@ -1,0 +1,50 @@
+from RattleGenerated.Prelude use ThisTarget
+mod proofs ⦃this_target : ThisTarget⦄ where
+
+from native.Nat use mod-mul-mod, mul-mod-mod, mod-lt, pow-add, pow-suc, mod-eq_of_lt
+from Prim.Native.Nat use suc, zero
+from RattleGenerated.Prelude use ℕ, ◌%◌, ◌*◌, ◌+◌, ◌/◌, ◌<◌, ◌^◌, ◌≡◌, ◌≢◌, ◌≤◌
+from Rattle.core.specs.Lemmas.Auto use auto
+from native.Nat use pow-zero
+from std.Path use ap, sym, ◌∙◌
+
+pub pow-of-mod : (a n m : ℕ) → (a % m) ^ n % m ≡ a ^ n % m
+pow-of-mod a zero m = ap (λ r. r % m) (pow-zero (a % m) ∙ sym (pow-zero a))
+pow-of-mod a (suc n) m =
+  let last : (a % m) ^ suc n % m ≡ (a % m) ^ n * (a % m) % m = ap (λ r. r % m) (pow-suc (a % m) n) in
+  let whole : a ^ suc n % m ≡ a ^ n * a % m = ap (λ r. r % m) (pow-suc a n) in
+  last ∙ mul-mod-mod ((a % m) ^ n) a m ∙ sym (mod-mul-mod ((a % m) ^ n) a m)
+    ∙ ap (λ r. r * a % m) (pow-of-mod a n m) ∙ mod-mul-mod (a ^ n) a m ∙ sym whole
+
+pub pow-of-square : (s k : ℕ) → (s * s) ^ k ≡ s ^ (k + k)
+pow-of-square s zero = pow-zero (s * s) ∙ sym (pow-zero s)
+pow-of-square s (suc k) = grind (pow-suc (s * s) k, pow-of-square s k, pow-add s k k, pow-add s (suc k) (suc k), pow-suc s k)
+
+-- One round of the loop, when `left` is `k + k`.
+pub even-round : (p s k m : ℕ) → p * (s * s % m) ^ k % m ≡ p * s ^ (k + k) % m
+even-round p s k m =
+  sym (mul-mod-mod p ((s * s % m) ^ k) m) ∙ ap (λ r. p * r % m) (pow-of-mod (s * s) k m)
+    ∙ mul-mod-mod p ((s * s) ^ k) m ∙ ap (λ r. p * r % m) (pow-of-square s k)
+
+-- And when it is `k + k + 1`.
+pub odd-round : (p s k m : ℕ) → p * s % m * (s * s % m) ^ k % m ≡ p * s ^ (k + k + 1) % m
+odd-round p s k m =
+  let joined : p * s * s ^ (k + k) ≡ p * s ^ (k + k + 1) = grind (pow-add s (k + k) 1) in
+  mod-mul-mod (p * s) ((s * s % m) ^ k) m ∙ even-round (p * s) s k m ∙ ap (λ r. r % m) joined
+
+pub start : (base exp m : ℕ) → 1 % m * (base % m) ^ exp % m ≡ base ^ exp % m
+start base exp m = mod-mul-mod 1 ((base % m) ^ exp) m ∙ ap (λ r. r % m) (grind) ∙ pow-of-mod base exp m
+
+pub even-left : (p s left m : ℕ) → left % 2 ≢ 1 → p * (s * s % m) ^ (left / 2) % m ≡ p * s ^ left % m
+even-left p s left m even =
+  let halves : left / 2 + left / 2 ≡ left = omega in even-round p s (left / 2) m ∙ ap (λ n. p * s ^ n % m) halves
+
+pub odd-left : (p s left m : ℕ) → left % 2 ≡ 1 → p * s % m * (s * s % m) ^ (left / 2) % m ≡ p * s ^ left % m
+odd-left p s left m odd =
+  let halves : left / 2 + left / 2 + 1 ≡ left = omega in odd-round p s (left / 2) m ∙ ap (λ n. p * s ^ n % m) halves
+
+pub finished : (p s left m : ℕ) → left ≤ 0 → p < m → p * s ^ left % m ≡ p
+finished p s zero m done small = ap (λ r. p * r % m) (pow-zero s) ∙ ap (λ r. r % m) omega ∙ mod-eq_of_lt small
+finished p s (suc left) m done small = absurd omega
+
+pub ruleset default_tactic = (auto, finished, start, even-left, odd-left, mod-lt)

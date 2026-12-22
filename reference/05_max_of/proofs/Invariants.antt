@@ -1,0 +1,11 @@
+from RattleGenerated.Prelude use ThisTarget
+mod invariants ⦃this_target : ThisTarget⦄ where
+
+from Rattle.max_of.crate.given use max_of-given
+from Rattle.max_of.specs use larger, maximum
+from RattleGenerated.Prelude use Some, ◌≡◌
+
+abbrev pub max_of {𝓁} : max_of-given {𝓁, _}
+max_of = record {
+  loop-x = λ now. Some (larger now.best (maximum now.x-iterator)) ≡ maximum now.xs.now;
+}

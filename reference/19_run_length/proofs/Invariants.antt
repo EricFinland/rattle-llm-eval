@@ -1,0 +1,16 @@
+from RattleGenerated.Prelude use ThisTarget
+mod invariants ⦃this_target : ThisTarget⦄ where
+
+from Rattle.run_length.crate.given use run_length-given
+from Rattle.run_length.specs use Tight, decode
+from RattleGenerated.Prelude use Some, [], length, ℕ, ◌++◌, ◌+◌, ◌<◌, ◌∷◌, ◌≡◌, ◌≤◌
+from native.List use get_elem?, replicate
+
+abbrev pub run_length {𝓁} : run_length-given {𝓁, _}
+run_length = record {
+  loop-x = λ now.
+    (now.count + length now.x-iterator ≤ length now.xs.now)
+    × (now.count ≡ 0 → get_elem? now.x-iterator 0 ≡ Some now.byte)
+    × (decode now.runs ++ (replicate now.count now.byte ++ now.x-iterator) ≡ now.xs.now)
+    × ((c : ℕ) → 0 < c → Tight (now.runs ++ [ (now.byte , c) ]));
+}

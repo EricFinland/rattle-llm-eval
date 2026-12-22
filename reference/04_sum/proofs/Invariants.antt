@@ -1,0 +1,13 @@
+from RattleGenerated.Prelude use ThisTarget
+mod invariants ⦃this_target : ThisTarget⦄ where
+
+from Rattle.sum.crate.given use sum-given
+from Rattle.sum.specs use sum as total_of
+from RattleGenerated.Prelude use length, ◌*◌, ◌+◌, ◌^◌, ◌≡◌, ◌≤◌
+
+abbrev pub sum {𝓁} : sum-given {𝓁, _}
+sum = record {
+  loop-x = λ now.
+    (now.total + total_of now.x-iterator ≡ total_of now.xs.now)
+    × (now.total + length now.x-iterator * 2 ^ 32 ≤ length now.xs.now * 2 ^ 32);
+}

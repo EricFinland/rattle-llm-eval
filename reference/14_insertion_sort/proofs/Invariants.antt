@@ -1,0 +1,19 @@
+from RattleGenerated.Prelude use ThisTarget
+mod invariants ⦃this_target : ThisTarget⦄ where
+
+from Rattle.insertion_sort.crate.given use insertion_sort-given
+from RattleGenerated.Prelude use Some, length, ℕ, ◌-◌, ◌<◌, ◌≡◌, ◌≢◌, ◌≤◌
+from native.List use get_elem?
+from std.List use Perm
+
+abbrev pub insertion_sort {𝓁} : insertion_sort-given {𝓁, _}
+insertion_sort = record {
+  loop-i = λ now.
+    (length now.xs.old ≡ length now.args.xs.old) × (Perm now.args.xs.old now.xs.old) × (1 ≤ now.i)
+    × ((p q x y : ℕ) → p < q → q < now.i → get_elem? now.xs.old p ≡ Some x → get_elem? now.xs.old q ≡ Some y → x ≤ y);
+  loop-i-measure = λ now. length now.xs - now.i;
+  loop-j = λ now.
+    (length now.xs.old ≡ length now.args.xs.old) × (Perm now.args.xs.old now.xs.old) × (now.j ≤ now.i)
+    × ((p q x y : ℕ) → p < q → q ≤ now.i → q ≢ now.j → get_elem? now.xs.old p ≡ Some x → get_elem? now.xs.old q ≡ Some y → x ≤ y);
+  loop-j-measure = λ now. now.j;
+}

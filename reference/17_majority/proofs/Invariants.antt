@@ -1,0 +1,17 @@
+from RattleGenerated.Prelude use ThisTarget
+mod invariants ⦃this_target : ThisTarget⦄ where
+
+from Rattle.majority.crate.given use majority-given
+from Rattle.majority.specs use count
+from RattleGenerated.Prelude use length, ℕ, ◌*◌, ◌+◌, ◌≡◌, ◌≢◌, ◌≤◌
+
+abbrev pub majority {𝓁} : majority-given {𝓁, _}
+majority = record {
+  loop-x = λ now.
+    (now.lead + length now.x-iterator ≤ length now.xs.now)
+    × ((v : ℕ) → v ≢ now.candidate → 2 * count v now.xs.now + now.lead + length now.x-iterator ≤ length now.xs.now + 2 * count v now.x-iterator)
+    × (2 * count now.candidate now.xs.now + length now.x-iterator ≤ length now.xs.now + now.lead + 2 * count now.candidate now.x-iterator);
+  loop-x-2 = λ now.
+    (now.votes + count now.candidate now.x-iterator ≡ count now.candidate now.xs.now)
+    × (now.votes + length now.x-iterator ≤ length now.xs.now);
+}

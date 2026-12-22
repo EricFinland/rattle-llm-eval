@@ -1,0 +1,25 @@
+from RattleGenerated.Prelude use ThisTarget
+mod proofs ⦃this_target : ThisTarget⦄ where
+
+from Rattle.parse_u32.specs use fits, parse, value
+from RattleGenerated.Prelude use List, None, Option, Some, [], length, refl, ℕ, ◌*◌, ◌+◌, ◌-◌, ◌^◌, ◌∷◌, ◌≡◌, ◌≢◌, ◌≤◌
+from Rattle.core.specs.Lemmas.Auto use auto
+
+-- Reading more digits never makes the number smaller.
+pub value-grows : (rest : List ℕ) (seen v : ℕ) → value seen rest ≡ Some v → seen ≤ v
+value-grows [] seen v is = grind (is)
+value-grows (c ∷ rest) seen v is = grind (is, value-grows rest (seen * 10 + (c - 48)) v)
+
+pub none-fits : (read : Option ℕ) → ((v : ℕ) → read ≡ Some v → 2 ^ 32 ≤ v) → fits read ≡ None
+none-fits None big = refl
+none-fits (Some n) big = grind (big n refl)
+
+-- So a number that is too large already stays too large.
+pub too-big : (seen : ℕ) (rest : List ℕ) → 2 ^ 32 ≤ seen → fits (value seen rest) ≡ None
+too-big seen rest big = none-fits (value seen rest) (λ v is. grind (big, value-grows rest seen v is))
+
+pub start : (text : List ℕ) → length text ≢ 0 → fits (value 0 text) ≡ parse text
+start [] some = absurd (some refl)
+start (c ∷ rest) some = refl
+
+pub ruleset default_tactic = (auto, too-big, start)

@@ -1,0 +1,19 @@
+from RattleGenerated.Prelude use ThisTarget
+mod proofs ⦃this_target : ThisTarget⦄ where
+
+from Rattle.varint.specs use Framed, decode
+from RattleGenerated.Prelude use List, [], length, ℕ, ◌%◌, ◌*◌, ◌++◌, ◌+◌, ◌<◌, ◌^◌, ◌∷◌, ◌≡◌, ◌≤◌
+from Rattle.core.specs.Lemmas.Auto use auto
+
+pub decode-snoc : (bytes : List ℕ) (b : ℕ) → decode (bytes ++ [ b ]) ≡ decode bytes + 128 ^ length bytes * (b % 128)
+decode-snoc [] b = grind
+decode-snoc (byte ∷ bytes) b = grind (decode-snoc bytes b)
+
+pub framed-snoc : (bytes : List ℕ) (b c : ℕ) → ((d : ℕ) → d < 128 → Framed (bytes ++ [ d ])) → 128 ≤ b → c < 128
+    → Framed ((bytes ++ [ b ]) ++ [ c ])
+framed-snoc [] b c framed large small = (large , small)
+framed-snoc (x ∷ []) b c framed large small = ((framed 0 omega).0 , (large , small))
+framed-snoc (x ∷ y ∷ bytes) b c framed large small =
+  ((framed 0 omega).0 , framed-snoc (y ∷ bytes) b c (λ d less. (framed d less).1) large small)
+
+pub ruleset default_tactic = (auto, decode-snoc, framed-snoc)

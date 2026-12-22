@@ -1,0 +1,18 @@
+from RattleGenerated.Prelude use ThisTarget
+mod invariants ⦃this_target : ThisTarget⦄ where
+
+from Rattle.prefix_sums.crate.given use prefix_sums-given
+from Rattle.prefix_sums.specs use sum
+from Prim.Native.Nat use suc
+from RattleGenerated.Prelude use Some, drop, length, take, ℕ, ◌*◌, ◌+◌, ◌<◌, ◌^◌, ◌≡◌, ◌≤◌
+from native.List use get_elem?
+
+abbrev pub prefix_sums {𝓁} : prefix_sums-given {𝓁, _}
+prefix_sums = record {
+  loop-x = λ now.
+    (length now.sums + length now.x-iterator ≡ length now.xs.now)
+    × (drop (length now.sums) now.xs.now ≡ now.x-iterator)
+    × (now.total ≡ sum (take (length now.sums) now.xs.now))
+    × (now.total + length now.x-iterator * 2 ^ 32 ≤ length now.xs.now * 2 ^ 32)
+    × ((i : ℕ) → i < length now.sums → get_elem? now.sums i ≡ Some (sum (take (suc i) now.xs.now)));
+}

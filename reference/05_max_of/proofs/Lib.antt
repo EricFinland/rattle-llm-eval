@@ -1,0 +1,19 @@
+from RattleGenerated.Prelude use ThisTarget
+mod proofs ⦃this_target : ThisTarget⦄ where
+
+from Rattle.max_of.specs use larger, maximum
+from RattleGenerated.Prelude use List, None, Option, Some, [], max, refl, ℕ, ◌∷◌, ◌≡◌
+from Rattle.core.specs.Lemmas.Auto use auto
+from native.List use elements, get_elem?
+
+-- Taking in one more element, before or after the rest.
+pub larger-step : (best x : ℕ) (rest : Option ℕ) → larger best (Some (larger x rest)) ≡ larger (max best x) rest
+larger-step best x None = refl
+larger-step best x (Some m) = omega
+
+-- Counting the first element twice changes nothing.
+pub first-twice : (xs : List ℕ) (x : ℕ) → get_elem? xs 0 ≡ Some x → Some (larger x (maximum xs)) ≡ maximum xs
+first-twice [] x at = grind (elements)
+first-twice (y ∷ rest) x at = grind (elements, larger-step x y (maximum rest))
+
+pub ruleset default_tactic = (auto, larger-step, first-twice)

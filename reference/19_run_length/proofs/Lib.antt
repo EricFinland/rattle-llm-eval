@@ -1,0 +1,28 @@
+from RattleGenerated.Prelude use ThisTarget
+mod proofs ⦃this_target : ThisTarget⦄ where
+
+from Rattle.run_length.specs use Tight, decode
+from Prim.Native.Nat use suc, zero
+from RattleGenerated.Prelude use List, [], refl, ℕ, ◌++◌, ◌+◌, ◌<◌, ◌∷◌, ◌≡◌, ◌≢◌
+from Rattle.core.specs.Lemmas.Auto use auto
+from native.List use replicate
+from std.List use append-nil, append_assoc
+
+pub decode-snoc : (runs : List (ℕ × ℕ)) (byte count : ℕ) → decode (runs ++ [ (byte , count) ]) ≡ decode runs ++ replicate count byte
+decode-snoc [] byte count = grind (append-nil)
+decode-snoc (run ∷ runs) byte count = grind (append_assoc, decode-snoc runs byte count)
+
+-- One more run may follow if its byte differs from the last one.
+pub tight-snoc : (runs : List (ℕ × ℕ)) (byte count next c : ℕ) → Tight (runs ++ [ (byte , count) ]) → byte ≢ next → 0 < c
+    → Tight ((runs ++ [ (byte , count) ]) ++ [ (next , c) ])
+tight-snoc [] byte count next c tight differ some = (tight , differ , some)
+tight-snoc (one ∷ []) byte count next c tight differ some = (tight.0 , tight.1 , (tight.2 , differ , some))
+tight-snoc (one ∷ two ∷ runs) byte count next c tight differ some =
+  (tight.0 , tight.1 , tight-snoc (two ∷ runs) byte count next c tight.2 differ some)
+
+pub one-more : (count byte : ℕ) (rest : List ℕ) → replicate (count + 1) byte ++ rest ≡ replicate count byte ++ (byte ∷ rest)
+unfolding replicate
+one-more zero byte rest = refl
+one-more (suc count) byte rest = grind (one-more count byte rest)
+
+pub ruleset default_tactic = (auto, decode-snoc, tight-snoc, one-more, append_assoc, append-nil)

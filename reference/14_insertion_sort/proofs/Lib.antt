@@ -1,0 +1,48 @@
+from RattleGenerated.Prelude use ThisTarget
+mod proofs ⦃this_target : ThisTarget⦄ where
+
+from Rattle.insertion_sort.crate.needs use insertion_sort-loop-j-preserved-goal
+use std.List.Perm
+from RattleGenerated.Prelude use List, Some, [], inl, inr, ℕ, ◌-◌, ◌<◌, ◌≡◌, ◌≢◌, ◌≤◌
+from Rattle.core.specs.Lemmas.Unsafe.Elements use at_bound, at_set, swap_permutes
+from Rattle.core.specs.Lemmas.Auto use auto
+from native.List use get_elem?, lengths, set
+from std.List use Perm
+from std.Path use subst, sym
+
+-- Swapping two neighbors that are out of order moves the one gap in the order down by one.
+pub swap-orders : (xs : List ℕ) (i j a b : ℕ) → 0 < j → get_elem? xs j ≡ Some a → get_elem? xs (j - 1) ≡ Some b → a < b
+    → ((p q x y : ℕ) → p < q → q ≤ i → q ≢ j → get_elem? xs p ≡ Some x → get_elem? xs q ≡ Some y → x ≤ y)
+    → (p q x y : ℕ) → p < q → q ≤ i → q ≢ j - 1 → get_elem? (set (set xs j b) (j - 1) a) p ≡ Some x
+    → get_elem? (set (set xs j b) (j - 1) a) q ≡ Some y → x ≤ y
+swap-orders xs i j a b some at-j below less order p q x y before within other at-p at-q =
+  elim (at_set (set xs j b) (j - 1) q a at-q) [
+    inl same ↦ absurd (other same.0)
+  | inr far ↦ elim (at_set xs j q b far.1) [
+      inl top ↦ elim (at_set (set xs j b) (j - 1) p a at-p) [
+        inl low ↦ omega
+      | inr away ↦ elim (at_set xs j p b away.1) [
+          inl same ↦ omega
+        | inr old ↦ grind only (order p (j - 1) x b omega omega omega old.1 below, top.1) ] ]
+    | inr above ↦ elim (at_set (set xs j b) (j - 1) p a at-p) [
+        inl low ↦ grind only (order j q a y omega within above.0 at-j above.1, low.1)
+      | inr away ↦ elim (at_set xs j p b away.1) [
+          inl same ↦ grind only (order (j - 1) q b y omega within above.0 below above.1, same.1)
+        | inr old ↦ order p q x y before within above.0 old.1 above.1 ] ] ] ]
+
+pub insertion_sort-loop-j-preserved {𝓁} : insertion_sort-loop-j-preserved-goal {𝓁}
+insertion_sort-loop-j-preserved known =
+  let kept = known.loop-j.invariant in
+  let swapped = swap_permutes known.loop-j.xs known.loop-j.j (known.loop-j.j - 1) known.element-xs.is known.element-xs-2.is in
+  let before : known.j.result ≡ known.loop-j.j - 1 = known.j.is in
+  (grind only (lengths, kept.0)
+    , Perm.trans kept.1 (Perm.symm swapped)
+    , omega (kept.2, before)
+    , subst (λ gap. (p q x y : ℕ) → p < q → q ≤ known.loop-i.i → q ≢ gap
+          → get_elem? (set (set known.loop-j.xs known.loop-j.j known.element-xs-2.value) (known.loop-j.j - 1) known.element-xs.value) p ≡ Some x
+          → get_elem? (set (set known.loop-j.xs known.loop-j.j known.element-xs-2.value) (known.loop-j.j - 1) known.element-xs.value) q ≡ Some y → x ≤ y)
+        (sym before)
+        (swap-orders known.loop-j.xs known.loop-i.i known.loop-j.j known.element-xs.value known.element-xs-2.value
+          known.if-j.is known.element-xs.is known.element-xs-2.is known.if-xs-xs.is kept.3))
+
+pub ruleset default_tactic = (auto, lengths, swap_permutes, at_bound, swap-orders, Perm.refl, Perm.symm, Perm.trans)

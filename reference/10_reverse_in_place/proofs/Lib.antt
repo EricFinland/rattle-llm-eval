@@ -1,0 +1,32 @@
+from RattleGenerated.Prelude use ThisTarget
+mod proofs ⦃this_target : ThisTarget⦄ where
+
+from Rattle.reverse_in_place.crate.needs use reverse_in_place-returns-goal
+from RattleGenerated.Prelude use List, [], inl, inr, length, ℕ, ◌+◌, ◌-◌, ◌/◌, ◌<◌, ◌≡◌, ◌≤◌, ◌⊎◌
+from Rattle.core.specs.Lemmas.Unsafe.Elements use at_set_other, at_set_same, at_reverse, same_elements
+from Rattle.core.specs.Lemmas.Auto use auto
+from native.List use length-reverse, elements, get_elem?, get_elem?-eq-none, lengths
+from std.List use reverse
+from std.Path use sym, ◌∙◌
+
+pub mirrored : (now before : List ℕ) (i : ℕ) → length now ≡ length before → i ≡ length before / 2
+    → ((k : ℕ) → k < i → get_elem? now k ≡ get_elem? before (length before - 1 - k))
+    → ((k : ℕ) → k < length before → length before ≤ k + i → get_elem? now k ≡ get_elem? before (length before - 1 - k))
+    → ((k : ℕ) → i ≤ k → k + i < length before → get_elem? now k ≡ get_elem? before k)
+    → now ≡ reverse before
+mirrored now before i same half front back middle = same_elements now (reverse before) at where
+  at : (k : ℕ) → get_elem? now k ≡ get_elem? (reverse before) k
+  at k =
+    let sides : (k < i) ⊎ ((i ≤ k) × (k + i < length before)) ⊎ ((k < length before) × (length before ≤ k + i)) ⊎ (length before ≤ k) = omega in
+    elim sides [
+      inl low ↦ front k low ∙ sym (at_reverse before k (length before - 1 - k) omega)
+    | inr (inl mid) ↦ middle k mid.0 mid.1 ∙ sym (at_reverse before k k omega)
+    | inr (inr (inl high)) ↦ back k high.0 high.1 ∙ sym (at_reverse before k (length before - 1 - k) omega)
+    | inr (inr (inr out)) ↦ get_elem?-eq-none now omega ∙ sym (get_elem?-eq-none (reverse before) (grind (length-reverse before))) ]
+
+pub reverse_in_place-returns {𝓁} : reverse_in_place-returns-goal {𝓁}
+reverse_in_place-returns known =
+  let kept = known.loop-i.invariant in
+  known.end-xs ∙ mirrored known.loop-i.xs known.args.xs.old known.loop-i.i kept.0 (grind_qf) kept.2 kept.3 kept.4
+
+pub ruleset default_tactic = (auto, elements, lengths, at_set_same, at_set_other)

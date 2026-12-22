@@ -38,7 +38,10 @@ class Task:
         return ROOT / "reference" / self.id
 
     def reference(self):
-        return Answer(body=read(self.reference_dir / "body.rt"))
+        """The solution, with its proofs."""
+        proofs = [self.reference_dir / "proofs" / name for name in ("Invariants.antt", "Lib.antt")]
+        invariants, lib = (read(path) if path.exists() else "" for path in proofs)
+        return Answer(body=read(self.reference_dir / "body.rt"), invariants=invariants, proofs=lib)
 
     def broken(self):
         return Answer(body=read(self.reference_dir / "broken.rt"))

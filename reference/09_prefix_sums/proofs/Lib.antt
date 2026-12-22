@@ -1,0 +1,33 @@
+from RattleGenerated.Prelude use ThisTarget
+mod proofs ⦃this_target : ThisTarget⦄ where
+
+from Rattle.prefix_sums.specs use sum
+from Prim.Native.Nat use suc, zero
+from RattleGenerated.Prelude use List, Some, [], drop, inl, inr, length, take, ℕ, ◌++◌, ◌+◌, ◌<◌, ◌∷◌, ◌≡◌, ◌⊎◌
+from Rattle.core.specs.Lemmas.Unsafe.Elements use at_back, at_front
+from Rattle.core.specs.Lemmas.Auto use auto
+from native.List use elements, get_elem?, lengths
+from std.Path use ◌∙◌
+
+pub sum-snoc : (xs : List ℕ) (x : ℕ) → sum (xs ++ [ x ]) ≡ sum xs + x
+sum-snoc [] x = omega
+sum-snoc (y ∷ xs) x = grind (sum-snoc xs x)
+
+-- Reading one more element.
+pub read-one : (xs : List ℕ) (k x : ℕ) (rest : List ℕ) → drop k xs ≡ x ∷ rest
+    → (drop (k + 1) xs ≡ rest) × (sum (take (suc k) xs) ≡ sum (take k xs) + x)
+read-one [] k x rest is = grind (elements, is)
+read-one (y ∷ xs) zero x rest is = grind (elements, is)
+read-one (y ∷ xs) (suc k) x rest is = grind (elements, is, read-one xs k x rest)
+
+pub push-keeps : (xs sums : List ℕ) (x total : ℕ) (rest : List ℕ) → drop (length sums) xs ≡ x ∷ rest
+    → total ≡ sum (take (length sums) xs) + x
+    → ((i : ℕ) → i < length sums → get_elem? sums i ≡ Some (sum (take (suc i) xs)))
+    → (i : ℕ) → i < length sums + 1 → get_elem? (sums ++ [ total ]) i ≡ Some (sum (take (suc i) xs))
+push-keeps xs sums x total rest is adds before i within =
+  let cases : (i < length sums) ⊎ (i ≡ length sums) = omega in
+  elim cases [
+    inl old ↦ at_front sums [ total ] i old ∙ before i old
+  | inr new ↦ grind only (at_back sums [ total ] i 0 omega, read-one xs (length sums) x rest is, adds, new) ]
+
+pub ruleset default_tactic = (auto, read-one, push-keeps, lengths)

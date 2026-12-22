@@ -1,0 +1,11 @@
+from RattleGenerated.Prelude use ThisTarget
+mod invariants ⦃this_target : ThisTarget⦄ where
+
+from Rattle.turnstile.crate.given use turnstile-given
+from Rattle.turnstile.specs use run
+from RattleGenerated.Prelude use ◌≡◌
+
+abbrev pub turnstile {𝓁} : turnstile-given {𝓁, _}
+turnstile = record {
+  loop-event = λ now. run now.state now.event-iterator ≡ run now.s now.events.now;
+}

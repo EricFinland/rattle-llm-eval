@@ -1,0 +1,32 @@
+from RattleGenerated.Prelude use ThisTarget
+mod proofs ⦃this_target : ThisTarget⦄ where
+
+from Rattle.is_sorted.crate.needs use is_sorted-returns-goal
+from Rattle.is_sorted.specs use Sorted
+from Prim.Native.Nat use suc, zero
+from RattleGenerated.Prelude use List, Some, [], length, refl, ℕ, ◌+◌, ◌<◌, ◌∷◌, ◌≡◌, ◌≤◌
+from Rattle.core.specs.Lemmas.Unsafe.Elements use at_bound
+from Rattle.core.specs.Lemmas.Auto use auto
+from native.List use elements, get_elem?
+
+-- What `Sorted` says of two neighbors.
+pub neighbors : (xs : List ℕ) (j a b : ℕ) → Sorted xs → get_elem? xs j ≡ Some a → get_elem? xs (j + 1) ≡ Some b → a ≤ b
+neighbors [] j a b s p q = grind (elements)
+neighbors (x ∷ []) j a b s p q = grind (elements)
+neighbors (x ∷ y ∷ rest) zero a b s p q = grind (elements, s.0)
+neighbors (x ∷ y ∷ rest) (suc j) a b s p q = neighbors (y ∷ rest) j a b s.1 (grind (elements, p)) (grind (elements, q))
+
+pub from-neighbors : (xs : List ℕ) → ((j a b : ℕ) → get_elem? xs j ≡ Some a → get_elem? xs (j + 1) ≡ Some b → a ≤ b) → Sorted xs
+from-neighbors [] h = tt
+from-neighbors (x ∷ []) h = tt
+from-neighbors (x ∷ y ∷ rest) h =
+  (h 0 x y refl refl , from-neighbors (y ∷ rest) (λ j a b p q. h (suc j) a b (grind (elements, p)) (grind (elements, q))))
+
+pub is_sorted-returns {𝓁} : is_sorted-returns-goal {𝓁}
+is_sorted-returns known =
+  ((λ _. from-neighbors known.args.xs.now (λ j a b p q.
+      let within : j + 1 < length known.args.xs.now = at_bound known.args.xs.now (j + 1) q in
+      known.loop-i.invariant.1 j a b (grind_qf) p q))
+    , (λ _. refl))
+
+pub ruleset default_tactic = (auto, neighbors, from-neighbors)

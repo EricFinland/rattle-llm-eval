@@ -1,0 +1,130 @@
+from RattleGenerated.Prelude use ThisTarget
+mod proofs ⦃this_target : ThisTarget⦄ where
+
+from Rattle.max_subarray.crate.needs use max_subarray-loop-x-preserved-goal, max_subarray-returns-clause-bound-goal
+from Rattle.max_subarray.specs use run_sum, sum
+from Rattle.core.specs.Lemmas.Numbers.Integers.Ring use +ℤ_assoc
+from Prim.Native.Nat use suc, zero
+from RattleGenerated.Prelude use List, Some, [], drop, inl, inr, length, pos, refl, take, ℕ, ℤ, ◌*◌, ◌+◌, ◌+ℤ◌, ◌-◌, ◌^◌, ◌∷◌, ◌≡◌, ◌≤◌, ◌≤ℤ◌, ◌⊎◌
+from Rattle.core.specs.Lemmas.Unsafe.Elements use at_drop, drop_next
+from Rattle.core.specs.Lemmas.Auto use auto
+from native.List use elements, get_elem?, length-drop, take_of_length-le, drop_of_length-le, take-nil
+from std.Path use ap, subst, sym, ◌∙◌
+
+-- A run that takes in one more element.
+pub extend : (xs : List ℤ) (s c : ℕ) (x : ℤ) → get_elem? xs (s + c) ≡ Some x → run_sum xs s (c + 1) ≡ run_sum xs s c +ℤ x
+extend [] s c x at = grind (elements, at)
+extend (y ∷ xs) zero zero x at = grind (elements, at)
+extend (y ∷ xs) zero (suc c) x at =
+  let count : suc c + 1 ≡ suc (c + 1) = omega in
+  let tail : run_sum xs 0 (c + 1) ≡ run_sum xs 0 c +ℤ x = extend xs 0 c x (grind (elements, at)) in
+  ap (λ n. run_sum (y ∷ xs) 0 n) (count) ∙ ap (λ r. y +ℤ r) tail ∙ sym (+ℤ_assoc y (run_sum xs 0 c) x)
+extend (y ∷ xs) (suc s) c x at = extend xs s c x (grind (elements, at))
+
+pub empty-run : (xs : List ℤ) (s : ℕ) → run_sum xs s 0 ≡ pos 0
+empty-run xs s = refl
+
+-- The best run that ends where the reading is, after one more element.
+pub ends-bound : (xs : List ℤ) (left : ℕ) (x here next : ℤ) → suc left ≤ length xs → get_elem? xs (length xs - suc left) ≡ Some x
+    → ((s c : ℕ) → s + c + suc left ≡ length xs → run_sum xs s c ≤ℤ here) → here +ℤ x ≤ℤ next → pos 0 ≤ℤ next
+    → (s c : ℕ) → s + c + left ≡ length xs → run_sum xs s c ≤ℤ next
+ends-bound xs left x here next some at before more zero-less s zero ends = zero-less
+ends-bound xs left x here next some at before more zero-less s (suc c) ends =
+  let where-x : length xs - suc left ≡ s + c = omega in
+  let at-end : get_elem? xs (s + c) ≡ Some x = ap (λ i. get_elem? xs i) (sym where-x) ∙ at in
+  let grown : run_sum xs s (c + 1) ≡ run_sum xs s c +ℤ x = extend xs s c x at-end in
+  let same : suc c ≡ c + 1 = omega in
+  let old : run_sum xs s c ≤ℤ here = before s c omega in
+  let total : run_sum xs s (suc c) ≡ run_sum xs s c +ℤ x = ap (λ n. run_sum xs s n) same ∙ grown in
+  grind only (auto, total, old, more)
+
+pub ends-hit : (xs : List ℤ) (left : ℕ) (x here next : ℤ) → suc left ≤ length xs → get_elem? xs (length xs - suc left) ≡ Some x
+    → (s : ℕ) × (c : ℕ) × (s + c + suc left ≡ length xs) × (run_sum xs s c ≡ here) → (next ≡ pos 0) ⊎ (next ≡ here +ℤ x)
+    → (s : ℕ) × (c : ℕ) × (s + c + left ≡ length xs) × (run_sum xs s c ≡ next)
+ends-hit xs left x here next some at old (inl reset) = (length xs - left , 0 , omega , sym reset)
+ends-hit xs left x here next some at (s , c , ends , is) (inr more) =
+  let where-x : length xs - suc left ≡ s + c = omega in
+  let at-end : get_elem? xs (s + c) ≡ Some x = ap (λ i. get_elem? xs i) (sym where-x) ∙ at in
+  (s , c + 1 , omega , extend xs s c x at-end ∙ ap (λ r. r +ℤ x) is ∙ sym more)
+
+-- The best run so far either ends at the new element or was known before.
+pub best-bound : (xs : List ℤ) (left : ℕ) (best next : ℤ) → best ≤ℤ next
+    → ((s c : ℕ) → s + c + suc left ≤ length xs → run_sum xs s c ≤ℤ best)
+    → ((s c : ℕ) → s + c + left ≡ length xs → run_sum xs s c ≤ℤ next)
+    → (s c : ℕ) → s + c + left ≤ length xs → run_sum xs s c ≤ℤ next
+best-bound xs left best next grows old new s c within =
+  let cases : (s + c + left ≡ length xs) ⊎ (s + c + suc left ≤ length xs) = omega in
+  elim cases [ inl ends ↦ new s c ends | inr before ↦ grind only (auto, old s c before, grows) ]
+
+-- A run that goes past the end is the same as one that stops there.
+pub past-the-end : (xs : List ℤ) (best : ℤ) → pos 0 ≤ℤ best → ((s c : ℕ) → s + c ≤ length xs → run_sum xs s c ≤ℤ best)
+    → (s c : ℕ) → run_sum xs s c ≤ℤ best
+past-the-end xs best more within s c =
+  let cases : (s + c ≤ length xs) ⊎ ((length xs - s ≤ c) × (s ≤ length xs)) ⊎ (length xs ≤ s) = omega in
+  elim cases [
+    inl inside ↦ within s c inside
+  | inr (inl past) ↦
+      let short : length (drop s xs) ≤ c = grind only (length-drop s xs, past.0) in
+      let exact : length (drop s xs) ≤ length xs - s = grind only (length-drop s xs) in
+      let same : run_sum xs s c ≡ run_sum xs s (length xs - s) =
+        ap sum (take_of_length-le (drop s xs) short ∙ sym (take_of_length-le (drop s xs) exact)) in
+      subst (λ r. r ≤ℤ best) (sym same) (within s (length xs - s) omega)
+  | inr (inr out) ↦
+      let none : drop s xs ≡ [] = drop_of_length-le xs out in
+      let zero-sum : run_sum xs s c ≡ pos 0 = ap (λ l. sum (take c l)) none ∙ ap sum (take-nil c) in
+      subst (λ r. r ≤ℤ best) (sym zero-sum) more ]
+
+pub max_subarray-returns-clause-bound {𝓁} : max_subarray-returns-clause-bound-goal {𝓁}
+max_subarray-returns-clause-bound known =
+  let kept = known.loop-x.invariant in
+  let empty : known.loop-x.x-iterator ≡ [] = grind_qf in
+  let within : (s c : ℕ) → s + c ≤ length known.args.xs.now → run_sum known.args.xs.now s c ≤ℤ known.loop-x.best =
+    λ s c inside. kept.7 s c (grind only (empty, inside)) in
+  past-the-end known.args.xs.now known.loop-x.best (grind only (auto, kept.2, kept.3)) within
+
+pub max_subarray-loop-x-preserved {𝓁} : max_subarray-loop-x-preserved-goal {𝓁}
+max_subarray-loop-x-preserved known =
+  let kept = known.loop-x.invariant in
+  let xs = known.args.xs.now in
+  let x = known.in-Some.field-0.now in
+  let rest = known.borrow-next.new in
+  let here = known.if-here-lt0.here in
+  let best = known.if-best-here.best in
+  let read : known.loop-x.x-iterator ≡ x ∷ rest = grind_qf in
+  let longer : length known.loop-x.x-iterator ≡ suc (length rest) = ap length read in
+  let some : suc (length rest) ≤ length xs = subst (λ n. n ≤ length xs) longer kept.0 in
+  let dropped : drop (length xs - suc (length rest)) xs ≡ x ∷ rest =
+    ap (λ n. drop (length xs - n) xs) (sym longer) ∙ kept.1 ∙ read in
+  let at : get_elem? xs (length xs - suc (length rest)) ≡ Some x =
+    sym (at_drop xs (length xs - suc (length rest))) ∙ ap (λ l. get_elem? l 0) dropped in
+  let place : length xs - suc (length rest) + 1 ≡ length xs - length rest = omega in
+  let after : drop (length xs - length rest) xs ≡ rest =
+    ap (λ n. drop n xs) (sym place) ∙ ap (λ l. drop 1 l) (sym (drop_next xs (length xs - suc (length rest)) at) ∙ dropped) in
+  let grown : here ≡ pos 0 ⊎ here ≡ known.loop-x.here +ℤ x = grind_qf in
+  let zero-less : pos 0 ≤ℤ here = grind_qf in
+  let more : known.loop-x.here +ℤ x ≤ℤ here = grind_qf in
+  let below : here ≤ℤ best = grind_qf in
+  let grows : known.loop-x.best ≤ℤ best = grind_qf in
+  let ends : (s c : ℕ) → s + c + length rest ≡ length xs → run_sum xs s c ≤ℤ here =
+    ends-bound xs (length rest) x known.loop-x.here here some at
+      (λ s c e. kept.5 s c (ap (λ n. s + c + n) longer ∙ e)) more zero-less in
+  let hit : (s : ℕ) × (c : ℕ) × (s + c + length rest ≡ length xs) × (run_sum xs s c ≡ here) =
+    ends-hit xs (length rest) x known.loop-x.here here some at
+      (kept.6.0 , kept.6.1 , ap (λ n. kept.6.0 + kept.6.1 + n) (sym longer) ∙ kept.6.2 , kept.6.3) grown in
+  let best-hit : (s : ℕ) × (c : ℕ) × (run_sum xs s c ≡ best) = elim known.if-best-here.branch [
+      inl way ↦ (hit.0 , hit.1 , hit.3 ∙ sym way.best-is)
+    | inr way ↦ (kept.8.0 , kept.8.1 , kept.8.2 ∙ sym way.best-is) ] in
+  let x-small : x ≤ℤ pos (2 ^ 31) = grind_qf in
+  let old-small : known.loop-x.best ≤ℤ pos ((length xs - suc (length rest)) * 2 ^ 31) =
+    subst (λ n. known.loop-x.best ≤ℤ pos ((length xs - n) * 2 ^ 31)) longer kept.4 in
+  let one-more : (length xs - suc (length rest)) * 2 ^ 31 + 2 ^ 31 ≡ (length xs - length rest) * 2 ^ 31 = omega in
+  let choice : best ≡ here ⊎ best ≡ known.loop-x.best = grind_qf in
+  let small : best ≤ℤ pos ((length xs - length rest) * 2 ^ 31) =
+    grind only (auto, choice, grown, x-small, old-small, one-more, kept.3) in
+  (omega some , after , zero-less , below , small , ends , hit
+    , best-bound xs (length rest) known.loop-x.best best grows
+        (λ s c e. kept.7 s c (subst (λ n. s + c + n ≤ length xs) (sym longer) e))
+        (λ s c e. grind only (auto, ends s c e, below))
+    , best-hit)
+
+pub ruleset default_tactic = (auto, extend, empty-run)

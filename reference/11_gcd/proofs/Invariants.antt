@@ -1,0 +1,12 @@
+from RattleGenerated.Prelude use ThisTarget
+mod invariants ⦃this_target : ThisTarget⦄ where
+
+from Rattle.gcd.crate.given use gcd-given
+from Prim.Native.Nat use ◌∣◌
+from RattleGenerated.Prelude use ℕ, ◌↔◌
+
+abbrev pub gcd {𝓁} : gcd-given {𝓁, _}
+gcd = record {
+  loop-y = λ now. (c : ℕ) → ((c ∣ now.a) × (c ∣ now.b)) ↔ ((c ∣ now.x) × (c ∣ now.y));
+  loop-y-measure = λ now. now.y;
+}

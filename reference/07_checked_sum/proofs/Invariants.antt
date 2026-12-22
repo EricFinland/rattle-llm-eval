@@ -1,0 +1,11 @@
+from RattleGenerated.Prelude use ThisTarget
+mod invariants ⦃this_target : ThisTarget⦄ where
+
+from Rattle.checked_sum.crate.given use checked_sum-given
+from Rattle.checked_sum.specs use sum
+from RattleGenerated.Prelude use ◌+◌, ◌≡◌
+
+abbrev pub checked_sum {𝓁} : checked_sum-given {𝓁, _}
+checked_sum = record {
+  loop-x = λ now. now.total + sum now.x-iterator ≡ sum now.xs.now;
+}

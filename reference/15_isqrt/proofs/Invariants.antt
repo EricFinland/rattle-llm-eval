@@ -1,0 +1,12 @@
+from RattleGenerated.Prelude use ThisTarget
+mod invariants ⦃this_target : ThisTarget⦄ where
+
+from Rattle.isqrt.crate.given use isqrt-given
+from RattleGenerated.Prelude use ◌*◌, ◌-◌, ◌<◌, ◌^◌, ◌≤◌
+
+abbrev pub isqrt {𝓁} : isqrt-given {𝓁, _}
+isqrt = record {
+  loop-high = λ now.
+    (now.low < now.high) × (now.high ≤ 2 ^ 32) × (now.low * now.low ≤ now.n) × (now.n < now.high * now.high);
+  loop-high-measure = λ now. now.high - now.low;
+}

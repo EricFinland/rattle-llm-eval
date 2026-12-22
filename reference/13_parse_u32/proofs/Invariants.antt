@@ -1,0 +1,11 @@
+from RattleGenerated.Prelude use ThisTarget
+mod invariants ⦃this_target : ThisTarget⦄ where
+
+from Rattle.parse_u32.crate.given use parse_u32-given
+from Rattle.parse_u32.specs use fits, parse, value
+from RattleGenerated.Prelude use ◌≡◌
+
+abbrev pub parse_u32 {𝓁} : parse_u32-given {𝓁, _}
+parse_u32 = record {
+  loop-c = λ now. fits (value now.total now.c-iterator) ≡ parse now.text.now;
+}
