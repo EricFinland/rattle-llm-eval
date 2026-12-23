@@ -3,7 +3,7 @@
 It reads the first error that Rattle gave and the line that the error points at. One try has one kind, the first that fits.
 """
 import collections
-import json
+import csv
 import re
 
 from .runner import RUNS, read_run
@@ -70,6 +70,20 @@ def count():
     return table
 
 
+def export():
+    """Every try of every run in one file, docs/data/tries.csv."""
+    path = ROOT / "docs/data/tries.csv"
+    path.parent.mkdir(exist_ok=True)
+    with path.open("w", encoding="utf-8", newline="") as file:
+        out = csv.writer(file, lineterminator="\n")
+        out.writerow(["run", "model", "track", "docs", "task", "difficulty", "sample", "try", "accepted", "category", "tests", "first_mistake"])
+        for folder in sorted(RUNS.glob("*")):
+            for row in [] if folder.name.startswith("_") else read_run(folder.name):
+                mistake = kind(row) if row["track"] == "proof" and not row["passed"] else ""
+                out.writerow([folder.name, *(row[k] for k in ("model", "track", "docs", "task", "difficulty", "sample", "attempt")),
+                              str(row["passed"]).lower(), row["category"], row.get("tests") or "", mistake])
+
+
 def build():
     table = count()
     total = sum(table.values(), collections.Counter())
@@ -78,4 +92,5 @@ def build():
     rows += [f"| {KINDS[k]} | {total[k]} | {' | '.join(str(c[k]) for c in table.values())} |" for k in order]
     rows += [f"| **Tries** | **{sum(total.values())}** | {' | '.join(f'**{sum(c.values())}**' for c in table.values())} |"]
     text = read(PATH)
+    export()
     PATH.write_text(text[:text.index(START) + len(START)] + "\n".join(rows) + "\n" + text[text.index(END):], encoding="utf-8", newline="\n")

@@ -127,6 +127,12 @@ class Mistakes(unittest.TestCase):
         self.assertEqual(mistakes.kind({"category": "not allowed"}), "forbidden")
         self.assertEqual(mistakes.kind({"category": "syntax", "verifier": ""}), "other")
 
+    def test_export_has_every_try(self):
+        """Read as it is, so a run that was added without `site` shows up here."""
+        lines = (tasks.ROOT / "docs/data/tries.csv").read_text(encoding="utf-8").splitlines()
+        tries = sum(len(runner.read_run(folder.name)) for folder in runner.RUNS.glob("*") if not folder.name.startswith("_"))
+        self.assertEqual(len(lines) - 1, tries)
+
 
 class Mutants(unittest.TestCase):
     def test_each_changes_one_line(self):
