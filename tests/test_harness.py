@@ -11,7 +11,7 @@ from pathlib import Path
 from types import SimpleNamespace
 from unittest import mock
 
-from rattle_eval import check, contracts, cost, grade_rattle, grade_tests, guard, models, mutate, paid, prompts, prove, report, rescue, runner, tasks
+from rattle_eval import check, contracts, cost, grade_rattle, grade_tests, guard, mistakes, models, mutate, paid, prompts, prove, report, rescue, runner, tasks
 from rattle_eval.tasks import Answer
 
 ALL = {t.crate: t for t in tasks.load()}
@@ -108,6 +108,24 @@ class Tests(unittest.TestCase):
         failed = subprocess.CompletedProcess([], 1, "", "error: rustup could not choose a version of rustc to run, because no default toolchain is configured")
         with mock.patch.object(grade_tests.subprocess, "run", return_value=failed), self.assertRaises(RuntimeError):
             grade_tests.test(ALL["sum"], ALL["sum"].reference())
+
+
+class Mistakes(unittest.TestCase):
+    def kind(self, error, line, file="midpoint/src/lib.rt", category="syntax"):
+        return mistakes.kind({"category": category, "verifier": f"error: {error}\n  --> {file}:3:1\n   |\n 3 | {line}\n   | ^\n\nfound 1 error\n"})
+
+    def test_kinds(self):
+        proof = "midpoint/proofs/Lib.antt"
+        self.assertEqual(self.kind("expected another token", "abbrev pub length : List ℕ → ℕ"), "copied")
+        self.assertEqual(self.kind("expected `{`", "while leb 48 x {"), "notation")
+        self.assertEqual(self.kind("`<=` is not in scope", "requires { low <= high }"), "clause")
+        self.assertEqual(self.kind("this is neither a signature nor a definition", "// nothing to prove", proof, "proof error"), "proof file")
+        self.assertEqual(self.kind("nothing named `result` is in scope", "result = a + b;", category="type"), "result")
+        self.assertEqual(self.kind("nothing named `step` is in scope", "step(s, e)", category="type"), "names")
+        self.assertEqual(self.kind("expected `u64`, found `&u32`", "acc += x as u64;", category="type"), "types")
+        self.assertEqual(mistakes.kind({"category": "open goal"}), "goals")
+        self.assertEqual(mistakes.kind({"category": "not allowed"}), "forbidden")
+        self.assertEqual(mistakes.kind({"category": "syntax", "verifier": ""}), "other")
 
 
 class Mutants(unittest.TestCase):

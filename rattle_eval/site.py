@@ -1,7 +1,7 @@
 """Builds docs/index.html, one page that holds the tasks, the mutation study, the cheats and every run."""
 import json
 
-from . import art, check, cheats, prove, report, rescue, runner
+from . import art, check, cheats, mistakes, prove, report, rescue, runner
 from .tasks import ROOT, load, read
 
 
@@ -52,4 +52,5 @@ def build():
     path.parent.mkdir(exist_ok=True)
     path.write_text(page, encoding="utf-8", newline="\n")
     art.build()
+    mistakes.build()
     return path
