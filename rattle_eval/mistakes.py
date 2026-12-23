@@ -12,7 +12,7 @@ from .tasks import ROOT, read
 PATH = ROOT / "docs/MISTAKES.md"
 START, END = "<!-- mistakes: written by `python -m rattle_eval site` -->\n", "<!-- end of mistakes -->"
 KINDS = {
-    "copied": "Pasted the task's AnTT definitions into the Rattle file",
+    "definitions": "Put AnTT definitions in the Rattle file",
     "notation": "Wrote AnTT notation in the program itself",
     "clause": "Wrote a contract or an invariant for a helper that Rattle can't read",
     "proof file": "Wrote something other than AnTT in a proof file",
@@ -45,7 +45,7 @@ def kind(row):
     if file.endswith(".antt"):
         return "proof file" if re.match("error: (this is neither a signature|expected|`;` cannot)", error) and "expected type" not in error else "other"
     if line.startswith("abbrev") or re.match(r"(from|unfoldable|data) ", line):
-        return "copied"
+        return "definitions"
     if re.match(r"(requires|ensures|invariant|decreases)\b", line):
         return "clause"
     if "nothing named `result`" in error or "assigned twice" in error:

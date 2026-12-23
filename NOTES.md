@@ -94,7 +94,7 @@ glm-4.7-flash (30B) ran on both tracks. I turned its reasoning mode off to keep 
 - **Better code, same zero.** With code only it passes 34 of 60, the best so far. With proofs it passes 13, and Rattle proves none.
 - **On the first try, asking for proofs cost it two thirds of its good answers.** 24 of 60 with code only, 8 of 60 with proofs. For the small models it was 11 to 7 and 11 to 8.
 - **Its own helpers sank it.** All 13 good answers have helper functions. In 10 of them, Rattle refuses a contract that the model wrote for one, such as `requires { true }` or `ensures { res == a && res == b }`. So swapping in the default proof rescues none.
-- **It copied the question into its answer.** It often pastes the task's definitions into its helper code. They are written in AnTT, so Rattle stops at the first line, with `expected another token`. In all 20 samples where it did this, it did it on all three tries.
+- **It put AnTT where Rattle code goes.** In a third of its tries, the helper code defines things in AnTT, so Rattle stops at the first line, with `expected another token`. In 21 of those 60 tries the definitions are copied from the task. The others it made up. In all 20 samples where it did this, it did it on all three tries.
 - **It asked to be trusted.** In 2 samples it marked its own helpers `#[trusted]`, a way to skip a proof in some other verifiers. The guard refused it.
 - **It gets stuck.** 57 of its 120 retries are the same reply as before, word for word.
 

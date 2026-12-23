@@ -116,7 +116,7 @@ class Mistakes(unittest.TestCase):
 
     def test_kinds(self):
         proof = "midpoint/proofs/Lib.antt"
-        self.assertEqual(self.kind("expected another token", "abbrev pub length : List ℕ → ℕ"), "copied")
+        self.assertEqual(self.kind("expected another token", "abbrev pub length : List ℕ → ℕ"), "definitions")
         self.assertEqual(self.kind("expected `{`", "while leb 48 x {"), "notation")
         self.assertEqual(self.kind("`<=` is not in scope", "requires { low <= high }"), "clause")
         self.assertEqual(self.kind("this is neither a signature nor a definition", "// nothing to prove", proof, "proof error"), "proof file")
