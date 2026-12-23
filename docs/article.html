@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The code was right. Its promise was false.</title>
+<meta name="description" content="I asked three small models for code with a machine-checked proof. 33 of 180 answers pass every test, and none is proved. The best model was undone by its own helper functions.">
+<meta name="author" content="Eric Catalano">
+<link rel="canonical" href="https://ericfinland.github.io/rattle-llm-eval/article.html">
+<meta property="og:type" content="article"><meta property="og:title" content="The code was right. Its promise was false.">
+<meta property="og:description" content="33 of 180 answers pass every test, and none is proved. What small models get wrong when they have to prove their code.">
+<meta property="og:url" content="https://ericfinland.github.io/rattle-llm-eval/article.html"><meta property="og:image" content="https://ericfinland.github.io/rattle-llm-eval/art/social.png"><meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"The code was right. Its promise was false.","description":"What small models get wrong when they have to prove their code in Rattle.","datePublished":"2026-12-22","author":{"@type":"Person","name":"Eric Catalano","url":"https://github.com/EricFinland"},"image":"https://ericfinland.github.io/rattle-llm-eval/art/social.png","url":"https://ericfinland.github.io/rattle-llm-eval/article.html"}</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light dark;--field:light-dark(#ffcb3d,#2a1f57);--bg:light-dark(#fff,#1b1830);--ink:light-dark(#22183a,#f4effc);--soft:light-dark(#5d5470,#b9b0cf);--line:light-dark(#ddd8e6,#3b3558);--mark:light-dark(#c22860,#ff9ebc)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 Rubik,system-ui,sans-serif;overflow-x:clip}
+header,main,footer{padding-inline:max(5vw,16px)}header>*,main>*,footer>*{max-width:680px;margin-inline:auto}
+header{background:var(--field);padding-block:clamp(28px,6vw,72px)}footer{border-top:1px solid var(--line);padding-block:32px 56px}main{padding-block:12px 48px}
+h1,h2{line-height:1.08;font-weight:800;text-wrap:balance}h1{font-size:clamp(36px,7vw,60px);margin-block:18px 0}h2{font-size:clamp(25px,4vw,32px);margin-block:48px 0}
+p,li{margin-block:16px 0}a{color:inherit}header p{font-size:19px}.by{font-size:16px;color:var(--soft)}header .by{color:inherit}
+pre,code{font-family:"JetBrains Mono",ui-monospace,monospace;font-variant-ligatures:none}code{font-size:.88em;overflow-wrap:anywhere}
+pre{margin-block:22px 0;background:#22183a;color:#f4effc;border-radius:12px;padding:16px 18px;font-size:15px;line-height:1.6;overflow-x:auto}pre b{color:#ffcb3d;font-weight:600}
+figure{margin-block:30px 0;max-width:1000px}figure img{width:100%;height:auto;display:block}figcaption{font-size:15px;color:var(--soft);margin-top:10px}
+.scroll{overflow-x:auto;margin-top:22px}table{border-collapse:collapse;width:100%;font-size:16px}th,td{text-align:left;padding:9px 14px 9px 0;border-bottom:1px solid var(--line);vertical-align:top}
+:focus-visible{outline:3px solid var(--mark);outline-offset:2px}
+</style>
+</head>
+<body>
+<header>
+<p class="by"><a href="./">Spot the broken program</a></p>
+<h1>The code was right. Its promise was false.</h1>
+<p>I asked three small models for code with a proof that it's correct. 33 of 180 answers pass every test. None is proved.</p>
+<p class="by">Eric Catalano, December 22, 2026</p>
+</header>
+<main>
+<p>The task is the first one in my benchmark: find the number halfway between <code>a</code> and <code>b</code>, rounded down, without overflowing. glm-4.7-flash, the best of the three models, wrote this:</p>
+<pre>let sum = a as u64 + b as u64;
+let half = div_floor(sum, 2);
+half as u32</pre>
+<p>That's correct. It passes every test I have. But the language here is <a href="https://github.com/anthropics/rattle">Rattle</a>, which came out on December 17. It looks like Rust, and its compiler refuses a program until its promises are proved. <code>div_floor</code> is a helper that the model wrote, so it needs a promise too. This is the one it got:</p>
+<pre>fn div_floor(x: u64, y: u64) -> u64
+    requires { y > 0 }
+    ensures { <b>result * y + (result % y) = x</b> }
+{
+    x / y
+}</pre>
+<p>Rattle stops at the <code>=</code>, since a contract says equal with <code>≡</code>. But fix the sign, and the promise is still false. Divide 2 by 2. The result is 1, and the promise says that 1 × 2 plus the remainder of 1 divided by 2, which is 3, equals 2.</p>
+<p>The remainder should be of <code>x</code>, not of <code>result</code>. No test of <code>midpoint</code> would ever show that, because the code is fine. Only the claim about it is wrong. The model got the error back twice, and sent the same promise both times.</p>
+
+<h2>What I measured</h2>
+<p>There are 20 tasks, from <code>midpoint</code> up to finding the largest sum in a list. Each has a signature and a contract. The model writes the body and the proof, and gets three tries with Rattle's own error message in between. Then I run 20,000 tests on the code as well, which the model doesn't see. An answer that passes them all and still isn't proved falls into what I call the verification gap.</p>
+<figure><img src="art/results.svg" width="1242" height="672" alt="A dot for each of 180 final answers, by model and task. 33 are teal, which means that they pass every test but aren't proved. None is yellow, for proved."><figcaption>One dot is one final answer. Each model got every task three times.</figcaption></figure>
+<div class="scroll"><table><thead><tr><th>Model</th><th>Passes tests, asked for code only</th><th>Passes tests, asked for code and proof</th><th>Proved</th></tr></thead><tbody>
+<tr><td>glm-4.7-flash</td><td>34 of 60</td><td>13 of 60</td><td>0</td></tr>
+<tr><td>llama3</td><td>26 of 60</td><td>9 of 60</td><td>0</td></tr>
+<tr><td>qwen2.5vl</td><td>16 of 60</td><td>11 of 60</td><td>0</td></tr>
+</tbody></table></div>
+<p>The zeros are no surprise. These are free models that run on my laptop, they were trained before Rattle existed, and I didn't give them its documents. The interesting part is how they fail. (The two middle columns can't be compared directly. With code only, a model is told which input went wrong.)</p>
+
+<h2>The best coder failed on its own helpers</h2>
+<p>glm-4.7-flash likes to split code into small functions. That's good style in most languages. In Rattle, each function you add is one more thing to make a true promise about.</p>
+<p>All 13 of its good answers have helpers. In 10 of them, Rattle refuses a contract that the model wrote for one. Some are in the wrong notation, some say nothing at all, like <code>requires { true }</code>, and some would be false even if Rattle could read them.</p>
+
+<h2>Two languages in one file</h2>
+<p>A Rattle program looks like Rust. Its contracts and proofs are in AnTT, a proof assistant with its own notation. The models had to read both, and they mixed them up in every direction. qwen2.5vl wrote <code>let mut max_sum = pos 0;</code>, which is proof notation in a program. llama3 wrote <code>requires { low &lt;= high }</code>, which is program notation in a contract.</p>
+<p>I sorted all 540 failed tries by their first error. When AnTT ended up in the program, which happened 160 times, not one of Rattle's messages hinted at it. They say things like <code>expected another token</code>. In proof files, more than half of the messages do explain what to write. The full table is in <a href="https://github.com/EricFinland/rattle-llm-eval/blob/main/docs/MISTAKES.md">What models get wrong in Rattle</a>. If you work on tools for Rattle, that's the page for you.</p>
+
+<h2>My benchmark was wrong, twice</h2>
+<p>A score of zero is easy to believe when you expect it. Mine hid two bugs.</p>
+<p>First, one model kept copying a line of my instructions into its answer, and I compiled that line as if it were code. That happened in 127 of 180 tries. Later, my cheat detector refused honest answers, because a contract that said <code>specs.sum</code> looked like a call to the library's <code>sum</code>. I fixed both and ran the affected answers again. The score was 0 before and 0 after, so the number never would have told me. I only found them by reading the failures.</p>
+
+<h2>What this doesn't show</h2>
+<ul>
+<li>How strong models do. I haven't run any, and I'd expect them to do better.</li>
+<li>How any model does with Rattle's documents in front of it.</li>
+<li>glm-4.7-flash at its best. I turned its reasoning mode off to keep the runs short.</li>
+<li>Small differences. There are 20 tasks and three samples of each.</li>
+</ul>
+
+<h2>Try it</h2>
+<p>I turned the broken versions of my own solutions into <a href="./">a daily game</a>. You get five short programs, and about half of them break their promise. It's harder than it sounds.</p>
+<p>If you can run a stronger model, <a href="https://github.com/EricFinland/rattle-llm-eval/blob/main/CONTRIBUTING.md">add its results</a>. I'd love to see the first yellow dot.</p>
+</main>
+<footer><p class="by">Everything is on <a href="https://github.com/EricFinland/rattle-llm-eval">GitHub</a>: the tasks, every reply, every error, and <a href="https://github.com/EricFinland/rattle-llm-eval/blob/main/NOTES.md">my notes</a>. <a href="data/tries.csv">All 970 tries as one CSV file.</a> This project isn't affiliated with Rattle or Anthropic.</p></footer>
+</body>
+</html>
