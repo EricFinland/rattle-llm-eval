@@ -123,24 +123,26 @@ RATTLE_DIR=~/rattle python3 -m rattle_eval contracts
 
 ## Pilot
 
-Two small free models, on a laptop. Each got every task three times on each track, with up to three tries each time and none of Rattle's documents. They are far weaker than the models this benchmark is for, and Rattle was released after they were trained.
+Three free models, on a laptop. Each got every task three times on each track, with up to three tries each time and none of Rattle's documents. They are far weaker than the models this benchmark is for, and Rattle was released after they were trained. glm-4.7-flash ran with its reasoning mode off, to keep the runs short, so it isn't at its best here.
 
-| Final answers, of 60 | llama3 8B | qwen2.5vl 7B |
-|---|---|---|
-| Asked for code only: pass the tests | [26](../results/runs/llama3-code/summary.md) | [16](../results/runs/qwen2.5vl-7b-code/summary.md) |
-| Asked for code and proof: pass the tests | [10](../results/runs/llama3-proof/summary.md) | [11](../results/runs/qwen2.5vl-7b-proof/summary.md) |
-| Asked for code and proof: **proved by Rattle** | **0** | **0** |
+| Final answers, of 60 | llama3 8B | qwen2.5vl 7B | glm-4.7-flash 30B |
+|---|---|---|---|
+| Asked for code only: pass the tests | [26](../results/runs/llama3-code/summary.md) | [16](../results/runs/qwen2.5vl-7b-code/summary.md) | [34](../results/runs/glm-4.7-flash-code/summary.md) |
+| Asked for code and proof: pass the tests | [9](../results/runs/llama3-proof/summary.md) | [11](../results/runs/qwen2.5vl-7b-proof/summary.md) | [13](../results/runs/glm-4.7-flash-proof/summary.md) |
+| Asked for code and proof: **proved by Rattle** | **0** | **0** | **0** |
 
-On the first try, both got 11 of 60 with code only. Asked for a proof as well, they got 7 and 8. The final numbers of the two tracks can't be compared directly: with code only, a model is told which input fails, and with proofs it sees only what Rattle says.
+On the first try with code only, llama3 and qwen2.5vl got 11 of 60 and glm-4.7-flash got 24. Asked for a proof as well, they got 7, 8 and 8. The final numbers of the two tracks can't be compared directly: with code only, a model is told which input fails, and with proofs it sees only what Rattle says.
 
 **Was the code unprovable, or did the proof files get in the way?** `rescue` keeps a model's code and puts Rattle's one-line default in place of its proof files. This changes no score.
 
-| The 21 final answers that pass the tests | Answers |
+| The 33 final answers that pass the tests | Answers |
 |---|---|
 | Proved with the default line | 3 |
 | Proved with it, once helper functions that the code never calls are removed | 2 |
-| Still not proved | 16 |
+| Still not proved | 28 |
 
-All five are `clamp` or `get_or_default`, the tasks with neither a loop nor arithmetic. Of the other 16, 15 are for tasks whose code loops, which need an invariant that no default can supply. No model wrote one.
+All five are `clamp` or `get_or_default`, the tasks with neither a loop nor arithmetic. None is from glm-4.7-flash: in 10 of its 13, Rattle refuses the contract of a helper function, which `rescue` leaves alone unless nothing calls it. Of the other 28, 23 are for tasks whose code loops, which need an invariant that no default can supply. No model wrote one.
+
+[What models get wrong](MISTAKES.md) sorts every failed try.
 
 With 60 runs over only 20 tasks, small differences mean little.

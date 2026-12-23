@@ -14,9 +14,9 @@ Tests try some inputs. A proof covers all of them.
 
 [Rattle](https://github.com/anthropics/rattle) is a Rust-like language, out since December 17, 2026, whose compiler refuses code until its contract is proved. This benchmark gives a model a signature and a contract, and asks for the code and the proof. Then it measures the **verification gap**: answers that pass every test, but aren't proved.
 
-![Each dot is one final answer. 21 of 120 pass every test, and none is proved.](docs/art/results.svg)
+![Each dot is one final answer. 33 of 180 pass every test, and none is proved.](docs/art/results.svg)
 
-These are two small free models that never saw Rattle's documents, so nobody expected proofs. What's worth a look is why the 21 fell short. [Yours can be next](CONTRIBUTING.md).
+These are three free models that run on a laptop and never saw Rattle's documents, so nobody expected proofs. What's worth a look is why the 33 fell short. [Yours can be next](CONTRIBUTING.md).
 
 ## A bug that moves
 
@@ -43,8 +43,10 @@ Five small programs a day, the same ones for everybody. In about half of them, o
 <!-- runs: written by `python -m rattle_eval site` -->
 | Model | Asked for | Rattle's documents | Pass the tests, first try | Pass the tests, final | Proved |
 |---|---|---|---|---|---|
+| [`glm-4.7-flash@no-think`](results/runs/glm-4.7-flash-proof/summary.md) | code and proof | none | 8 of 60 | 13 of 60 | **0 of 60** |
 | [`qwen2.5vl:7b`](results/runs/qwen2.5vl-7b-proof/summary.md) | code and proof | none | 8 of 60 | 11 of 60 | **0 of 60** |
-| [`llama3`](results/runs/llama3-proof/summary.md) | code and proof | none | 7 of 60 | 10 of 60 | **0 of 60** |
+| [`llama3`](results/runs/llama3-proof/summary.md) | code and proof | none | 7 of 60 | 9 of 60 | **0 of 60** |
+| [`glm-4.7-flash@no-think`](results/runs/glm-4.7-flash-code/summary.md) | code only | none | 24 of 60 | 34 of 60 | not asked |
 | [`llama3`](results/runs/llama3-code/summary.md) | code only | none | 11 of 60 | 26 of 60 | not asked |
 | [`qwen2.5vl:7b`](results/runs/qwen2.5vl-7b-code/summary.md) | code only | none | 11 of 60 | 16 of 60 | not asked |
 <!-- end of runs -->
@@ -53,8 +55,10 @@ Each run is 20 tasks, three samples of each, and up to three tries for a sample.
 
 What the first runs show:
 
-- **Loops are the wall.** A proof about a loop needs an invariant, which says what is true each time around. No model wrote a working one in 360 tries. Of the 16 good answers that stayed unproved whatever I did, 15 were for tasks with a loop.
-- **Five of the 21 were nearly there.** Rattle accepts them once its one-line default replaces the model's proof files. For two, a helper that nobody calls has to go as well. This changes no score.
+- **The best coder tripped over its own helpers.** glm-4.7-flash passes the most tests by far with code only. All 13 of its good answers with proofs split the code into helper functions, and in 10 of them Rattle refuses a contract that the model wrote for one.
+- **Models mix up Rattle's two languages.** Programs look like Rust, and contracts and proofs don't. [What models get wrong](docs/MISTAKES.md) sorts all 540 failed tries, with examples.
+- **Loops are the next wall.** A proof about a loop needs an invariant, which says what is true each time around. No model wrote a working one. Of the 28 good answers that stayed unproved whatever I did, 23 were for tasks with a loop.
+- **Five of the 33 were nearly there.** Rattle accepts them once its one-line default replaces the model's proof files. For two, a helper that nobody calls has to go as well. This changes no score.
 - **A score of zero can hide a bug in the benchmark.** Mine once compiled its own instructions as if a model had written them. The score was 0 before the fix and 0 after it, so only reading the failures showed it.
 
 Your model isn't here? [Add it](CONTRIBUTING.md). Local models are free to run, and a run on tests alone needs only Python and `rustc`.

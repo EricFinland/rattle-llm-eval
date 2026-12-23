@@ -85,7 +85,18 @@ llama3 (8B) and qwen2.5vl (7B) ran on the proof track, each with every task thre
 - **Reasoning decides the bill, and nobody knows it in advance.** `cost` gives a range for a run on a paid model, and its two ends are about 17 times apart. Almost all of that is how much the model writes. One easy and one hard task would settle most of it.
 - **Saved runs can be checked without the model.** `regrade` grades every reply again. On all four runs, 665 tries, no verdict changed, and the 360 proof tries went through Rattle again.
 - **My cheat detector refused honest answers.** It forbids `.sum`, since the library's `sum` solves the task. But a contract may say `specs.sum`, which is my own definition. Such an answer was never tested, and the model was told that it had cheated. It hit 12 tries of 6 samples, all in runs that ask for proofs. The check `regrade` couldn't see it, because it uses the same detector. I found it by reading the failures of a new model. Those samples, and one more whose feedback was half wrong, were run again from the start.
-- **A model can copy the question into its answer.** glm-4.7-flash often pastes the task's definitions into its helper code. They are written in AnTT, so Rattle stops at the first line, with `expected another token`. In all 12 samples where it did this, it did it on all three tries.
+- **After that fix, llama3 has one good answer fewer.** The rerun gives 9 of 60 where the first run gave 10. The numbers further up are from before.
+
+### A bigger model
+
+glm-4.7-flash (30B) ran on both tracks. I turned its reasoning mode off to keep the runs short, so this isn't the model at its best.
+
+- **Better code, same zero.** With code only it passes 34 of 60, the best so far. With proofs it passes 13, and Rattle proves none.
+- **On the first try, asking for proofs cost it two thirds of its good answers.** 24 of 60 with code only, 8 of 60 with proofs. For the small models it was 11 to 7 and 11 to 8.
+- **Its own helpers sank it.** All 13 good answers have helper functions. In 10 of them, Rattle refuses a contract that the model wrote for one, such as `requires { true }` or `ensures { res == a && res == b }`. So swapping in the default proof rescues none.
+- **It copied the question into its answer.** It often pastes the task's definitions into its helper code. They are written in AnTT, so Rattle stops at the first line, with `expected another token`. In all 20 samples where it did this, it did it on all three tries.
+- **It asked to be trusted.** In 2 samples it marked its own helpers `#[trusted]`, a way to skip a proof in some other verifiers. The guard refused it.
+- **It gets stuck.** 57 of its 120 retries are the same reply as before, word for word.
 
 ## Open
 
