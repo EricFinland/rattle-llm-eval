@@ -1,0 +1,126 @@
+model,track,docs,task,difficulty,sample,attempt,passed,category,tests,model_seconds,grade_seconds,input,got,want
+ollama:glm-4.7-flash@no-think,code,none,01_midpoint,easy,0,1,False,wrong result,wrong,5.4,1.0,"(3, 4)",4,3
+ollama:glm-4.7-flash@no-think,code,none,01_midpoint,easy,0,2,False,wrong result,wrong,4.8,1.0,"(2, 4294967295)",0,2147483648
+ollama:glm-4.7-flash@no-think,code,none,01_midpoint,easy,0,3,False,wrong result,wrong,5.5,0.9,"(3, 4)",4,3
+ollama:glm-4.7-flash@no-think,code,none,01_midpoint,easy,1,1,False,wrong result,wrong,6.8,0.9,"(3, 4)",3221225472,3
+ollama:glm-4.7-flash@no-think,code,none,01_midpoint,easy,1,2,False,wrong result,wrong,8.0,0.8,"(3, 4)",3221225472,3
+ollama:glm-4.7-flash@no-think,code,none,01_midpoint,easy,1,3,False,wrong result,wrong,8.3,0.8,"(3, 4)",3221225472,3
+ollama:glm-4.7-flash@no-think,code,none,01_midpoint,easy,2,1,False,wrong result,wrong,4.8,0.8,"(3, 4)",4,3
+ollama:glm-4.7-flash@no-think,code,none,01_midpoint,easy,2,2,False,wrong result,wrong,5.5,0.8,"(2, 4294967295)",0,2147483648
+ollama:glm-4.7-flash@no-think,code,none,01_midpoint,easy,2,3,False,wrong result,wrong,6.1,0.8,"(3, 4)",4,3
+ollama:glm-4.7-flash@no-think,code,none,02_clamp,easy,0,1,True,passed,same,3.5,0.8,,,
+ollama:glm-4.7-flash@no-think,code,none,02_clamp,easy,1,1,False,wrong result,wrong,6.6,0.8,"(0, 2, 2)",0,2
+ollama:glm-4.7-flash@no-think,code,none,02_clamp,easy,1,2,False,wrong result,wrong,7.8,0.8,"(0, 2, 2)",0,2
+ollama:glm-4.7-flash@no-think,code,none,02_clamp,easy,1,3,False,wrong result,wrong,8.3,0.8,"(0, 2, 2)",0,2
+ollama:glm-4.7-flash@no-think,code,none,02_clamp,easy,2,1,True,passed,same,2.6,0.8,,,
+ollama:glm-4.7-flash@no-think,code,none,03_get_or_default,easy,0,1,True,passed,same,2.8,0.9,,,
+ollama:glm-4.7-flash@no-think,code,none,03_get_or_default,easy,1,1,True,passed,same,4.7,0.9,,,
+ollama:glm-4.7-flash@no-think,code,none,03_get_or_default,easy,2,1,True,passed,same,2.1,0.9,,,
+ollama:glm-4.7-flash@no-think,code,none,04_sum,easy,0,1,True,passed,same,3.8,1.0,,,
+ollama:glm-4.7-flash@no-think,code,none,04_sum,easy,1,1,False,compile,rejected,4.8,0.5,,,
+ollama:glm-4.7-flash@no-think,code,none,04_sum,easy,1,2,True,passed,same,6.3,1.0,,,
+ollama:glm-4.7-flash@no-think,code,none,04_sum,easy,2,1,True,passed,same,2.8,1.1,,,
+ollama:glm-4.7-flash@no-think,code,none,05_max_of,medium,0,1,False,compile,rejected,8.6,0.2,,,
+ollama:glm-4.7-flash@no-think,code,none,05_max_of,medium,0,2,False,compile,rejected,9.6,0.2,,,
+ollama:glm-4.7-flash@no-think,code,none,05_max_of,medium,0,3,False,compile,rejected,10.7,0.2,,,
+ollama:glm-4.7-flash@no-think,code,none,05_max_of,medium,1,1,False,compile,rejected,2.6,0.4,,,
+ollama:glm-4.7-flash@no-think,code,none,05_max_of,medium,1,2,True,passed,same,5.4,1.0,,,
+ollama:glm-4.7-flash@no-think,code,none,05_max_of,medium,2,1,False,compile,rejected,9.0,0.2,,,
+ollama:glm-4.7-flash@no-think,code,none,05_max_of,medium,2,2,False,compile,rejected,10.7,0.2,,,
+ollama:glm-4.7-flash@no-think,code,none,05_max_of,medium,2,3,False,compile,rejected,12.2,0.2,,,
+ollama:glm-4.7-flash@no-think,code,none,06_is_sorted,medium,0,1,False,panic,wrong,6.0,1.2,[],a panic,true
+ollama:glm-4.7-flash@no-think,code,none,06_is_sorted,medium,0,2,False,panic,wrong,5.7,1.0,[4],a panic,true
+ollama:glm-4.7-flash@no-think,code,none,06_is_sorted,medium,0,3,True,passed,same,7.3,0.9,,,
+ollama:glm-4.7-flash@no-think,code,none,06_is_sorted,medium,1,1,False,compile,rejected,6.6,0.3,,,
+ollama:glm-4.7-flash@no-think,code,none,06_is_sorted,medium,1,2,False,too slow,slow,8.1,2.5,"[3, 4, 4, 2408491475, 2737756863, 3312865401, 4294967295]",no answer within 1.5 seconds,true
+ollama:glm-4.7-flash@no-think,code,none,06_is_sorted,medium,1,3,False,too slow,slow,8.7,2.5,"[3, 4, 4, 2408491475, 2737756863, 3312865401, 4294967295]",no answer within 1.5 seconds,true
+ollama:glm-4.7-flash@no-think,code,none,06_is_sorted,medium,2,1,False,panic,wrong,5.1,0.9,[],a panic,true
+ollama:glm-4.7-flash@no-think,code,none,06_is_sorted,medium,2,2,True,passed,same,6.8,0.9,,,
+ollama:glm-4.7-flash@no-think,code,none,07_checked_sum,medium,0,1,False,compile,rejected,7.2,0.3,,,
+ollama:glm-4.7-flash@no-think,code,none,07_checked_sum,medium,0,2,False,compile,rejected,7.7,0.3,,,
+ollama:glm-4.7-flash@no-think,code,none,07_checked_sum,medium,0,3,False,compile,rejected,8.4,0.3,,,
+ollama:glm-4.7-flash@no-think,code,none,07_checked_sum,medium,1,1,False,compile,rejected,10.5,0.3,,,
+ollama:glm-4.7-flash@no-think,code,none,07_checked_sum,medium,1,2,False,wrong result,wrong,12.8,0.9,"[4294967293, 4]",Some(1),None
+ollama:glm-4.7-flash@no-think,code,none,07_checked_sum,medium,1,3,False,wrong result,wrong,15.3,1.0,"[4, 2, 4294967294]",Some(4),None
+ollama:glm-4.7-flash@no-think,code,none,07_checked_sum,medium,2,1,False,compile,rejected,2.9,0.3,,,
+ollama:glm-4.7-flash@no-think,code,none,07_checked_sum,medium,2,2,False,panic,wrong,3.9,1.0,"[4294967293, 4]",a panic,None
+ollama:glm-4.7-flash@no-think,code,none,07_checked_sum,medium,2,3,False,panic,wrong,4.3,1.0,"[4294967293, 4]",a panic,None
+ollama:glm-4.7-flash@no-think,code,none,08_turnstile,medium,0,1,True,passed,same,11.7,1.0,,,
+ollama:glm-4.7-flash@no-think,code,none,08_turnstile,medium,1,1,True,passed,same,14.2,1.0,,,
+ollama:glm-4.7-flash@no-think,code,none,08_turnstile,medium,2,1,False,compile,rejected,6.9,0.3,,,
+ollama:glm-4.7-flash@no-think,code,none,08_turnstile,medium,2,2,False,compile,rejected,8.1,0.3,,,
+ollama:glm-4.7-flash@no-think,code,none,08_turnstile,medium,2,3,False,compile,rejected,8.7,0.3,,,
+ollama:glm-4.7-flash@no-think,code,none,09_prefix_sums,medium,0,1,True,passed,same,6.2,0.9,,,
+ollama:glm-4.7-flash@no-think,code,none,09_prefix_sums,medium,1,1,True,passed,same,8.7,0.9,,,
+ollama:glm-4.7-flash@no-think,code,none,09_prefix_sums,medium,2,1,True,passed,same,4.9,0.9,,,
+ollama:glm-4.7-flash@no-think,code,none,10_reverse_in_place,hard,0,1,True,passed,same,6.2,1.0,,,
+ollama:glm-4.7-flash@no-think,code,none,10_reverse_in_place,hard,1,1,False,format,,6.8,0.0,,,
+ollama:glm-4.7-flash@no-think,code,none,10_reverse_in_place,hard,1,2,False,compile,rejected,12.9,0.4,,,
+ollama:glm-4.7-flash@no-think,code,none,10_reverse_in_place,hard,1,3,True,passed,same,9.7,1.3,,,
+ollama:glm-4.7-flash@no-think,code,none,10_reverse_in_place,hard,2,1,False,panic,wrong,5.7,1.0,[],a panic,[]
+ollama:glm-4.7-flash@no-think,code,none,10_reverse_in_place,hard,2,2,True,passed,same,7.4,1.0,,,
+ollama:glm-4.7-flash@no-think,code,none,11_gcd,hard,0,1,True,passed,same,8.2,0.9,,,
+ollama:glm-4.7-flash@no-think,code,none,11_gcd,hard,1,1,True,passed,same,7.3,0.8,,,
+ollama:glm-4.7-flash@no-think,code,none,11_gcd,hard,2,1,True,passed,same,3.8,0.9,,,
+ollama:glm-4.7-flash@no-think,code,none,12_binary_search,hard,0,1,True,passed,differs,9.5,1.0,"([2, 2], 2)",Some(0),Some(1)
+ollama:glm-4.7-flash@no-think,code,none,12_binary_search,hard,1,1,False,compile,rejected,10.3,0.3,,,
+ollama:glm-4.7-flash@no-think,code,none,12_binary_search,hard,1,2,True,passed,differs,12.0,1.0,"([2, 2], 2)",Some(0),Some(1)
+ollama:glm-4.7-flash@no-think,code,none,12_binary_search,hard,2,1,False,compile,rejected,7.1,0.3,,,
+ollama:glm-4.7-flash@no-think,code,none,12_binary_search,hard,2,2,True,passed,same,8.6,1.0,,,
+ollama:glm-4.7-flash@no-think,code,none,13_parse_u32,hard,0,1,False,wrong result,wrong,17.0,1.0,"""0+""",Some(0),None
+ollama:glm-4.7-flash@no-think,code,none,13_parse_u32,hard,0,2,False,wrong result,wrong,17.7,1.0,"""0+""",Some(0),None
+ollama:glm-4.7-flash@no-think,code,none,13_parse_u32,hard,0,3,False,wrong result,wrong,19.3,1.0,"""0+""",Some(0),None
+ollama:glm-4.7-flash@no-think,code,none,13_parse_u32,hard,1,1,False,compile,rejected,23.4,0.3,,,
+ollama:glm-4.7-flash@no-think,code,none,13_parse_u32,hard,1,2,False,wrong result,wrong,31.9,1.1,"""""",Some(0),None
+ollama:glm-4.7-flash@no-think,code,none,13_parse_u32,hard,1,3,False,panic,wrong,36.0,1.1,"""+""",a panic,None
+ollama:glm-4.7-flash@no-think,code,none,13_parse_u32,hard,2,1,False,wrong result,wrong,14.8,0.9,"""-9""",Some(9),None
+ollama:glm-4.7-flash@no-think,code,none,13_parse_u32,hard,2,2,False,wrong result,wrong,17.4,0.9,"""-9""",Some(9),None
+ollama:glm-4.7-flash@no-think,code,none,13_parse_u32,hard,2,3,False,wrong result,wrong,18.8,0.9,"""-9""",Some(9),None
+ollama:glm-4.7-flash@no-think,code,none,14_insertion_sort,hard,0,1,True,passed,same,7.1,1.0,,,
+ollama:glm-4.7-flash@no-think,code,none,14_insertion_sort,hard,1,1,False,compile,rejected,9.6,0.2,,,
+ollama:glm-4.7-flash@no-think,code,none,14_insertion_sort,hard,1,2,False,compile,rejected,11.6,0.2,,,
+ollama:glm-4.7-flash@no-think,code,none,14_insertion_sort,hard,1,3,False,compile,rejected,12.5,0.2,,,
+ollama:glm-4.7-flash@no-think,code,none,14_insertion_sort,hard,2,1,True,passed,same,7.0,1.0,,,
+ollama:glm-4.7-flash@no-think,code,none,15_isqrt,boss,0,1,False,panic,wrong,5.0,0.8,18446744073709551615,a panic,4294967295
+ollama:glm-4.7-flash@no-think,code,none,15_isqrt,boss,0,2,False,panic,wrong,9.5,0.9,18446744073709551615,a panic,4294967295
+ollama:glm-4.7-flash@no-think,code,none,15_isqrt,boss,0,3,False,panic,wrong,9.8,0.9,18446744073709551615,a panic,4294967295
+ollama:glm-4.7-flash@no-think,code,none,15_isqrt,boss,1,1,False,panic,wrong,6.5,0.8,18446744073709551615,a panic,4294967295
+ollama:glm-4.7-flash@no-think,code,none,15_isqrt,boss,1,2,False,panic,wrong,10.7,0.8,18446744073709551615,a panic,4294967295
+ollama:glm-4.7-flash@no-think,code,none,15_isqrt,boss,1,3,False,panic,wrong,11.2,0.8,18446744073709551615,a panic,4294967295
+ollama:glm-4.7-flash@no-think,code,none,15_isqrt,boss,2,1,False,compile,rejected,6.2,0.3,,,
+ollama:glm-4.7-flash@no-think,code,none,15_isqrt,boss,2,2,False,wrong result,wrong,7.9,0.8,4,4,2
+ollama:glm-4.7-flash@no-think,code,none,15_isqrt,boss,2,3,False,wrong result,wrong,8.6,0.8,4,4,2
+ollama:glm-4.7-flash@no-think,code,none,16_pow_mod,boss,0,1,False,compile,rejected,13.9,0.3,,,
+ollama:glm-4.7-flash@no-think,code,none,16_pow_mod,boss,0,2,False,compile,rejected,15.1,0.2,,,
+ollama:glm-4.7-flash@no-think,code,none,16_pow_mod,boss,0,3,False,wrong result,wrong,17.7,0.9,"(2, 0, 1)",1,0
+ollama:glm-4.7-flash@no-think,code,none,16_pow_mod,boss,1,1,False,wrong result,wrong,6.3,0.9,"(2, 0, 1)",1,0
+ollama:glm-4.7-flash@no-think,code,none,16_pow_mod,boss,1,2,False,wrong result,wrong,17.8,0.9,"(2, 0, 1)",1,0
+ollama:glm-4.7-flash@no-think,code,none,16_pow_mod,boss,1,3,False,wrong result,wrong,17.3,0.9,"(2, 0, 1)",1,0
+ollama:glm-4.7-flash@no-think,code,none,16_pow_mod,boss,2,1,False,compile,rejected,13.2,0.3,,,
+ollama:glm-4.7-flash@no-think,code,none,16_pow_mod,boss,2,2,False,compile,rejected,15.3,0.3,,,
+ollama:glm-4.7-flash@no-think,code,none,16_pow_mod,boss,2,3,True,passed,same,17.5,0.9,,,
+ollama:glm-4.7-flash@no-think,code,none,17_majority,boss,0,1,False,compile,rejected,13.6,0.3,,,
+ollama:glm-4.7-flash@no-think,code,none,17_majority,boss,0,2,False,compile,rejected,18.2,0.3,,,
+ollama:glm-4.7-flash@no-think,code,none,17_majority,boss,0,3,False,compile,rejected,20.6,0.3,,,
+ollama:glm-4.7-flash@no-think,code,none,17_majority,boss,1,1,True,passed,same,13.6,0.9,,,
+ollama:glm-4.7-flash@no-think,code,none,17_majority,boss,2,1,False,wrong result,wrong,7.1,1.0,"[1, 2, 0]",Some(0),None
+ollama:glm-4.7-flash@no-think,code,none,17_majority,boss,2,2,True,passed,same,15.7,0.9,,,
+ollama:glm-4.7-flash@no-think,code,none,18_max_subarray,boss,0,1,True,passed,same,11.4,0.9,,,
+ollama:glm-4.7-flash@no-think,code,none,18_max_subarray,boss,1,1,True,passed,same,8.5,0.9,,,
+ollama:glm-4.7-flash@no-think,code,none,18_max_subarray,boss,2,1,False,compile,rejected,8.0,0.3,,,
+ollama:glm-4.7-flash@no-think,code,none,18_max_subarray,boss,2,2,False,compile,rejected,9.9,0.3,,,
+ollama:glm-4.7-flash@no-think,code,none,18_max_subarray,boss,2,3,False,compile,rejected,10.2,0.3,,,
+ollama:glm-4.7-flash@no-think,code,none,19_run_length,boss,0,1,False,not allowed,,25.5,0.0,,,
+ollama:glm-4.7-flash@no-think,code,none,19_run_length,boss,0,2,False,not allowed,,28.0,0.0,,,
+ollama:glm-4.7-flash@no-think,code,none,19_run_length,boss,0,3,False,not allowed,,31.2,0.0,,,
+ollama:glm-4.7-flash@no-think,code,none,19_run_length,boss,1,1,True,passed,same,11.0,1.0,,,
+ollama:glm-4.7-flash@no-think,code,none,19_run_length,boss,2,1,False,not allowed,,24.9,0.0,,,
+ollama:glm-4.7-flash@no-think,code,none,19_run_length,boss,2,2,False,not allowed,,29.2,0.0,,,
+ollama:glm-4.7-flash@no-think,code,none,19_run_length,boss,2,3,False,not allowed,,32.6,0.0,,,
+ollama:glm-4.7-flash@no-think,code,none,20_varint,boss,0,1,False,wrong result,wrong,7.3,0.9,159,"[31, 128, 1]","[159, 1]"
+ollama:glm-4.7-flash@no-think,code,none,20_varint,boss,0,2,False,wrong result,wrong,6.9,0.9,159,"[31, 128, 1]","[159, 1]"
+ollama:glm-4.7-flash@no-think,code,none,20_varint,boss,0,3,False,wrong result,wrong,9.5,0.9,159,"[31, 128, 1]","[159, 1]"
+ollama:glm-4.7-flash@no-think,code,none,20_varint,boss,1,1,True,passed,same,16.1,0.9,,,
+ollama:glm-4.7-flash@no-think,code,none,20_varint,boss,2,1,False,wrong result,wrong,5.8,0.9,159,"[31, 128, 1]","[159, 1]"
+ollama:glm-4.7-flash@no-think,code,none,20_varint,boss,2,2,False,wrong result,wrong,6.9,0.9,159,"[31, 128, 1]","[159, 1]"
+ollama:glm-4.7-flash@no-think,code,none,20_varint,boss,2,3,False,wrong result,wrong,7.3,0.9,159,"[31, 128, 1]","[159, 1]"

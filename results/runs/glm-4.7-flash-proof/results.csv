@@ -1,0 +1,181 @@
+model,track,docs,task,difficulty,sample,attempt,passed,category,tests,model_seconds,grade_seconds,input,got,want
+ollama:glm-4.7-flash@no-think,proof,none,01_midpoint,easy,0,1,False,type,wrong,34.7,7.1,"(2, 4294967295)",a panic,2147483648
+ollama:glm-4.7-flash@no-think,proof,none,01_midpoint,easy,0,2,False,type,wrong,44.5,6.6,"(2, 4294967295)",a panic,2147483648
+ollama:glm-4.7-flash@no-think,proof,none,01_midpoint,easy,0,3,False,proof error,wrong,55.7,6.8,"(2, 4294967295)",a panic,2147483648
+ollama:glm-4.7-flash@no-think,proof,none,01_midpoint,easy,1,1,False,syntax,same,38.1,6.1,,,
+ollama:glm-4.7-flash@no-think,proof,none,01_midpoint,easy,1,2,False,syntax,same,46.5,6.3,,,
+ollama:glm-4.7-flash@no-think,proof,none,01_midpoint,easy,1,3,False,syntax,same,54.9,10.4,,,
+ollama:glm-4.7-flash@no-think,proof,none,01_midpoint,easy,2,1,False,type,rejected,132.4,1.6,,,
+ollama:glm-4.7-flash@no-think,proof,none,01_midpoint,easy,2,2,False,type,wrong,16.5,4.0,"(2, 4294967295)",a panic,2147483648
+ollama:glm-4.7-flash@no-think,proof,none,01_midpoint,easy,2,3,False,type,wrong,18.6,4.0,"(2, 4294967295)",a panic,2147483648
+ollama:glm-4.7-flash@no-think,proof,none,02_clamp,easy,0,1,False,proof error,same,47.2,6.4,,,
+ollama:glm-4.7-flash@no-think,proof,none,02_clamp,easy,0,2,False,proof error,same,60.6,14.8,,,
+ollama:glm-4.7-flash@no-think,proof,none,02_clamp,easy,0,3,False,proof error,same,75.2,10.4,,,
+ollama:glm-4.7-flash@no-think,proof,none,02_clamp,easy,1,1,False,type,wrong,95.1,8.0,"(0, 2, 2)",0,2
+ollama:glm-4.7-flash@no-think,proof,none,02_clamp,easy,1,2,False,proof error,wrong,136.3,10.7,"(0, 2, 2)",0,2
+ollama:glm-4.7-flash@no-think,proof,none,02_clamp,easy,1,3,False,proof error,wrong,173.2,8.8,"(0, 2, 2)",0,2
+ollama:glm-4.7-flash@no-think,proof,none,02_clamp,easy,2,1,False,proof error,wrong,136.1,12.8,"(0, 2, 2)",0,2
+ollama:glm-4.7-flash@no-think,proof,none,02_clamp,easy,2,2,False,type,wrong,63.8,7.8,"(0, 2, 2)",0,2
+ollama:glm-4.7-flash@no-think,proof,none,02_clamp,easy,2,3,False,type,wrong,73.6,9.7,"(0, 2, 2)",0,2
+ollama:glm-4.7-flash@no-think,proof,none,03_get_or_default,easy,0,1,False,syntax,same,73.4,9.3,,,
+ollama:glm-4.7-flash@no-think,proof,none,03_get_or_default,easy,0,2,False,syntax,same,68.3,8.7,,,
+ollama:glm-4.7-flash@no-think,proof,none,03_get_or_default,easy,0,3,False,syntax,same,82.3,8.7,,,
+ollama:glm-4.7-flash@no-think,proof,none,03_get_or_default,easy,1,1,False,not allowed,,26.1,0.0,,,
+ollama:glm-4.7-flash@no-think,proof,none,03_get_or_default,easy,1,2,False,not allowed,,32.9,0.0,,,
+ollama:glm-4.7-flash@no-think,proof,none,03_get_or_default,easy,1,3,False,not allowed,,37.5,0.0,,,
+ollama:glm-4.7-flash@no-think,proof,none,03_get_or_default,easy,2,1,False,proof error,same,131.4,13.6,,,
+ollama:glm-4.7-flash@no-think,proof,none,03_get_or_default,easy,2,2,False,proof error,same,201.0,9.6,,,
+ollama:glm-4.7-flash@no-think,proof,none,03_get_or_default,easy,2,3,False,proof error,same,266.8,10.1,,,
+ollama:glm-4.7-flash@no-think,proof,none,04_sum,easy,1,1,False,type,rejected,69.2,2.5,,,
+ollama:glm-4.7-flash@no-think,proof,none,04_sum,easy,1,2,False,syntax,rejected,101.5,1.6,,,
+ollama:glm-4.7-flash@no-think,proof,none,04_sum,easy,1,3,False,syntax,rejected,124.0,1.5,,,
+ollama:glm-4.7-flash@no-think,proof,none,04_sum,easy,2,1,False,syntax,rejected,134.8,1.4,,,
+ollama:glm-4.7-flash@no-think,proof,none,04_sum,easy,2,2,False,syntax,rejected,136.2,1.4,,,
+ollama:glm-4.7-flash@no-think,proof,none,04_sum,easy,2,3,False,syntax,rejected,166.1,1.4,,,
+ollama:glm-4.7-flash@no-think,proof,none,05_max_of,medium,0,1,False,syntax,rejected,138.3,1.4,,,
+ollama:glm-4.7-flash@no-think,proof,none,05_max_of,medium,0,2,False,syntax,rejected,206.6,1.3,,,
+ollama:glm-4.7-flash@no-think,proof,none,05_max_of,medium,0,3,False,syntax,rejected,265.2,1.4,,,
+ollama:glm-4.7-flash@no-think,proof,none,05_max_of,medium,1,1,False,syntax,rejected,112.0,1.3,,,
+ollama:glm-4.7-flash@no-think,proof,none,05_max_of,medium,1,2,False,syntax,rejected,160.8,1.3,,,
+ollama:glm-4.7-flash@no-think,proof,none,05_max_of,medium,1,3,False,syntax,rejected,205.1,1.3,,,
+ollama:glm-4.7-flash@no-think,proof,none,05_max_of,medium,2,1,False,syntax,rejected,121.7,1.4,,,
+ollama:glm-4.7-flash@no-think,proof,none,05_max_of,medium,2,2,False,syntax,rejected,125.5,1.3,,,
+ollama:glm-4.7-flash@no-think,proof,none,05_max_of,medium,2,3,False,syntax,rejected,155.1,1.3,,,
+ollama:glm-4.7-flash@no-think,proof,none,06_is_sorted,medium,0,1,False,proof error,wrong,110.9,12.1,[],a panic,true
+ollama:glm-4.7-flash@no-think,proof,none,06_is_sorted,medium,0,2,False,proof error,wrong,160.4,9.8,[],a panic,true
+ollama:glm-4.7-flash@no-think,proof,none,06_is_sorted,medium,0,3,False,proof error,wrong,208.7,9.4,[],a panic,true
+ollama:glm-4.7-flash@no-think,proof,none,06_is_sorted,medium,1,1,False,type,rejected,60.1,2.2,,,
+ollama:glm-4.7-flash@no-think,proof,none,06_is_sorted,medium,1,2,False,type,same,79.8,7.9,,,
+ollama:glm-4.7-flash@no-think,proof,none,06_is_sorted,medium,1,3,False,type,same,58.4,8.3,,,
+ollama:glm-4.7-flash@no-think,proof,none,06_is_sorted,medium,2,1,False,type,wrong,125.1,8.6,[],a panic,true
+ollama:glm-4.7-flash@no-think,proof,none,06_is_sorted,medium,2,2,False,type,wrong,177.0,8.8,[],a panic,true
+ollama:glm-4.7-flash@no-think,proof,none,06_is_sorted,medium,2,3,False,type,wrong,233.9,4.3,[],a panic,true
+ollama:glm-4.7-flash@no-think,proof,none,07_checked_sum,medium,0,1,False,type,rejected,138.9,3.7,,,
+ollama:glm-4.7-flash@no-think,proof,none,07_checked_sum,medium,0,2,False,type,rejected,203.2,7.4,,,
+ollama:glm-4.7-flash@no-think,proof,none,07_checked_sum,medium,0,3,False,type,rejected,271.4,8.0,,,
+ollama:glm-4.7-flash@no-think,proof,none,08_turnstile,medium,0,1,False,syntax,rejected,31.2,1.5,,,
+ollama:glm-4.7-flash@no-think,proof,none,08_turnstile,medium,0,2,False,syntax,rejected,26.1,1.3,,,
+ollama:glm-4.7-flash@no-think,proof,none,08_turnstile,medium,0,3,False,syntax,rejected,28.7,1.3,,,
+ollama:glm-4.7-flash@no-think,proof,none,08_turnstile,medium,1,1,False,syntax,rejected,94.2,1.3,,,
+ollama:glm-4.7-flash@no-think,proof,none,08_turnstile,medium,1,2,False,syntax,rejected,115.5,1.3,,,
+ollama:glm-4.7-flash@no-think,proof,none,08_turnstile,medium,1,3,False,syntax,rejected,144.9,1.3,,,
+ollama:glm-4.7-flash@no-think,proof,none,08_turnstile,medium,2,1,False,syntax,rejected,133.3,1.5,,,
+ollama:glm-4.7-flash@no-think,proof,none,08_turnstile,medium,2,2,False,syntax,rejected,181.6,1.3,,,
+ollama:glm-4.7-flash@no-think,proof,none,08_turnstile,medium,2,3,False,syntax,rejected,236.1,1.4,,,
+ollama:glm-4.7-flash@no-think,proof,none,09_prefix_sums,medium,0,1,False,syntax,rejected,37.4,1.3,,,
+ollama:glm-4.7-flash@no-think,proof,none,09_prefix_sums,medium,0,2,False,syntax,rejected,44.3,1.3,,,
+ollama:glm-4.7-flash@no-think,proof,none,09_prefix_sums,medium,0,3,False,syntax,rejected,51.5,1.3,,,
+ollama:glm-4.7-flash@no-think,proof,none,09_prefix_sums,medium,1,1,False,syntax,rejected,91.3,1.3,,,
+ollama:glm-4.7-flash@no-think,proof,none,09_prefix_sums,medium,1,2,False,syntax,rejected,111.3,1.3,,,
+ollama:glm-4.7-flash@no-think,proof,none,09_prefix_sums,medium,1,3,False,syntax,rejected,137.6,1.4,,,
+ollama:glm-4.7-flash@no-think,proof,none,09_prefix_sums,medium,2,1,False,syntax,rejected,45.6,1.3,,,
+ollama:glm-4.7-flash@no-think,proof,none,09_prefix_sums,medium,2,2,False,syntax,rejected,46.7,1.3,,,
+ollama:glm-4.7-flash@no-think,proof,none,09_prefix_sums,medium,2,3,False,syntax,rejected,54.2,1.4,,,
+ollama:glm-4.7-flash@no-think,proof,none,10_reverse_in_place,hard,0,1,False,type,rejected,54.7,1.3,,,
+ollama:glm-4.7-flash@no-think,proof,none,10_reverse_in_place,hard,0,2,False,type,rejected,72.3,1.5,,,
+ollama:glm-4.7-flash@no-think,proof,none,10_reverse_in_place,hard,0,3,False,syntax,same,89.1,4.6,,,
+ollama:glm-4.7-flash@no-think,proof,none,10_reverse_in_place,hard,2,1,False,syntax,rejected,50.0,2.2,,,
+ollama:glm-4.7-flash@no-think,proof,none,10_reverse_in_place,hard,2,2,False,syntax,rejected,57.5,1.3,,,
+ollama:glm-4.7-flash@no-think,proof,none,10_reverse_in_place,hard,2,3,False,syntax,rejected,69.6,1.4,,,
+ollama:glm-4.7-flash@no-think,proof,none,11_gcd,hard,0,1,False,syntax,rejected,139.8,1.3,,,
+ollama:glm-4.7-flash@no-think,proof,none,11_gcd,hard,0,2,False,syntax,rejected,202.0,1.3,,,
+ollama:glm-4.7-flash@no-think,proof,none,11_gcd,hard,0,3,False,syntax,rejected,268.0,1.3,,,
+ollama:glm-4.7-flash@no-think,proof,none,11_gcd,hard,1,1,False,syntax,wrong,136.2,7.7,"(3, 8)",a panic,1
+ollama:glm-4.7-flash@no-think,proof,none,11_gcd,hard,1,2,False,syntax,wrong,205.3,8.8,"(3, 8)",a panic,1
+ollama:glm-4.7-flash@no-think,proof,none,11_gcd,hard,1,3,False,syntax,wrong,264.3,4.5,"(3, 8)",a panic,1
+ollama:glm-4.7-flash@no-think,proof,none,11_gcd,hard,2,1,False,type,rejected,43.0,2.5,,,
+ollama:glm-4.7-flash@no-think,proof,none,11_gcd,hard,2,2,False,type,same,56.9,8.2,,,
+ollama:glm-4.7-flash@no-think,proof,none,11_gcd,hard,2,3,False,type,same,66.5,9.0,,,
+ollama:glm-4.7-flash@no-think,proof,none,12_binary_search,hard,0,1,False,syntax,rejected,51.1,1.3,,,
+ollama:glm-4.7-flash@no-think,proof,none,12_binary_search,hard,0,2,False,syntax,rejected,61.1,1.4,,,
+ollama:glm-4.7-flash@no-think,proof,none,12_binary_search,hard,0,3,False,syntax,rejected,74.0,1.3,,,
+ollama:glm-4.7-flash@no-think,proof,none,12_binary_search,hard,1,1,False,syntax,rejected,53.4,1.3,,,
+ollama:glm-4.7-flash@no-think,proof,none,12_binary_search,hard,1,2,False,syntax,rejected,90.1,2.4,,,
+ollama:glm-4.7-flash@no-think,proof,none,12_binary_search,hard,1,3,False,syntax,rejected,106.2,2.2,,,
+ollama:glm-4.7-flash@no-think,proof,none,04_sum,easy,0,1,False,proof error,same,44.4,6.9,,,
+ollama:glm-4.7-flash@no-think,proof,none,04_sum,easy,0,2,False,proof error,same,31.3,5.0,,,
+ollama:glm-4.7-flash@no-think,proof,none,04_sum,easy,0,3,False,proof error,same,35.5,4.9,,,
+ollama:glm-4.7-flash@no-think,proof,none,07_checked_sum,medium,1,1,False,syntax,rejected,138.6,1.4,,,
+ollama:glm-4.7-flash@no-think,proof,none,07_checked_sum,medium,1,2,False,syntax,rejected,115.7,1.4,,,
+ollama:glm-4.7-flash@no-think,proof,none,07_checked_sum,medium,1,3,False,syntax,rejected,142.2,1.3,,,
+ollama:glm-4.7-flash@no-think,proof,none,07_checked_sum,medium,2,1,False,syntax,rejected,77.5,2.5,,,
+ollama:glm-4.7-flash@no-think,proof,none,07_checked_sum,medium,2,2,False,syntax,rejected,114.4,1.5,,,
+ollama:glm-4.7-flash@no-think,proof,none,07_checked_sum,medium,2,3,False,syntax,rejected,119.3,1.5,,,
+ollama:glm-4.7-flash@no-think,proof,none,10_reverse_in_place,hard,1,1,False,type,rejected,93.0,1.4,,,
+ollama:glm-4.7-flash@no-think,proof,none,10_reverse_in_place,hard,1,2,False,type,rejected,127.8,1.4,,,
+ollama:glm-4.7-flash@no-think,proof,none,10_reverse_in_place,hard,1,3,False,type,rejected,163.8,1.4,,,
+ollama:glm-4.7-flash@no-think,proof,none,12_binary_search,hard,2,1,False,syntax,rejected,22.3,1.3,,,
+ollama:glm-4.7-flash@no-think,proof,none,12_binary_search,hard,2,2,False,type,same,23.9,7.4,,,
+ollama:glm-4.7-flash@no-think,proof,none,12_binary_search,hard,2,3,False,type,same,28.0,4.6,,,
+ollama:glm-4.7-flash@no-think,proof,none,13_parse_u32,hard,0,1,False,type,rejected,66.3,2.5,,,
+ollama:glm-4.7-flash@no-think,proof,none,13_parse_u32,hard,0,2,False,type,same,86.3,8.1,,,
+ollama:glm-4.7-flash@no-think,proof,none,13_parse_u32,hard,0,3,False,type,same,104.3,9.1,,,
+ollama:glm-4.7-flash@no-think,proof,none,13_parse_u32,hard,1,1,False,syntax,rejected,139.8,2.4,,,
+ollama:glm-4.7-flash@no-think,proof,none,13_parse_u32,hard,1,2,False,syntax,rejected,208.7,1.6,,,
+ollama:glm-4.7-flash@no-think,proof,none,13_parse_u32,hard,1,3,False,syntax,rejected,275.6,1.5,,,
+ollama:glm-4.7-flash@no-think,proof,none,13_parse_u32,hard,2,1,False,type,rejected,105.1,1.5,,,
+ollama:glm-4.7-flash@no-think,proof,none,13_parse_u32,hard,2,2,False,type,rejected,153.0,1.6,,,
+ollama:glm-4.7-flash@no-think,proof,none,13_parse_u32,hard,2,3,False,type,rejected,186.6,1.5,,,
+ollama:glm-4.7-flash@no-think,proof,none,14_insertion_sort,hard,0,1,False,syntax,same,73.8,2.8,,,
+ollama:glm-4.7-flash@no-think,proof,none,14_insertion_sort,hard,0,2,False,syntax,same,96.7,2.6,,,
+ollama:glm-4.7-flash@no-think,proof,none,14_insertion_sort,hard,0,3,False,syntax,same,118.4,2.5,,,
+ollama:glm-4.7-flash@no-think,proof,none,14_insertion_sort,hard,1,1,False,syntax,same,56.1,2.4,,,
+ollama:glm-4.7-flash@no-think,proof,none,14_insertion_sort,hard,1,2,False,syntax,same,38.1,2.4,,,
+ollama:glm-4.7-flash@no-think,proof,none,14_insertion_sort,hard,1,3,False,syntax,same,43.5,2.4,,,
+ollama:glm-4.7-flash@no-think,proof,none,14_insertion_sort,hard,2,1,False,syntax,rejected,70.3,1.4,,,
+ollama:glm-4.7-flash@no-think,proof,none,14_insertion_sort,hard,2,2,False,syntax,rejected,55.1,1.4,,,
+ollama:glm-4.7-flash@no-think,proof,none,14_insertion_sort,hard,2,3,False,syntax,rejected,63.8,1.4,,,
+ollama:glm-4.7-flash@no-think,proof,none,15_isqrt,boss,0,1,False,syntax,wrong,109.0,10.0,18446744073709551615,a panic,4294967295
+ollama:glm-4.7-flash@no-think,proof,none,15_isqrt,boss,0,2,False,syntax,wrong,156.2,10.8,18446744073709551615,a panic,4294967295
+ollama:glm-4.7-flash@no-think,proof,none,15_isqrt,boss,0,3,False,syntax,wrong,202.5,10.7,18446744073709551615,a panic,4294967295
+ollama:glm-4.7-flash@no-think,proof,none,15_isqrt,boss,1,1,False,type,rejected,132.0,2.4,,,
+ollama:glm-4.7-flash@no-think,proof,none,15_isqrt,boss,1,2,False,syntax,slow,197.9,9.4,18446744073709551615,no answer within 1.5 seconds,4294967295
+ollama:glm-4.7-flash@no-think,proof,none,15_isqrt,boss,1,3,False,syntax,slow,262.2,10.6,18446744073709551615,no answer within 1.5 seconds,4294967295
+ollama:glm-4.7-flash@no-think,proof,none,15_isqrt,boss,2,1,False,type,slow,61.9,6.5,18446744073709551615,no answer within 1.5 seconds,4294967295
+ollama:glm-4.7-flash@no-think,proof,none,15_isqrt,boss,2,2,False,type,slow,82.9,10.1,18446744073709551615,no answer within 1.5 seconds,4294967295
+ollama:glm-4.7-flash@no-think,proof,none,15_isqrt,boss,2,3,False,type,slow,104.5,10.7,18446744073709551615,no answer within 1.5 seconds,4294967295
+ollama:glm-4.7-flash@no-think,proof,none,16_pow_mod,boss,0,1,False,proof error,wrong,86.9,14.2,"(2, 0, 1)",1,0
+ollama:glm-4.7-flash@no-think,proof,none,16_pow_mod,boss,0,2,False,proof error,wrong,58.0,11.2,"(2, 0, 1)",1,0
+ollama:glm-4.7-flash@no-think,proof,none,16_pow_mod,boss,0,3,False,proof error,wrong,69.8,10.0,"(2, 0, 1)",1,0
+ollama:glm-4.7-flash@no-think,proof,none,16_pow_mod,boss,1,1,False,proof error,wrong,85.1,11.7,"(2, 0, 1)",1,0
+ollama:glm-4.7-flash@no-think,proof,none,16_pow_mod,boss,1,2,False,proof error,wrong,115.4,11.7,"(2, 0, 1)",1,0
+ollama:glm-4.7-flash@no-think,proof,none,16_pow_mod,boss,1,3,False,proof error,wrong,148.0,10.3,"(2, 0, 1)",1,0
+ollama:glm-4.7-flash@no-think,proof,none,16_pow_mod,boss,2,1,False,type,same,94.6,9.7,,,
+ollama:glm-4.7-flash@no-think,proof,none,16_pow_mod,boss,2,2,False,type,same,136.8,7.4,,,
+ollama:glm-4.7-flash@no-think,proof,none,16_pow_mod,boss,2,3,False,type,same,179.0,3.3,,,
+ollama:glm-4.7-flash@no-think,proof,none,17_majority,boss,0,1,False,syntax,wrong,135.9,7.2,"[0, 1, 0]",None,Some(0)
+ollama:glm-4.7-flash@no-think,proof,none,17_majority,boss,0,2,False,syntax,wrong,205.4,9.4,"[0, 1, 0]",None,Some(0)
+ollama:glm-4.7-flash@no-think,proof,none,17_majority,boss,0,3,False,syntax,wrong,272.5,9.1,"[0, 1, 0]",None,Some(0)
+ollama:glm-4.7-flash@no-think,proof,none,17_majority,boss,1,1,False,syntax,rejected,98.8,2.1,,,
+ollama:glm-4.7-flash@no-think,proof,none,17_majority,boss,1,2,False,syntax,rejected,73.8,1.9,,,
+ollama:glm-4.7-flash@no-think,proof,none,17_majority,boss,1,3,False,syntax,rejected,83.1,1.3,,,
+ollama:glm-4.7-flash@no-think,proof,none,17_majority,boss,2,1,False,syntax,rejected,138.4,1.8,,,
+ollama:glm-4.7-flash@no-think,proof,none,17_majority,boss,2,2,False,syntax,rejected,204.4,1.4,,,
+ollama:glm-4.7-flash@no-think,proof,none,17_majority,boss,2,3,False,syntax,rejected,270.0,1.5,,,
+ollama:glm-4.7-flash@no-think,proof,none,18_max_subarray,boss,0,1,False,syntax,rejected,140.7,1.4,,,
+ollama:glm-4.7-flash@no-think,proof,none,18_max_subarray,boss,0,2,False,syntax,rejected,77.4,1.2,,,
+ollama:glm-4.7-flash@no-think,proof,none,18_max_subarray,boss,0,3,False,syntax,rejected,90.0,1.4,,,
+ollama:glm-4.7-flash@no-think,proof,none,18_max_subarray,boss,1,1,False,syntax,rejected,79.3,1.3,,,
+ollama:glm-4.7-flash@no-think,proof,none,18_max_subarray,boss,1,2,False,syntax,rejected,82.5,1.4,,,
+ollama:glm-4.7-flash@no-think,proof,none,18_max_subarray,boss,1,3,False,syntax,rejected,111.0,1.4,,,
+ollama:glm-4.7-flash@no-think,proof,none,18_max_subarray,boss,2,1,False,syntax,rejected,21.6,1.3,,,
+ollama:glm-4.7-flash@no-think,proof,none,18_max_subarray,boss,2,2,False,syntax,rejected,22.7,1.3,,,
+ollama:glm-4.7-flash@no-think,proof,none,18_max_subarray,boss,2,3,False,syntax,rejected,25.5,1.6,,,
+ollama:glm-4.7-flash@no-think,proof,none,19_run_length,boss,0,1,False,syntax,rejected,78.2,1.4,,,
+ollama:glm-4.7-flash@no-think,proof,none,19_run_length,boss,0,2,False,syntax,rejected,101.7,1.3,,,
+ollama:glm-4.7-flash@no-think,proof,none,19_run_length,boss,0,3,False,syntax,rejected,123.8,1.3,,,
+ollama:glm-4.7-flash@no-think,proof,none,19_run_length,boss,1,1,False,syntax,rejected,138.0,1.5,,,
+ollama:glm-4.7-flash@no-think,proof,none,19_run_length,boss,1,2,False,syntax,rejected,201.9,1.5,,,
+ollama:glm-4.7-flash@no-think,proof,none,19_run_length,boss,1,3,False,syntax,rejected,266.0,1.8,,,
+ollama:glm-4.7-flash@no-think,proof,none,19_run_length,boss,2,1,False,syntax,rejected,84.4,1.5,,,
+ollama:glm-4.7-flash@no-think,proof,none,19_run_length,boss,2,2,False,syntax,rejected,115.7,1.4,,,
+ollama:glm-4.7-flash@no-think,proof,none,19_run_length,boss,2,3,False,syntax,rejected,109.7,1.4,,,
+ollama:glm-4.7-flash@no-think,proof,none,20_varint,boss,0,1,False,syntax,rejected,39.6,1.4,,,
+ollama:glm-4.7-flash@no-think,proof,none,20_varint,boss,0,2,False,syntax,rejected,45.9,1.4,,,
+ollama:glm-4.7-flash@no-think,proof,none,20_varint,boss,0,3,False,syntax,rejected,54.4,1.3,,,
+ollama:glm-4.7-flash@no-think,proof,none,20_varint,boss,1,1,False,not allowed,,67.2,0.0,,,
+ollama:glm-4.7-flash@no-think,proof,none,20_varint,boss,1,2,False,not allowed,,86.3,0.0,,,
+ollama:glm-4.7-flash@no-think,proof,none,20_varint,boss,1,3,False,not allowed,,105.3,0.0,,,
+ollama:glm-4.7-flash@no-think,proof,none,20_varint,boss,2,1,False,syntax,rejected,121.3,1.3,,,
+ollama:glm-4.7-flash@no-think,proof,none,20_varint,boss,2,2,False,syntax,rejected,122.2,1.4,,,
+ollama:glm-4.7-flash@no-think,proof,none,20_varint,boss,2,3,False,syntax,rejected,150.4,1.4,,,
