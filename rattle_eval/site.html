@@ -7,6 +7,8 @@
 <meta name="description" content="Five small programs a day. Each makes a promise, and about half of them break it. A game built on a benchmark of how well LLMs write code that is proved correct.">
 <meta property="og:title" content="Spot the broken program"><meta property="og:description" content="Five small programs a day. Which ones break their promise?"><meta property="og:type" content="website">
 <meta property="og:url" content="https://ericfinland.github.io/rattle-llm-eval/"><meta property="og:image" content="https://ericfinland.github.io/rattle-llm-eval/art/social.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://ericfinland.github.io/rattle-llm-eval/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","name":"rattle-llm-eval: how well do LLMs write verified code?","description":"Every try of three small language models at 20 programming tasks in Rattle, a language whose compiler refuses code until its contract is proved. Each row has the model, the task, whether the code passes the tests, whether Rattle proves it, and what went wrong first.","url":"https://ericfinland.github.io/rattle-llm-eval/","license":"https://opensource.org/license/mit","isAccessibleForFree":true,"creator":{"@type":"Person","name":"Eric Catalano","url":"https://github.com/EricFinland"},"keywords":["large language models","formal verification","code generation","benchmark","Rattle","AnTT","program proofs"],"sameAs":"https://github.com/EricFinland/rattle-llm-eval","distribution":[{"@type":"DataDownload","encodingFormat":"text/csv","contentUrl":"https://ericfinland.github.io/rattle-llm-eval/data/tries.csv"}]}</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ffcb3d'/%3E%3Cpath d='M16 1l15 15-15 15L1 16z' fill='%23fff3d0'/%3E%3Cpath d='M16 4l12 12-12 12L4 16z' fill='%2322183a'/%3E%3Cpath d='M16 10l6 6-6 6-6-6z' fill='%23bf4f26'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&family=JetBrains+Mono:wght@400;600&display=swap">
 <style>
@@ -68,7 +70,7 @@ details{margin-top:14px}summary{cursor:pointer;font-weight:600;padding:8px 0}det
 <div>
 <h1>Spot the broken program</h1>
 <p>Each program makes a promise. In about half of them, one line was changed so that the promise is broken. Can you tell?</p>
-<p class="links"><a href="https://github.com/EricFinland/rattle-llm-eval">Code and data on GitHub</a><a href="#results">What the models did</a></p>
+<p class="links"><a href="https://github.com/EricFinland/rattle-llm-eval">Code and data on GitHub</a><a href="article.html">Read the story</a><a href="#results">What the models did</a></p>
 <!--SNAKE-->
 </div>
 <section class="slab" aria-label="The game">
@@ -116,7 +118,7 @@ details{margin-top:14px}summary{cursor:pointer;font-weight:600;padding:8px 0}det
 <div class="cheats" id="cheats"></div>
 </div></section>
 </main>
-<footer class="band"><div><h2>What this page does and doesn't show</h2><p>Rattle proved the reference solutions. It also graded the answers marked "code and proof". The game, the mutation study and the "code only" results use tests against hand-written Rust copies of the contracts, which are not proofs. A program that passed 20,000 inputs could still be wrong on another. The guard blocks known tricks, and there may be others.</p><p class="links"><a href="https://github.com/EricFinland/rattle-llm-eval/blob/main/CONTRIBUTING.md">Add your model</a><a href="https://github.com/EricFinland/rattle-llm-eval/blob/main/docs/METHOD.md">How it works</a><a href="https://github.com/EricFinland/rattle-llm-eval/blob/main/NOTES.md">Lab notebook</a><a href="https://github.com/EricFinland/rattle-llm-eval/blob/main/docs/MISTAKES.md">What models get wrong</a></p></div></footer>
+<footer class="band"><div><h2>What this page does and doesn't show</h2><p>Rattle proved the reference solutions. It also graded the answers marked "code and proof". The game, the mutation study and the "code only" results use tests against hand-written Rust copies of the contracts, which are not proofs. A program that passed 20,000 inputs could still be wrong on another. The guard blocks known tricks, and there may be others.</p><p class="links"><a href="article.html">The article</a><a href="data/tries.csv">All tries as CSV</a><a href="https://github.com/EricFinland/rattle-llm-eval/blob/main/CONTRIBUTING.md">Add your model</a><a href="https://github.com/EricFinland/rattle-llm-eval/blob/main/docs/METHOD.md">How it works</a><a href="https://github.com/EricFinland/rattle-llm-eval/blob/main/NOTES.md">Lab notebook</a><a href="https://github.com/EricFinland/rattle-llm-eval/blob/main/docs/MISTAKES.md">What models get wrong</a></p></div></footer>
 <script>
 {
 const D=/*DATA*/null,$=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);

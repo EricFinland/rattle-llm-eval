@@ -2,6 +2,7 @@
 
 <p align="center">
 <b><a href="https://ericfinland.github.io/rattle-llm-eval/">Play the daily five</a></b> &nbsp;·&nbsp;
+<a href="https://ericfinland.github.io/rattle-llm-eval/article.html">Read the story</a> &nbsp;·&nbsp;
 <a href="#results">Results</a> &nbsp;·&nbsp;
 <a href="CONTRIBUTING.md">Add your model</a> &nbsp;·&nbsp;
 <a href="docs/METHOD.md">How it works</a> &nbsp;·&nbsp;
