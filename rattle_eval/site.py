@@ -47,7 +47,7 @@ def collect():
 
 def build():
     data = json.dumps(collect(), ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
-    page = read(ROOT / "rattle_eval/site.html").replace("/*DATA*/null", data)
+    page = read(ROOT / "rattle_eval/site.html").replace("<!--SNAKE-->", read(ROOT / "rattle_eval/snake.svg").strip()).replace("/*DATA*/null", data)
     path = ROOT / "docs/index.html"
     path.parent.mkdir(exist_ok=True)
     path.write_text(page, encoding="utf-8", newline="\n")

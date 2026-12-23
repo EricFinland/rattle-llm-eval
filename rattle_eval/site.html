@@ -7,7 +7,7 @@
 <meta name="description" content="Five small programs a day. Each makes a promise, and about half of them break it. A game built on a benchmark of how well LLMs write code that is proved correct.">
 <meta property="og:title" content="Spot the broken program"><meta property="og:description" content="Five small programs a day. Which ones break their promise?"><meta property="og:type" content="website">
 <meta property="og:url" content="https://ericfinland.github.io/rattle-llm-eval/"><meta property="og:image" content="https://ericfinland.github.io/rattle-llm-eval/art/social.png"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23ffcb3d'/%3E%3Cg fill='none' stroke='%23b9602f' stroke-width='5'%3E%3Cellipse cx='16' cy='22' rx='10' ry='4'/%3E%3Cellipse cx='16' cy='15' rx='7' ry='3.500'/%3E%3C/g%3E%3Ccircle cx='21' cy='8' r='4' fill='%23b9602f'/%3E%3Ccircle cx='22' cy='7' r='1.300' fill='%2322183a'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ffcb3d'/%3E%3Cpath d='M16 1l15 15-15 15L1 16z' fill='%23fff3d0'/%3E%3Cpath d='M16 4l12 12-12 12L4 16z' fill='%2322183a'/%3E%3Cpath d='M16 10l6 6-6 6-6-6z' fill='%23bf4f26'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&family=JetBrains+Mono:wght@400;600&display=swap">
 <style>
 :root{color-scheme:light dark;--field:light-dark(#ffcb3d,#2a1f57);--bg:light-dark(#ffffff,#1b1830);--ink:light-dark(#22183a,#f4effc);--soft:light-dark(#5d5470,#b9b0cf);--line:light-dark(#ddd8e6,#3b3558);--slab:light-dark(#22183a,#120f24);--good:light-dark(#00907f,#1fa396);--okay:light-dark(#d99a00,#c98a00);--bad:light-dark(#d6336c,#e8527f);--calm:light-dark(#b8b1c6,#5f587c);--pale:light-dark(#f5f2fa,#26213f)}
@@ -24,7 +24,7 @@ select option{color:#22183a;background:#fff}
 :focus-visible{outline:3px solid var(--bad);outline-offset:2px}
 #top{background:var(--field);padding-top:clamp(24px,3vw,44px)}
 .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:clamp(20px,3.5vw,52px);align-items:center}
-.hero svg{width:100%;max-width:420px;display:block;margin:20px auto 0}
+.hero svg{width:100%;max-width:460px;display:block;overflow:visible;margin:20px auto 0}
 .slab{background:var(--slab);color:#f4effc;border-radius:18px;overflow:hidden;--line:#4a4070}
 .bar{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;padding:12px 18px;border-bottom:1px solid var(--line)}.bar b{font-size:20px}.bar select{margin-left:auto}
 .modes{display:flex;gap:6px}.modes button{padding:6px 14px;border-color:transparent}.modes [aria-pressed=true]{background:#ffcb3d;color:#22183a;font-weight:700}
@@ -40,7 +40,7 @@ kbd{font:600 13px "JetBrains Mono",ui-monospace,monospace;border:1px solid #6b60
 .pick{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}.pick button{border:0;font-weight:700;min-height:52px;color:#fff}#keeps{background:#00776a}#breaks{background:#c22860}.pick button:hover{filter:brightness(1.12)}
 #next{background:#ffcb3d;color:#22183a;border:0;font-weight:700;width:100%;margin-top:12px;min-height:52px}
 #verdict{margin-top:14px}#verdict strong{font-size:21px;display:block}
-#tail{transform-origin:52px 118px}.rattle #tail{animation:shake .09s linear 14 alternate}.rattle #tongue{transform:scaleX(1.5)}#tongue{transform-origin:330px 48px}
+#tail{transform-origin:223px 538px}.rattle #tail{animation:shake .09s linear 14 alternate}.rattle #tongue{transform:scaleX(1.25)}#tongue{transform-origin:1320px 452px}
 @keyframes shake{from{transform:rotate(-13deg)}to{transform:rotate(13deg)}}
 @media(prefers-reduced-motion:reduce){.rattle #tail{animation:none;transform:rotate(12deg)}}
 .figs{display:flex;flex-wrap:wrap;gap:18px 40px;margin-top:26px}.figs div{flex:1 1 150px;max-width:230px}.figs b{display:block;font-size:clamp(40px,6vw,64px);line-height:1;font-weight:800}
@@ -69,18 +69,7 @@ details{margin-top:14px}summary{cursor:pointer;font-weight:600;padding:8px 0}det
 <h1>Spot the broken program</h1>
 <p>Each program makes a promise. In about half of them, one line was changed so that the promise is broken. Can you tell?</p>
 <p class="links"><a href="https://github.com/EricFinland/rattle-llm-eval">Code and data on GitHub</a><a href="#results">What the models did</a></p>
-<svg id="snake" viewBox="0 0 420 262" role="img" aria-label="A coiled rattlesnake">
-<ellipse cx="205" cy="240" rx="190" ry="17" fill="#22183a" opacity=".22"/>
-<g fill="none" stroke-linecap="round">
-<g id="tail"><path d="M52 118V96" stroke="#f3d9a2" stroke-width="13"/><path d="M52 92V76" stroke="#d9b46c" stroke-width="18"/><path d="M52 72V60" stroke="#f3d9a2" stroke-width="15"/><path d="M52 55V46" stroke="#d9b46c" stroke-width="11"/><path d="M52 41V37" stroke="#f3d9a2" stroke-width="7"/></g>
-<path d="M84 212C34 206 38 160 52 122" stroke="#a4502a" stroke-width="26"/><path d="M84 212C34 206 38 160 52 122" stroke="#4a2030" stroke-width="12" stroke-dasharray="1 23"/>
-<g id="coils"></g>
-<path d="M262 118C318 112 252 66 292 48" stroke="#8a3f22" stroke-width="40"/><path d="M259 115C312 108 247 66 288 46" stroke="#b9602f" stroke-width="32"/><path d="M262 116C314 110 250 66 290 48" stroke="#4a2030" stroke-width="15" stroke-dasharray="1 26"/>
-</g>
-<g id="tongue"><path d="M330 48h26l13-9M356 48l13 9" fill="none" stroke="#d6336c" stroke-width="4" stroke-linecap="round"/></g>
-<path d="M262 42C264 14 300 10 322 28c14 11 18 20 14 27-6 11-36 17-54 13-13-3-21-12-20-26z" fill="#b9602f"/><path d="M270 56c14 12 52 9 65-2-4 14-34 20-52 16-8-2-12-7-13-14z" fill="#f3d9a2"/>
-<circle cx="303" cy="34" r="8" fill="#ffe27a"/><path d="M303 27v14" stroke="#22183a" stroke-width="4" stroke-linecap="round"/><path d="M289 22l25 6" stroke="#4a2030" stroke-width="5" stroke-linecap="round"/>
-</svg>
+<!--SNAKE-->
 </div>
 <section class="slab" aria-label="The game">
 <div class="bar"><div class="modes" role="group" aria-label="Mode"><button id="daily" aria-pressed="true">Daily five</button><button id="free" aria-pressed="false">Free play</button></div><span class="five" id="five" role="img" aria-label=""></span></div>
@@ -135,7 +124,6 @@ const rich=s=>esc(s).replace(/`([^`]+)`/g,'<code>$1</code>');
 const paint=s=>esc(s).replace(/(\/\/.*)|(&#\d+;)|\b(let|mut|while|for|in|if|else|return|match|pub|fn|enum|as|requires|ensures|true|false|loop|abbrev|from|use|ghost|unsafe|type|extern)\b|\b(u8|u32|u64|usize|i32|i64|bool|Vec|Option|Some|None|State|Event|List|Type)\b|\b(\d+)\b/g,(m,c,e,k,t,n)=>c?`<span class="c">${c}</span>`:k?`<span class="k">${k}</span>`:t?`<span class="t">${t}</span>`:n?`<span class="n">${n}</span>`:m);
 const T=Object.fromEntries(D.tasks.map(t=>[t.id,t])),lines=t=>t.body.split('\n'),any=a=>a[Math.floor(Math.random()*a.length)];
 const call=(t,x)=>`${t.fn}${x[0]==='('?x:`(${x})`}`,plural=(n,w)=>`${n} ${w}${n===1?'':'s'}`;
-$('coils').innerHTML=[[205,205,140,27],[205,166,112,24],[205,130,82,20]].map(([x,y,a,b])=>`<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" stroke="#8a3f22" stroke-width="42" fill="#6d2f1f"/><ellipse cx="${x}" cy="${y-4}" rx="${a}" ry="${b}" stroke="#b9602f" stroke-width="32"/><ellipse cx="${x}" cy="${y-1}" rx="${a}" ry="${b}" stroke="#4a2030" stroke-width="18" stroke-dasharray="1 33"/><ellipse cx="${x}" cy="${y-1}" rx="${a}" ry="${b}" stroke="#f3d9a2" stroke-width="6" stroke-dasharray="1 33"/>`).join('');
 
 // The game
 const PAGE='https://ericfinland.github.io/rattle-llm-eval/',FIVE=['easy','medium','medium','hard','boss'],STORE='broken-program-daily';
