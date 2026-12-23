@@ -4,7 +4,7 @@ Model `ollama:llama3`, track `proof`, documents `none`. Rattle graded this run.
 
 - First try: 0/60 (0%, 95% interval 0% to 6%)
 - After retries: 0/60 (0%, 95% interval 0% to 6%)
-- Final answers that pass tests, proved or not: 10/60 (17%, 95% interval 9% to 28%)
+- Final answers that pass tests, proved or not: 9/60 (15%, 95% interval 8% to 26%)
 
 | Difficulty | First try | After retries | Tasks |
 |---|---|---|---|
@@ -15,8 +15,8 @@ Model `ollama:llama3`, track `proof`, documents `none`. Rattle graded this run.
 
 | Why an attempt failed | Attempts |
 |---|---|
-| type | 63 |
-| syntax | 55 |
+| type | 65 |
+| syntax | 56 |
 | proof error | 37 |
-| open goal | 15 |
-| not allowed | 10 |
+| open goal | 14 |
+| not allowed | 8 |
