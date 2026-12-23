@@ -42,7 +42,7 @@ Rattle's messages are shortened here.
 
 ## If you make tools for Rattle
 
-- **Name the language.** Rattle's errors in proof files often do: 39 of 70 here come with a note, such as how to write a comment. When AnTT turns up in the program instead, none of the 160 errors has one. They say `expected another token`, or that no token starts with `ℕ`. "This is AnTT, and this file is Rattle" would cover two of the biggest rows.
+- **Name the language.** Rattle's errors in proof files often do: 39 of 70 here come with a note, such as how to write a comment. When AnTT turns up in the program instead, none of the 160 errors has one. They say `expected another token`, or `no token starts with this character`. "This is AnTT, and this file is Rattle" would cover two of the biggest rows.
 - **Say what to write.** The message for `<=` in a contract does, and it's a good model for the others.
 - **Watch for a model that's stuck.** In 251 of 360 retries, the next try failed in the same way, and 131 were the same reply word for word. Sending the error back once more won't help there. Checking for a repeated answer is cheap.
 
