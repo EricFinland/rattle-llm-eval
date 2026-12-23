@@ -16,7 +16,7 @@ Tests try some inputs. A proof covers all of them.
 
 ![Each dot is one final answer. 21 of 120 pass every test, and none is proved.](docs/art/results.svg)
 
-These are two small free models that never saw Rattle's documents, so nobody expected proofs. What's worth a look is why the 21 fell short. Strong models are next.
+These are two small free models that never saw Rattle's documents, so nobody expected proofs. What's worth a look is why the 21 fell short. [Yours can be next](CONTRIBUTING.md).
 
 ## A bug that moves
 
@@ -104,6 +104,20 @@ python -m rattle_eval cost --input 4 --output 20 --cached 0.2
 ```
 
 The harness compiles and runs what a model writes. Use a virtual machine for models that you don't trust.
+
+## Related work
+
+Rattle is a week old, and several people had the same idea. Pick the one that asks your question:
+
+| Project | What it asks |
+|---|---|
+| [proofbench](https://github.com/archit15singh/proofbench) | Can a model fill in one missing proof, and repair it after an error? 100 tasks, with results for strong models. |
+| [Rattle-LoRA](https://github.com/JMHenri/rattle-lora) | Can a small model learn Rattle? 100 coding problems, scored by tests and by proofs. The closest to this one. |
+| [RattleBench](https://github.com/rattle-stack/rattlebench) | Can an agent fill in a body, review a contract, or fix the callers after a library changes? |
+| [proofloop](https://github.com/vpetreski/proofloop) | Can a model write a program and its proof directly in AnTT? |
+| [rattle-llm-advantage](https://github.com/ngmisl/rattle-llm-advantage) | Do fewer bugs get through in Rattle than in Rust, when a model writes and reviews everything? |
+
+This one is small, and looks at the gap itself: which answers pass every test, why they aren't proved, and whether the benchmark can be fooled.
 
 ## License
 

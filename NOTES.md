@@ -84,6 +84,8 @@ llama3 (8B) and qwen2.5vl (7B) ran on the proof track, each with every task thre
 - **Rattle's documents don't fit small local models on my laptop.** All five are about 75,000 characters. llama3 can read 8,192 tokens at most, qwen2.5vl ran out of graphics memory with a longer limit, and a 30B model took about 4 minutes for each try. The runs with documents need a better machine or a paid model.
 - **Reasoning decides the bill, and nobody knows it in advance.** `cost` gives a range for a run on a paid model, and its two ends are about 17 times apart. Almost all of that is how much the model writes. One easy and one hard task would settle most of it.
 - **Saved runs can be checked without the model.** `regrade` grades every reply again. On all four runs, 665 tries, no verdict changed, and the 360 proof tries went through Rattle again.
+- **My cheat detector refused honest answers.** It forbids `.sum`, since the library's `sum` solves the task. But a contract may say `specs.sum`, which is my own definition. Such an answer was never tested, and the model was told that it had cheated. It hit 12 tries of 6 samples, all in runs that ask for proofs. The check `regrade` couldn't see it, because it uses the same detector. I found it by reading the failures of a new model. Those samples, and one more whose feedback was half wrong, were run again from the start.
+- **A model can copy the question into its answer.** glm-4.7-flash often pastes the task's definitions into its helper code. They are written in AnTT, so Rattle stops at the first line, with `expected another token`. In all 12 samples where it did this, it did it on all three tries.
 
 ## Open
 
