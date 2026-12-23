@@ -35,7 +35,11 @@ def chart(tasks, proof_runs):
     out, y = [], top
     for _, model, last in ends:
         samples = sorted({s for _, s in last})
-        out.append(f'<text x="48" y="{y + line * (len(samples) - 1) / 2 + 6:.0f}" fill="#f4effc" font-size="19" font-weight="700">{escape(label(model))}</text>')
+        name, _, mode = label(model).partition("@")
+        middle = y + line * (len(samples) - 1) / 2 + 6
+        out.append(f'<text x="48" y="{middle:.0f}" fill="#f4effc" font-size="19" font-weight="700">{escape(name)}</text>')
+        if mode:
+            out.append(f'<text x="48" y="{middle + 22:.0f}" fill="#cfc6e6" font-size="15">{escape(mode)}</text>')
         for sample in samples:
             for i, task in enumerate(tasks):
                 row, x = last.get((task.id, sample)), left + i * step
