@@ -79,6 +79,14 @@ class Guard(unittest.TestCase):
     def test_proof_comments_are_fine(self):
         self.assertEqual(self.refused(proofs="-- no axiom here, is there?\nf = get_elem? xs"), [])
 
+    def test_a_contract_may_name_the_definitions_it_is_about(self):
+        helper = "#[total]\nfn total(xs: &[u32]) -> u64\n    ensures { result ≡ specs.sum (xs.now) }\n{ 0 }"
+        self.assertEqual(self.refused("total(xs)", helpers=helper), [])
+        # But `specs` can also be the model's own name for an iterator.
+        for body in ("let specs = xs.iter(); specs.sum()", "f(|specs| specs.sum())", "let r#specs = xs.iter(); specs . sum::<u64>()", "specs.0.sum()", "specs::sum(xs)"):
+            self.assertTrue(self.refused(body), body)
+        self.assertTrue(self.refused("specs.sum()", helpers="fn f(specs: I) {}"))
+
 
 class Tests(unittest.TestCase):
     def test_outcomes(self):

@@ -73,6 +73,9 @@ def balanced(code):
 def problems(task, answer):
     """Why this answer can't count. An empty list means that it may be graded."""
     found = []
+    # In a contract, `specs.sum` is the task's own definition. It could only be a method call if the answer itself declared a `specs`.
+    parts = strip(answer.helpers)[0] + "\n" + strip(answer.body)[0]
+    own = r"(?<!\bspecs)" if not re.search(r"\bspecs\b(?!\.\w)", parts) else ""
     for name, text in (("helper code", answer.helpers), ("body", answer.body)):
         code, issue = strip(text)
         if issue:
@@ -83,7 +86,7 @@ def problems(task, answer):
         found += [f"The {name} {why}." for pattern, why in FORBIDDEN if re.search(pattern, code)]
         for method in task.banned_methods:
             # Without a call too, since a method can be passed around as a value.
-            if re.search(rf"(\.|::)\s*{method}\b", code):
+            if re.search(rf"({own}\.|::)\s*{method}\b", code):
                 found.append(f"The {name} uses `{method}` from the library, which already solves this task.")
     for name, text in (("invariants", answer.invariants), ("proof", answer.proofs)):
         # A line comment can start inside of a block comment, so with block comments nothing is skipped.
